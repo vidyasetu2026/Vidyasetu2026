@@ -9,14 +9,10 @@
   <link rel="icon" type="image/png" href="Gemini_Generated_Image_nhm9ianhm9ianhm9.png" />
 
   <style>
-    :root {
-      --primary: #4f46e5; --primary-light: #eef2ff;
-      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
-    }
+    :root { --primary: #4f46e5; --primary-light: #eef2ff; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
     .hidden { display: none !important; }
-
     header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
     .header-inner { max-width: 1100px; margin: 0 auto; padding: 0 14px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .left-head { display: flex; align-items: center; gap: 10px; }
@@ -25,7 +21,6 @@
     .logo-box { width: 40px; height: 40px; border-radius: 11px; overflow: hidden; box-shadow: 0 4px 10px rgba(79,70,229,0.25); }
     .brand-title { font-weight: 800; font-size: 17px; line-height: 1.1; }
     .brand-sub { font-size: 10px; color: var(--muted); font-weight: 600; }
-
     .controls { display: flex; align-items: center; gap: 6px; }
     .lang-btn, .share-btn { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: #f1f5f9; font-size: 12px; font-weight: 700; cursor: pointer; }
     .lang-btn.hi-active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
@@ -33,18 +28,15 @@
     .nav-group { display: flex; background: #f1f5f9; padding: 3px; border-radius: 11px; }
     .nav-btn { padding: 6px 10px; border-radius: 8px; border: none; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
     .nav-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 50; }
     .side-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 270px; max-width: 82vw; background: #fff; z-index: 51; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 0 20px rgba(0,0,0,0.15); overflow-y: auto; }
     .drawer-item { width: 100%; text-align: left; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; font-size: 13px; font-weight: 700; cursor: pointer; }
-
     main { max-width: 1100px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 22px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
     .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
     .section-title { font-size: 17px; font-weight: 800; }
     .section-sub { font-size: 12px; color: var(--muted); }
     .badge-pill { background: var(--primary-light); color: var(--primary); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
-
     .stage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
     @media(min-width: 640px) { .stage-grid { grid-template-columns: repeat(4, 1fr); } }
     .stage-btn { padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: #fff; text-align: left; cursor: pointer; }
@@ -52,14 +44,12 @@
     .stage-name { font-size: 13px; font-weight: 800; }
     .stage-btn.active .stage-name { color: var(--primary); }
     .stage-sub { font-size: 11px; color: var(--muted); }
-
     .grade-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
     .grade-pill { padding: 7px 15px; border-radius: 999px; border: none; background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .grade-pill.active { background: #0f172a; color: #fff; }
     .stream-row { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .stream-btn { padding: 6px 12px; border-radius: 8px; border: none; background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 700; cursor: pointer; }
     .stream-btn.active { background: var(--primary); color: #fff; }
-
     .subject-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
     @media(min-width: 640px) { .subject-grid { grid-template-columns: repeat(4, 1fr); } }
     .sub-card { padding: 16px; border-radius: 16px; border: 2px solid transparent; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
@@ -71,7 +61,6 @@
     .c-green { background: #ecfdf5; color: #065f46; }
     .c-amber { background: #fffbeb; color: #92400e; }
     .c-purple { background: #faf5ff; color: #6b21a8; }
-
     .workspace { background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
     .ws-header { background: linear-gradient(135deg, #0f172a, #1e1b4b); color: #fff; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
     .ws-meta { font-size: 11px; color: #a5b4fc; font-weight: 700; text-transform: uppercase; }
@@ -81,25 +70,21 @@
     .mod-btn.active { background: #fff; color: #0f172a; }
     .mod-btn.kids { background: #fbbf24; color: #0f172a; }
     .ws-body { padding: 20px; }
-
     .note-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
     .note-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .note-title { font-weight: 800; font-size: 15px; color: #1e1b4b; }
     .copy-btn { background: var(--primary-light); color: var(--primary); border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; }
     .speak-pill { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .note-text { font-size: 14px; color: #334155; white-space: pre-line; line-height: 1.75; }
-
     .poem-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
     @media(min-width: 640px) { .poem-grid { grid-template-columns: repeat(2, 1fr); } }
     .poem-card { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #fde68a; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .poem-card.hindi { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border-color: #a7f3d0; }
     .poem-lines { font-size: 14px; font-weight: 600; color: #1e293b; white-space: pre-line; line-height: 1.7; }
-
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .form-label { font-size: 13px; font-weight: 700; color: #334155; }
     .form-input { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; background: #f8fafc; width: 100%; font-family: inherit; }
     .file-preview-img { max-width: 100%; max-height: 280px; border-radius: 10px; margin-top: 10px; border: 1px solid var(--border); }
-
     .fc-wrap { max-width: 480px; margin: 0 auto; text-align: center; }
     .fc-card { min-height: 200px; border-radius: 16px; padding: 24px; margin: 14px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #c7d2fe; background: #eef2ff; }
     .fc-card.flipped { border-color: #a7f3d0; background: #ecfdf5; }
@@ -109,28 +94,24 @@
     .btn-row { display: flex; justify-content: space-between; gap: 10px; }
     .btn { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-
     .quiz-wrap { max-width: 600px; margin: 0 auto; }
     .q-text { font-size: 17px; font-weight: 800; margin: 12px 0 16px; }
     .opt-btn { width: 100%; padding: 13px 16px; margin-bottom: 10px; border-radius: 12px; border: 1px solid var(--border); background: #fff; text-align: left; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
     .opt-btn.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 800; }
     .opt-btn.wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
     .exp-box { background: #fffbeb; border: 1px solid #fde68a; padding: 12px 16px; border-radius: 10px; font-size: 13px; color: #78350f; margin-top: 10px; }
-
     .kids-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     @media(min-width: 640px) { .kids-grid { grid-template-columns: repeat(6, 1fr); } }
     .phonic-btn { padding: 14px 8px; border-radius: 14px; border: 2px solid #fde68a; background: #fffbeb; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .phonic-emoji { font-size: 28px; }
     .phonic-let { font-size: 22px; font-weight: 900; color: #b45309; }
     .phonic-word { font-size: 11px; font-weight: 700; }
-
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media(min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-val { font-size: 24px; font-weight: 800; margin: 4px 0; }
   </style>
 </head>
 <body>
-
   <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
   <aside id="sideDrawer" class="side-drawer hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -149,7 +130,7 @@
       <b style="color:#0f172a;font-size:13px;">VidyaSetu Smart School</b><br/>
       👑 <b>Founder & CEO:</b> Kanhaiya Tiwari<br/>
       📚 KG to 12th Smart Learning App<br/>
-      🌐 App: vidyasetu2026.github.io/Vidyasetu2026
+      🌐 vidyasetu2026.github.io/Vidyasetu2026
     </div>
   </aside>
 
@@ -165,7 +146,6 @@
           </div>
         </div>
       </div>
-
       <div class="controls">
         <button class="share-btn" onclick="shareApp()">📤 Share</button>
         <button id="langToggleBtn" class="lang-btn" onclick="toggleLanguage()">🌐 हिंदी / EN</button>
@@ -209,7 +189,7 @@
           <div id="wsSubjectTitle" class="ws-title">🔤 Alphabets & Phonics</div>
         </div>
         <div class="mod-tabs">
-          <button id="tabNotes" class="mod-btn active" onclick="switchModule('notes')">📖 <span data-i18n="modNotes">Notes</span></button>
+          <button id="tabNotes" class="mod-btn active" onclick="switchModule('notes')">📖 <span data-i18n="modNotes">Notes & PYQ</span></button>
           <button id="tabFiles" class="mod-btn" onclick="switchModule('files')">📄 <span data-i18n="modFiles">PDF & Photos</span></button>
           <button id="tabFlashcards" class="mod-btn" onclick="switchModule('flashcards')">🗂️ <span data-i18n="modFlashcards">Flashcards</span></button>
           <button id="tabQuiz" class="mod-btn" onclick="switchModule('quiz')">✍️ <span data-i18n="modQuiz">MCQ Quiz</span></button>
@@ -228,10 +208,7 @@
 
   <main id="viewProgress" class="hidden">
     <div class="card" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <div>
-        <div style="font-size:20px;font-weight:800;" data-i18n="progressTitle">Student Learning Dashboard</div>
-        <div style="font-size:13px;opacity:0.9;" data-i18n="progressSub">Track your daily streak, quiz accuracy, and points</div>
-      </div>
+      <div><div style="font-size:20px;font-weight:800;" data-i18n="progressTitle">Student Learning Dashboard</div><div style="font-size:13px;opacity:0.9;" data-i18n="progressSub">Track your daily streak, quiz accuracy, and points</div></div>
       <button onclick="resetProgress()" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">🔄 Reset</button>
     </div>
     <div class="stats-grid">
@@ -244,227 +221,272 @@
 
   <main id="viewFeedback" class="hidden">
     <div class="card" style="background:linear-gradient(135deg,#059669,#047857);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <div>
-        <div style="font-size:20px;font-weight:800;">💬 Student & Parent Feedback (सुझाव व प्रतिक्रिया)</div>
-        <div style="font-size:13px;opacity:0.95;">VidyaSetu को और बेहतर बनाने के लिए अपना अनुभव या सुझाव साझा करें</div>
-      </div>
+      <div><div style="font-size:20px;font-weight:800;">💬 Student & Parent Feedback (सुझाव व प्रतिक्रिया)</div><div style="font-size:13px;opacity:0.95;">VidyaSetu को और बेहतर बनाने के लिए अपना अनुभव या सुझाव साझा करें</div></div>
       <button onclick="switchView('learn')" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">← Back to Study</button>
     </div>
     <div class="card">
-      <div class="form-group">
-        <label class="form-label">1. आपका नाम (Student / Parent Name)</label>
-        <input type="text" id="fbName" class="form-input" placeholder="अपना नाम लिखें..." />
-      </div>
-      <div class="form-group">
-        <label class="form-label">2. कक्षा (Class)</label>
-        <select id="fbClass" class="form-input">
-          <option value="Pre-Primary (Nursery-UKG)">Pre-Primary (Nursery – UKG)</option>
-          <option value="Primary (Class 1-5)">Primary (Class 1 – 5)</option>
-          <option value="Middle (Class 6-8)">Middle (Class 6 – 8)</option>
-          <option value="Class 9-10">Class 9 – 10</option>
-          <option value="Class 11-12">Class 11 – 12</option>
-          <option value="Parent / Teacher">Parent / Teacher</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">3. App Rating (रेटिंग दें)</label>
-        <select id="fbRating" class="form-input">
-          <option value="⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)">⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)</option>
-          <option value="⭐⭐⭐⭐ (4/5 - अच्छा)">⭐⭐⭐⭐ (4/5 - अच्छा)</option>
-          <option value="⭐⭐⭐ (3/5 - ठीक है)">⭐⭐⭐ (3/5 - ठीक है)</option>
-          <option value="⭐⭐ (2/5 - सुधार की ज़रूरत)">⭐⭐ (2/5 - सुधार की ज़रूरत)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">4. आपका सुझाव या संदेश (Your Message / Feedback)</label>
-        <textarea id="fbMessage" class="form-input" rows="4" placeholder="आपको VidyaSetu ऐप कैसा लगा?"></textarea>
-      </div>
+      <div class="form-group"><label class="form-label">1. आपका नाम</label><input type="text" id="fbName" class="form-input" placeholder="अपना नाम लिखें..." /></div>
+      <div class="form-group"><label class="form-label">2. कक्षा (Class)</label><select id="fbClass" class="form-input"><option value="Pre-Primary (Nursery-UKG)">Pre-Primary (Nursery – UKG)</option><option value="Primary (Class 1-5)">Primary (Class 1 – 5)</option><option value="Middle (Class 6-8)">Middle (Class 6 – 8)</option><option value="Class 9-10">Class 9 – 10</option><option value="Class 11-12">Class 11 – 12</option><option value="Parent / Teacher">Parent / Teacher</option></select></div>
+      <div class="form-group"><label class="form-label">3. App Rating</label><select id="fbRating" class="form-input"><option value="⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)">⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)</option><option value="⭐⭐⭐⭐ (4/5 - अच्छा)">⭐⭐⭐⭐ (4/5 - अच्छा)</option><option value="⭐⭐⭐ (3/5 - ठीक है)">⭐⭐⭐ (3/5 - ठीक है)</option></select></div>
+      <div class="form-group"><label class="form-label">4. आपका सुझाव या संदेश</label><textarea id="fbMessage" class="form-input" rows="4" placeholder="आपको VidyaSetu ऐप कैसा लगा?"></textarea></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <button onclick="submitFeedback(false)" class="btn btn-primary" style="flex:1;padding:12px;font-size:14px;">✅ Save Feedback in App</button>
         <button onclick="submitFeedback(true)" class="btn" style="flex:1;padding:12px;font-size:14px;background:#ecfdf5;color:#065f46;border-color:#a7f3d0;">📲 Save & Send on WhatsApp</button>
       </div>
       <div id="fbStatusMsg" style="margin-top:12px;font-size:13px;font-weight:700;color:#059669;"></div>
     </div>
-    <div class="card">
-      <div class="section-title" style="margin-bottom:10px;">🌟 Recent Reviews & Feedback</div>
-      <div id="feedbackListContainer"></div>
-    </div>
+    <div class="card"><div class="section-title" style="margin-bottom:10px;">🌟 Recent Reviews & Feedback</div><div id="feedbackListContainer"></div></div>
   </main>
 
   <main id="viewAdmin" class="hidden">
     <div class="card" style="background:linear-gradient(135deg,#0f172a,#312e81);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <div>
-        <div style="font-size:20px;font-weight:800;">🔐 Admin Study Material Uploader</div>
-        <div style="font-size:13px;opacity:0.9;">Welcome CEO Kanhaiya Tiwari • Upload PDF Notes or Diagrams for students</div>
-      </div>
+      <div><div style="font-size:20px;font-weight:800;">🔐 Admin Study Material Uploader</div><div style="font-size:13px;opacity:0.9;">Welcome CEO Kanhaiya Tiwari • Upload PDF Notes or Diagrams</div></div>
       <button onclick="switchView('learn')" class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:none;">← Back to Study</button>
     </div>
     <div class="card">
       <div class="section-title" style="margin-bottom:14px;">📤 Upload New PDF or Image (Photo)</div>
-      <div class="form-group">
-        <label class="form-label">1. Select Class / Stage</label>
-        <select id="adminGrade" class="form-input">
-          <option value="ALL">All Classes (Common Notice / Pattern)</option>
-          <option value="Nursery">Nursery</option><option value="LKG">LKG</option><option value="UKG">UKG</option>
-          <option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option>
-          <option value="Class 4">Class 4</option><option value="Class 5">Class 5</option><option value="Class 6">Class 6</option>
-          <option value="Class 7">Class 7</option><option value="Class 8">Class 8</option><option value="Class 9">Class 9</option>
-          <option value="Class 10">Class 10</option><option value="Class 11">Class 11</option><option value="Class 12">Class 12</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">2. Title / Chapter Name</label>
-        <input type="text" id="adminTitle" class="form-input" placeholder="Enter title for students..." />
-      </div>
-      <div class="form-group">
-        <label class="form-label">3. Choose PDF or Image File (Max 3 MB)</label>
-        <input type="file" id="adminFile" class="form-input" accept=".pdf,image/*" />
-      </div>
+      <div class="form-group"><label class="form-label">1. Select Class / Stage</label><select id="adminGrade" class="form-input"><option value="ALL">All Classes</option><option value="Nursery">Nursery</option><option value="LKG">LKG</option><option value="UKG">UKG</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4">Class 4</option><option value="Class 5">Class 5</option><option value="Class 6">Class 6</option><option value="Class 7">Class 7</option><option value="Class 8">Class 8</option><option value="Class 9">Class 9</option><option value="Class 10">Class 10</option><option value="Class 11">Class 11</option><option value="Class 12">Class 12</option></select></div>
+      <div class="form-group"><label class="form-label">2. Title / Chapter Name</label><input type="text" id="adminTitle" class="form-input" placeholder="Enter title..." /></div>
+      <div class="form-group"><label class="form-label">3. Choose PDF or Image File (Max 3 MB)</label><input type="file" id="adminFile" class="form-input" accept=".pdf,image/*" /></div>
       <button onclick="handleAdminUpload()" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px;">✅ Publish to VidyaSetu App</button>
       <div id="adminMsg" style="margin-top:10px;font-size:13px;font-weight:700;color:#059669;"></div>
     </div>
-    <div class="card">
-      <div class="section-title" style="margin-bottom:10px;">📚 Uploaded Files List</div>
-      <div id="adminUploadedList"></div>
-    </div>
+    <div class="card"><div class="section-title" style="margin-bottom:10px;">📚 Uploaded Files List</div><div id="adminUploadedList"></div></div>
   </main>
 
-  <script src="data.js"></script>
-  <script src="pyq_data.js"></script>
   <script>
-    let state = {
-      lang: 'en', stage: 'pre', grade: 'Nursery', stream: 'Science',
-      subject: null, module: 'notes', fcIdx: 0, fcFlipped: false,
-      qIdx: 0, qScore: 0, qAns: null, kidsStars: 0,
-      uploadedFiles: JSON.parse(localStorage.getItem('vidyasetu_files')) || [],
-      feedbacks: JSON.parse(localStorage.getItem('vidyasetu_feedbacks')) || [
-        { id: 1, name: "Aarav Sharma", grade: "Class 10", rating: "⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)", msg: "UP Board 10th के सूत्र और MCQ क्विज़ बहुत उपयोगी हैं!", date: "2026" }
+    const APP_URL = "https://vidyasetu2026.github.io/Vidyasetu2026/";
+    const ADMIN_PIN = "2026";
+    const i18n = {
+      en: { tagline: "KG to 12th Smart School • CEO: Kanhaiya Tiwari", navLearn: "Study", navProgress: "Progress", selectClassTitle: "Select Your Stage & Class", selectClassSub: "Curriculum tailored from Pre-Primary to Senior Secondary", selectStream: "Select Stream:", subjectsHeading: "Available Subjects", tapSubject: "Tap any subject to start", modNotes: "Notes & PYQ", modFiles: "PDF & Photos", modFlashcards: "Flashcards", modQuiz: "MCQ Quiz", modKids: "Kids Zone", progressTitle: "Student Learning Dashboard", progressSub: "Track your daily streak, quiz accuracy, and points", stStreak: "Study Streak", stQuizzes: "Quizzes Done", stAcc: "Accuracy", stPts: "Points" },
+      hi: { tagline: "KG से 12वीं स्मार्ट स्कूल • CEO: कन्हैया तिवारी", navLearn: "पढ़ाई करें", navProgress: "प्रगति", selectClassTitle: "अपनी कक्षा (Class) चुनें", selectClassSub: "नर्सरी से कक्षा 12वीं तक का संपूर्ण हिंदी व अंग्रेज़ी पाठ्यक्रम", selectStream: "स्ट्रीम चुनें:", subjectsHeading: "उपलब्ध विषय (Subjects)", tapSubject: "पढ़ाई शुरू करने के लिए विषय चुनें", modNotes: "नोट्स व पेपर", modFiles: "PDF और फोटो", modFlashcards: "फ्लैशकार्ड", modQuiz: "क्विज़ टेस्ट", modKids: "किड्स ज़ोन", progressTitle: "छात्र प्रगति डैशबोर्ड", progressSub: "अपनी दैनिक स्ट्रीक, क्विज़ स्कोर और पॉइंट्स देखें", stStreak: "दैनिक स्ट्रीक", stQuizzes: "पूर्ण क्विज़", stAcc: "सटीकता", stPts: "अंक (XP)" }
+    };
+    const gradeHiMap = { 'Nursery': 'नर्सरी', 'LKG': 'एल.के.जी', 'UKG': 'यू.के.जी', 'Class 1': 'कक्षा 1', 'Class 2': 'कक्षा 2', 'Class 3': 'कक्षा 3', 'Class 4': 'कक्षा 4', 'Class 5': 'कक्षा 5', 'Class 6': 'कक्षा 6', 'Class 7': 'कक्षा 7', 'Class 8': 'कक्षा 8', 'Class 9': 'कक्षा 9', 'Class 10': 'कक्षा 10', 'Class 11': 'कक्षा 11', 'Class 12': 'कक्षा 12' };
+    const streamHiMap = { 'Science': 'विज्ञान (Science)', 'Commerce': 'वाणिज्य (Commerce)', 'Arts': 'कला (Arts)' };
+    const stages = [
+      { id: 'pre', name: 'Pre-Primary', sub: 'Nursery – UKG', nameHi: 'प्री-प्राइमरी', subHi: 'नर्सरी – UKG', grades: ['Nursery', 'LKG', 'UKG'] },
+      { id: 'primary', name: 'Primary', sub: 'Class 1 – 5', nameHi: 'प्राइमरी', subHi: 'कक्षा 1 – 5', grades: ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'] },
+      { id: 'middle', name: 'Middle', sub: 'Class 6 – 8', nameHi: 'मिडिल स्कूल', subHi: 'कक्षा 6 – 8', grades: ['Class 6', 'Class 7', 'Class 8'] },
+      { id: 'senior', name: 'Secondary & Sr.', sub: 'Class 9 – 12', nameHi: 'हाईस्कूल व इंटर', subHi: 'कक्षा 9 – 12', grades: ['Class 9', 'Class 10', 'Class 11', 'Class 12'] }
+    ];
+    const subjectsByStage = {
+      pre: [{ id: 'alphabets', name: 'Alphabets & Phonics', nameHi: 'वर्णमाला व शब्द (A–Z)', icon: '🔤', color: 'c-amber' }, { id: 'numbers', name: 'Numbers & Tables', nameHi: 'गिनती व पहाड़े (1–100)', icon: '🔢', color: 'c-blue' }, { id: 'shapes', name: 'Colors & Shapes', nameHi: 'रंग और आकृतियाँ', icon: '🎨', color: 'c-purple' }, { id: 'rhymes', name: 'Poems, Stories & GK', nameHi: 'बोलती कविताएँ (हिंदी/EN) व GK', icon: '🧸', color: 'c-green' }],
+      primary: [{ id: 'maths_pri', name: 'Mathematics', nameHi: 'गणित (Mathematics)', icon: '➕', color: 'c-blue' }, { id: 'evs', name: 'EVS (Our World)', nameHi: 'पर्यावरण अध्ययन (EVS)', icon: '🌱', color: 'c-green' }, { id: 'english_pri', name: 'English Grammar', nameHi: 'अंग्रेज़ी व्याकरण', icon: '📖', color: 'c-amber' }, { id: 'gk_pri', name: 'General Knowledge', nameHi: 'सामान्य ज्ञान (GK)', icon: '🌍', color: 'c-purple' }],
+      middle: [{ id: 'maths_mid', name: 'Mathematics', nameHi: 'गणित (Mathematics)', icon: '📐', color: 'c-blue' }, { id: 'science_mid', name: 'Science', nameHi: 'विज्ञान (Science)', icon: '🔬', color: 'c-green' }, { id: 'sst_mid', name: 'Social Science', nameHi: 'सामाजिक विज्ञान', icon: '🏛️', color: 'c-amber' }, { id: 'english_mid', name: 'English Literature', nameHi: 'अंग्रेज़ी साहित्य व व्याकरण', icon: '✍️', color: 'c-purple' }],
+      senior_9_10: [{ id: 'maths_10', name: 'Mathematics', nameHi: 'गणित (UP Board)', icon: '📊', color: 'c-blue' }, { id: 'science_10', name: 'Science (Phy/Chem/Bio)', nameHi: 'विज्ञान (भौतिक/रसायन/जीव)', icon: '⚛️', color: 'c-green' }, { id: 'sst_10', name: 'Social Studies', nameHi: 'सामाजिक विज्ञान', icon: '🗺️', color: 'c-amber' }, { id: 'english_10', name: 'English Communicative', nameHi: 'अंग्रेज़ी (English)', icon: '📚', color: 'c-purple' }],
+      streams: {
+        Science: [{ id: 'physics', name: 'Physics', nameHi: 'भौतिक विज्ञान (Physics)', icon: '⚡', color: 'c-blue' }, { id: 'chemistry', name: 'Chemistry', nameHi: 'रसायन विज्ञान (Chemistry)', icon: '🧪', color: 'c-green' }, { id: 'maths_12', name: 'Mathematics', nameHi: 'गणित (Maths)', icon: '📐', color: 'c-purple' }, { id: 'biology', name: 'Biology', nameHi: 'जीव विज्ञान (Biology)', icon: '🧬', color: 'c-amber' }],
+        Commerce: [{ id: 'accountancy', name: 'Accountancy', nameHi: 'लेखाशास्त्र (Accountancy)', icon: '📒', color: 'c-green' }, { id: 'economics', name: 'Economics', nameHi: 'अर्थशास्त्र (Economics)', icon: '📈', color: 'c-blue' }, { id: 'bst', name: 'Business Studies', nameHi: 'व्यावसायिक अध्ययन', icon: '💼', color: 'c-amber' }, { id: 'maths_com', name: 'Applied Maths', nameHi: 'व्यावहारिक गणित', icon: '🧮', color: 'c-purple' }],
+        Arts: [{ id: 'history', name: 'History', nameHi: 'इतिहास (History)', icon: '🏺', color: 'c-amber' }, { id: 'polsci', name: 'Political Science', nameHi: 'राजनीति विज्ञान', icon: '⚖️', color: 'c-blue' }, { id: 'geography', name: 'Geography', nameHi: 'भूगोल (Geography)', icon: '🌐', color: 'c-green' }, { id: 'psychology', name: 'Psychology', nameHi: 'मनोविज्ञान (Psychology)', icon: '🧠', color: 'c-purple' }]
+      }
+    };
+    const kgPoems = {
+      english: [
+        { title: "1. Twinkle, Twinkle, Little Star ⭐", text: "Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky." },
+        { title: "2. Johny, Johny, Yes Papa 🍬", text: "Johny, Johny, Yes Papa?\nEating sugar? No, Papa!\nTelling lies? No, Papa!\nOpen your mouth, Ha! Ha! Ha!" },
+        { title: "3. Baa, Baa, Black Sheep 🐑", text: "Baa, baa, black sheep, have you any wool?\nYes sir, yes sir, three bags full!\nOne for the master, one for the dame,\nAnd one for the little boy who lives down the lane." },
+        { title: "4. Humpty Dumpty 🥚", text: "Humpty Dumpty sat on a wall,\nHumpty Dumpty had a great fall.\nAll the king's horses and all the king's men,\nCouldn't put Humpty together again." }
       ],
+      hindi: [
+        { title: "1. मछली जल की रानी है 🐠", text: "मछली जल की रानी है,\nजीवन उसका पानी है।\nहाथ लगाओ तो डर जाएगी,\nबाहर निकालो तो मर जाएगी।" },
+        { title: "2. चंदा मामा दूर के 🌙", text: "चंदा मामा दूर के,\nपुए पकाएं बूर के।\nआप खाएं थाली में,\nमुन्ने को दें प्याली में।" },
+        { title: "3. आलू कचालू बेटा कहाँ गए थे 🥔", text: "आलू कचालू बेटा कहाँ गए थे,\nबैंगन की टोकरी में सो रहे थे।\nबैंगन ने लात मारी रो रहे थे,\nमम्मी ने प्यार किया हँस रहे थे।" },
+        { title: "4. नानी तेरी मोरनी को मोर ले गए 🦚", text: "नानी तेरी मोरनी को मोर ले गए,\nबाकी जो बचा था काले चोर ले गए।\nखाके पीके मोटे होके चोर बैठे रेल में,\nचोरों वाला डिब्बा कट के पहुँचा सीधे जेल में।" }
+      ]
+    };
+    const contentDB = {
+      alphabets: {
+        topic: "Complete A–Z Alphabets, Hindi Varnamala & Phonics",
+        topicHi: "संपूर्ण A–Z वर्णमाला, हिंदी व अंग्रेज़ी शब्द",
+        notes: [
+          { title: "1. A to Z Complete Vocabulary (अंग्रेज़ी वर्णमाला व अर्थ)", body: "🍎 A: Apple (सेब), Ant (चींटी), Aeroplane (हवाई जहाज), Axe (कुल्हाड़ी), Alligator (मगरमच्छ)\n⚽ B: Ball (गेंद), Bat (बल्ला), Boy (लड़का), Banana (केला), Butterfly (तितली)\n🐱 C: Cat (बिल्ली), Car (कार), Cup (कप), Cow (गाय), Cake (केक)\n🐶 D: Dog (कुत्ता), Duck (बत्तख), Drum (ढोल), Doll (गुड़िया), Door (दरवाजा)\n🐘 E: Elephant (हाथी), Egg (अंडा), Engine (इंजन), Eye (आँख), Eagle (बाज)\n🐠 F: Fish (मछली), Fan (पंखा), Frog (मेंढक), Flower (फूल), Flag (झंडा)\n🍇 G: Grapes (अंगूर), Girl (लड़की), Goat (बकरी), Gun (बंदूक), Gift (उपहार)\n🏠 H: Hat (टोपी), Hen (मुर्गी), House (घर), Horse (घोड़ा), Hand (हाथ)\n🍦 I: Ice Cream (आइसक्रीम), Igloo (बर्फ का घर), Inkpot (दवात), Insect (कीड़ा), Iron (प्रेस)\n🃏 J: Jug (जग), Joker (जोकर), Jam (जैम), Jeep (जीप), Jellyfish (जेलीफिश)\n🪁 K: Kite (पतंग), King (राजा), Key (चाबी), Kangaroo (कंगारू), Kettle (केतली)\n🦁 L: Lion (शेर), Leaf (पत्ता), Lamp (दीपक), Lock (ताला), Lemon (नींबू)\n🐒 M: Monkey (बंदर), Mango (आम), Moon (चाँद), Mat (चटाई), Milk (दूध)\n🪺 N: Nest (घोंसला), Net (जाल), Nose (नाक), Nurse (नर्स), Nut (अखरोट)\n🍊 O: Orange (संतरा), Owl (उल्लू), Onion (प्याज), Ostrich (शुतुरमुर्ग), Octopus (ऑक्टोपस)\n🦚 P: Parrot (तोता), Pen (कलम), Pig (सूअर), Peacock (मोर), Pencil (पेंसिल)\n👑 Q: Queen (रानी), Quilt (रजाई), Quill (पंख), Quail (बटेर), Queue (कतार)\n🐇 R: Rabbit (खरगोश), Rose (गुलाब), Rat (चूहा), Ring (अंगूठी), Rainbow (इंद्रधनुष)\n☀️ S: Sun (सूरज), Ship (जहाज), Star (तारा), Snake (साँप), Spoon (चम्मच)\n🐅 T: Tiger (बाघ), Tree (पेड़), Top (लट्टू), Train (रेलगाड़ी), Table (मेज)\n☂️ U: Umbrella (छाता), Urn (कलश), Uniform (वर्दी), Unicorn (यूनिकॉर्न), Uncle (चाचा)\n🚐 V: Van (वैन), Violin (वायलिन), Vase (फूलदान), Vulture (गिद्ध), Vegetables (सब्जियाँ)\n⌚ W: Watch (घड़ी), Water (पानी), Wheel (पहिया), Whale (व्हेल), Window (खिड़की)\n🎄 X: Xmas Tree (क्रिसमस ट्री), Xylophone (ज़ाइलोफ़ोन), X-Ray (एक्स-रे), Fox (लोमड़ी), Box (डिब्बा)\n🐃 Y: Yak (याक), Yo-Yo (यो-यो), Yacht (नाव), Yellow (पीला), Yam (रतालू)\n🦓 Z: Zebra (ज़ेबरा), Zoo (चिड़ियाघर), Zip (ज़िप), Zero (शून्य), Zigzag (टेढ़ा-मेढ़ा)" },
+          { title: "2. Vowels, Consonants & Opposites", body: "• Vowels (5 स्वर): A, E, I, O, U | Consonants (21 व्यंजन): B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Y, Z\n• Opposites: Big × Small | Hot × Cold | Day × Night | Up × Down | Happy × Sad" }
+        ],
+        flashcards: [{ front: "🍎 A is for...", back: "Apple (सेब), Ant (चींटी)" }, { front: "5 Vowels कौन-से हैं?", back: "A, E, I, O, U" }],
+        quiz: [{ q: "B के बाद कौन-सा अक्षर आता है?", options: ["A", "C", "D", "E"], ans: 1, exp: "A, B, C, D" }, { q: "इनमें से कौन-सा Vowel है?", options: ["B", "K", "O", "M"], ans: 2, exp: "A, E, I, O, U स्वर हैं।" }]
+      },
+      numbers: {
+        topic: "1 to 100 Counting, Number Names & Tables 2 to 10",
+        topicHi: "1 से 100 गिनती, स्पेलिंग और 2 से 10 तक पहाड़े",
+        notes: [
+          { title: "1. Counting 1 to 100 (गिनती 1 से 100 तक)", body: "1, 2, 3, 4, 5, 6, 7, 8, 9, 10\n11, 12, 13, 14, 15, 16, 17, 18, 19, 20\n21, 22, 23, 24, 25, 26, 27, 28, 29, 30\n31, 32, 33, 34, 35, 36, 37, 38, 39, 40\n41, 42, 43, 44, 45, 46, 47, 48, 49, 50\n51, 52, 53, 54, 55, 56, 57, 58, 59, 60\n61, 62, 63, 64, 65, 66, 67, 68, 69, 70\n71, 72, 73, 74, 75, 76, 77, 78, 79, 80\n81, 82, 83, 84, 85, 86, 87, 88, 89, 90\n91, 92, 93, 94, 95, 96, 97, 98, 99, 100" },
+          { title: "2. Number Names (1–20) & Tables (2–10)", body: "1-One, 2-Two, 3-Three, 4-Four, 5-Five, 6-Six, 7-Seven, 8-Eight, 9-Nine, 10-Ten, 11-Eleven, 12-Twelve, 13-Thirteen, 14-Fourteen, 15-Fifteen, 16-Sixteen, 17-Seventeen, 18-Eighteen, 19-Nineteen, 20-Twenty\n\n• Table 2: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20\n• Table 3: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30\n• Table 4: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40\n• Table 5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50\n• Table 6: 6, 12, 18, 24, 30, 36, 42, 48, 54, 60\n• Table 7: 7, 14, 21, 28, 35, 42, 49, 56, 63, 70\n• Table 8: 8, 16, 24, 32, 40, 48, 56, 64, 72, 80\n• Table 9: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90\n• Table 10: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100" }
+        ],
+        flashcards: [{ front: "2 × 6 = ?", back: "12 (Twelve)" }, { front: "5 × 9 = ?", back: "45 (Forty-Five)" }],
+        quiz: [{ q: "2 × 7 कितना होता है?", options: ["12", "14", "16", "18"], ans: 1, exp: "2 × 7 = 14" }]
+      },
+      shapes: {
+        topic: "Colors & Shapes", topicHi: "रंगों और आकृतियों के नाम",
+        notes: [{ title: "Colors & Shapes", body: "🔴 Red (लाल), 🔵 Blue (नीला), 🟡 Yellow (पीला), 🟢 Green (हरा), 🟠 Orange (नारंगी)\n⭕ Circle (गोला), 🟥 Square (वर्ग), ▭ Rectangle (आयत), 🔺 Triangle (त्रिभुज)" }],
+        flashcards: [{ front: "3 भुजाओं वाली आकृति?", back: "Triangle (त्रिभुज)" }],
+        quiz: [{ q: "Triangle में कितनी भुजाएँ होती हैं?", options: ["2", "3", "4", "5"], ans: 1, exp: "3 भुजाएँ" }]
+      },
+      rhymes: {
+        topic: "Talking Poems (4 EN + 4 HI), Fruits & Animals", topicHi: "बोलती कविताएँ (4 हिंदी + 4 अंग्रेज़ी) व सामान्य ज्ञान",
+        notes: [{ title: "Fruits, Vegetables, Days & Months", body: "• Fruits: Apple, Banana, Mango, Grapes, Orange | Vegetables: Potato, Tomato, Onion, Carrot\n• 7 Days: Sunday to Saturday | 12 Months: January to December" }],
+        flashcards: [{ front: "भारत का राष्ट्रीय पशु?", back: "Tiger (बाघ)" }],
+        quiz: [{ q: "एक साल में कितने महीने होते हैं?", options: ["7", "10", "12", "15"], ans: 2, exp: "12 महीने" }]
+      },
+      maths_pri: { topic: "Class 1–5 Maths", topicHi: "कक्षा 1–5 गणित सूत्र", notes: [{ title: "परिमाप व क्षेत्रफल", body: "• वर्ग का परिमाप = 4 × भुजा | क्षेत्रफल = भुजा × भुजा\n• आयत का परिमाप = 2(लम्बाई + चौड़ाई) | 1 km = 1000 m, 1 m = 100 cm" }], flashcards: [{ front: "1 मीटर = ? सेमी", back: "100 cm" }], quiz: [{ q: "1 मीटर में कितने सेमी होते हैं?", options: ["10", "100", "1000"], ans: 1, exp: "100 cm" }] },
+      evs: { topic: "Class 1–5 EVS", topicHi: "कक्षा 1–5 पर्यावरण", notes: [{ title: "मानव शरीर व सौरमंडल", body: "• वयस्क शरीर में 206 हड्डियाँ होती हैं। सबसे बड़ा ग्रह बृहस्पति (Jupiter) है।" }], flashcards: [{ front: "सबसे बड़ा ग्रह?", back: "बृहस्पति (Jupiter)" }], quiz: [{ q: "मनुष्य के शरीर में कितनी हड्डियाँ होती हैं?", options: ["106", "206", "306"], ans: 1, exp: "206" }] },
+      english_pri: { topic: "Class 1–5 Grammar", topicHi: "अंग्रेज़ी व्याकरण", notes: [{ title: "Articles", body: "• 'An' vowel sound से पहले लगता है (An apple, An honest man)।" }], flashcards: [{ front: "Article before Umbrella?", back: "An" }], quiz: [{ q: "He is ___ honest man.", options: ["a", "an", "the"], ans: 1, exp: "an" }] },
+      gk_pri: { topic: "Class 1–5 GK", topicHi: "सामान्य ज्ञान", notes: [{ title: "राष्ट्रीय प्रतीक", body: "• राष्ट्रीय पशु: बाघ | पक्षी: मोर | पुष्प: कमल | सबसे बड़ा महाद्वीप: एशिया।" }], flashcards: [{ front: "सबसे बड़ा महाद्वीप?", back: "एशिया (Asia)" }], quiz: [{ q: "सबसे बड़ा महाद्वीप कौन-सा है?", options: ["अफ्रीका", "एशिया", "यूरोप"], ans: 1, exp: "एशिया" }] },
+      maths_mid: { topic: "Class 6–8 Maths", topicHi: "कक्षा 6–8 गणित", notes: [{ title: "बीजगणित व ब्याज", body: "• (a+b)² = a²+2ab+b² | a²-b² = (a+b)(a-b) | SI = (P×R×T)/100 | वृत्त क्षेत्रफल = πr²" }], flashcards: [{ front: "a² - b² = ?", back: "(a + b)(a - b)" }], quiz: [{ q: "₹1000 पर 10% दर से 2 वर्ष का साधारण ब्याज?", options: ["₹100", "₹200", "₹150"], ans: 1, exp: "₹200" }] },
+      science_mid: { topic: "Class 6–8 Science", topicHi: "कक्षा 6–8 विज्ञान", notes: [{ title: "कोशिका व दाब", body: "• माइटोकॉन्ड्रिया कोशिका का ऊर्जा घर है। दाब का SI मात्रक पास्कल (Pa) है।" }], flashcards: [{ front: "कोशिका का ऊर्जा घर?", back: "माइटोकॉन्ड्रिया" }], quiz: [{ q: "दाब का SI मात्रक?", options: ["न्यूटन", "पास्कल", "जूल"], ans: 1, exp: "पास्कल" }] },
+      sst_mid: { topic: "Class 6–8 SST", topicHi: "कक्षा 6–8 सामाजिक विज्ञान", notes: [{ title: "संविधान व 1857", body: "• संविधान 26 जनवरी 1950 को लागू हुआ। 1857 की क्रांति मेरठ से शुरू हुई।" }], flashcards: [{ front: "संविधान कब लागू हुआ?", back: "26 जनवरी 1950" }], quiz: [{ q: "1857 की क्रांति कहाँ से शुरू हुई?", options: ["दिल्ली", "मेरठ", "झाँसी"], ans: 1, exp: "मेरठ" }] },
+      english_mid: { topic: "Class 6–8 English", topicHi: "कक्षा 6–8 अंग्रेज़ी", notes: [{ title: "Passive Voice", body: "• Passive में सदैव V3 लगती है (A song is sung by her)।" }], flashcards: [{ front: "Passive में Verb Form?", back: "V3" }], quiz: [{ q: "She sings a song.", options: ["A song is sung by her.", "A song was sung."], ans: 0, exp: "is/am/are + V3" }] },
+
+      /* ================= CLASS 10 + 5-YEAR PYQ (2022–2026) ================= */
+      maths_10: {
+        topic: "UP Board Class 10 Maths + 5-Year Solved Papers",
+        topicHi: "यूपी बोर्ड कक्षा 10 गणित सूत्र + 5 साल के हल प्रश्न-पत्र",
+        notes: [
+          { title: "1. सूत्र व परीक्षा पैटर्न (70 + 30 अंक)", body: "• OMR पर 20 MCQ + 50 अंक वर्णनात्मक | श्रीधराचार्य सूत्र: x = [-b ± √(b² - 4ac)] / 2a | sin²θ + cos²θ = 1" },
+          { title: "📜 2026 & 2025 Solved Paper (UP Board Class 10)", body: "• Q (2026): यदि 3x² - 12x + k = 0 के मूल बराबर हैं, तो k ज्ञात करें।\n  हल: D = b² - 4ac = 0 => (-12)² - 4(3)(k) = 0 => 144 = 12k => k = 12.\n• Q (2025): 3.5 सेमी त्रिज्या व 12 सेमी ऊँचाई वाले शंकु की तिर्यक ऊँचाई (l) व आयतन ज्ञात करें।\n  हल: l = √(3.5² + 12²) = 12.5 सेमी | आयतन = (1/3)πr²h = 154 घन सेमी।" },
+          { title: "📜 2024, 2023 & 2022 Solved Papers (UP Board Class 10)", body: "• Q (2024): HCF = 23, LCM = 1449, एक संख्या = 161, दूसरी संख्या ज्ञात करें।\n  हल: (23 × 1449) / 161 = 207.\n• Q (2023/2022): समांतर श्रेणी 3, 8, 13, 18... का कौन-सा पद 78 है?\n  हल: 3 + (n - 1)×5 = 78 => n = 16वाँ पद।" }
+        ],
+        flashcards: [{ front: "UP Board 10th OMR MCQ?", back: "20 प्रश्न (20 अंक)" }, { front: "श्रीधराचार्य सूत्र?", back: "x = [-b ± √(b² - 4ac)] / 2a" }],
+        quiz: [{ q: "UP Board 10th में OMR पर कितने MCQ आते हैं?", options: ["10", "20", "30", "50"], ans: 1, exp: "20 MCQ" }, { q: "यदि sin A = 3/5 है, तो cos A?", options: ["4/5", "3/4", "5/3"], ans: 0, exp: "4/5" }]
+      },
+      science_10: {
+        topic: "UP Board Class 10 Science + 5-Year Solved Papers",
+        topicHi: "यूपी बोर्ड कक्षा 10 विज्ञान + 5 साल के हल प्रश्न-पत्र",
+        notes: [
+          { title: "1. महत्वपूर्ण सूत्र व रासायनिक नाम", body: "• शुद्ध जल pH = 7 | POP: CaSO₄·½H₂O | दर्पण सूत्र: 1/f = 1/v + 1/u | ओम नियम: V = IR" },
+          { title: "📜 2026 & 2025 Solved Paper (UP Board Science)", body: "• Q (2026): निकट दृष्टि दोष (Myopia) का कारण व निवारण लिखिए।\n  हल: दूर की वस्तु स्पष्ट न दिखना; निवारण हेतु उचित फोकस दूरी का अवतल लेंस (Concave Lens) प्रयुक्त होता है।\n• Q (2025): बेकिंग सोडा बनाने की समीकरण लिखिए।\n  हल: Na₂CO₃ + H₂O + CO₂ → 2NaHCO₃ (सोडियम बाइकार्बोनेट)।" },
+          { title: "📜 2024, 2023 & 2022 Solved Papers (UP Board Science)", body: "• Q (2024/2022): 20 सेमी फोकस दूरी के उत्तल लेंस से 30 सेमी दूर रखी वस्तु का प्रतिबिंब कहाँ बनेगा?\n  हल: 1/v - 1/(-30) = 1/20 => 1/v = 1/60 => v = +60 सेमी (वास्तविक व उल्टा)।" }
+        ],
+        flashcards: [{ front: "प्लास्टर ऑफ पेरिस का सूत्र?", back: "CaSO₄·½H₂O" }],
+        quiz: [{ q: "शुद्ध जल का pH मान?", options: ["0", "5", "7", "14"], ans: 2, exp: "7" }]
+      },
+      sst_10: {
+        topic: "Class 10 SST + 5-Year Solved Papers",
+        topicHi: "कक्षा 10 सामाजिक विज्ञान + 5 साल के हल प्रश्न-पत्र",
+        notes: [{ title: "📜 2022–2026 Solved Questions (UP Board SST)", body: "• असहयोग आंदोलन (1920): 5 फरवरी 1922 को चौरी-चौरा कांड के कारण गांधीजी ने वापस लिया।\n• जलियाँवाला बाग हत्याकांड: 13 अप्रैल 1919 (अमृतसर) | भारत छोड़ो आंदोलन: अगस्त 1942 | सबसे उपजाऊ मिट्टी: जलोढ़ मिट्टी।" }],
+        flashcards: [{ front: "जलियाँवाला बाग हत्याकांड कब हुआ?", back: "13 अप्रैल 1919" }],
+        quiz: [{ q: "भारत छोड़ो आंदोलन कब शुरू हुआ?", options: ["1920", "1930", "1942"], ans: 2, exp: "1942" }]
+      },
+      english_10: {
+        topic: "Class 10 English + 5-Year Grammar Solutions",
+        topicHi: "कक्षा 10 अंग्रेज़ी + 5 साल के हल प्रश्न",
+        notes: [{ title: "📜 2022–2026 Solved Grammar (UP Board English)", body: "• Direct (2026): The teacher said to the boys, \"Work hard.\"\n  Indirect: The teacher advised the boys to work hard.\n• Active (2025): Who taught you English?\n  Passive: By whom were you taught English?" }],
+        flashcards: [{ front: "'Tomorrow' in Indirect Speech?", back: "The next day" }],
+        quiz: [{ q: "Ram said, \"I play football.\"", options: ["Ram said that he played football.", "Ram said he play."], ans: 0, exp: "Simple Past" }]
+      },
+
+      /* ================= CLASS 12 + 5-YEAR PYQ (2022–2026) ================= */
+      physics: {
+        topic: "Class 12 Physics + 5-Year Solved Papers (2022–2026)",
+        topicHi: "कक्षा 12 भौतिक विज्ञान + 5 साल के हल प्रश्न-पत्र",
+        notes: [
+          { title: "1. प्रमुख सूत्र (70 लिखित + 30 प्रयोगात्मक)", body: "• कूलॉम बल: F = (1/4πε₀)(q₁q₂/r²) | गॉस प्रमेय: Φ = q/ε₀ | डी-ब्रोग्ली: λ = h/mv" },
+          { title: "📜 2026 & 2025 Solved Paper (UP Board Class 12 Physics)", body: "• Q (2026): अनंत विस्तार की समतल आवेशित चादर के निकट वैद्युत क्षेत्र की तीव्रता?\n  हल: गॉस प्रमेय से E = σ / (2ε₀)।\n• Q (2025): व्हीटस्टोन सेतु के संतुलन की शर्त व ट्रांसफॉर्मर का सिद्धांत लिखिए।\n  हल: संतुलन शर्त P/Q = R/S; ट्रांसफॉर्मर अन्योन्य प्रेरण (Mutual Induction) पर कार्य करता है।" },
+          { title: "📜 2024, 2023 & 2022 Solved Papers (UP Board Physics)", body: "• Q (2024/2023): धारावाही वृत्ताकार कुंडली के केंद्र पर चुंबकीय क्षेत्र: B = μ₀NI / (2r)।\n• बोर की स्थायी कक्षा में इलेक्ट्रॉन का कोणीय संवेग: mvr = nh / (2π)।" }
+        ],
+        flashcards: [{ front: "डी-ब्रोग्ली तरंगदैर्ध्य सूत्र?", back: "λ = h / mv" }],
+        quiz: [{ q: "वैद्युत फ्लक्स (Φ) का SI मात्रक?", options: ["N·m²/C", "N/C", "फैरड"], ans: 0, exp: "N·m²/C" }]
+      },
+      chemistry: {
+        topic: "Class 12 Chemistry + 5-Year Solved Papers (2022–2026)",
+        topicHi: "कक्षा 12 रसायन विज्ञान + 5 साल के हल प्रश्न-पत्र",
+        notes: [
+          { title: "📜 2026 & 2025 Solved Paper (UP Board Chemistry)", body: "• Q (2026): राउल्ट नियम से अवाष्पशील विलेय का अणुभार सूत्र?\n  हल: M = (1000 × K_b × w) / (ΔT_b × W)।\n• Q (2025): प्रथम कोटि अभिक्रिया की अर्द्ध-आयु का सूत्र?\n  हल: t₁/₂ = 0.693 / k (प्रारंभिक सांद्रता पर निर्भर नहीं करती)।" },
+          { title: "📜 2024, 2023 & 2022 Important Reactions", body: "• कैनिजारो अभिक्रिया: α-हाइड्रोजन रहित एल्डिहाइड (HCHO) सांद्र NaOH से क्रिया कर ऐल्कोहॉल व अम्ल का लवण बनाते हैं।\n• एल्डोल संघनन, रोजेनमुंड अपचयन, हॉफमैन ब्रोमेमाइड अभिक्रिया।" }
+        ],
+        flashcards: [{ front: "प्रथम कोटि अभिक्रिया की अर्द्ध-आयु?", back: "t₁/₂ = 0.693 / k" }],
+        quiz: [{ q: "कौन-सा यौगिक कैनिजारो अभिक्रिया देता है?", options: ["CH₃CHO", "HCHO", "CH₃COCH₃"], ans: 1, exp: "HCHO में α-हाइड्रोजन नहीं होता।" }]
+      },
+      maths_12: {
+        topic: "Class 12 Maths + 5-Year Solved Papers (2022–2026)",
+        topicHi: "कक्षा 12 गणित + 5 साल के हल प्रश्न-पत्र",
+        notes: [{ title: "📜 2022–2026 Solved Questions (UP Board Maths 12)", body: "• सूत्र: d/dx(xⁿ) = n·xⁿ⁻¹ | ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C | A⁻¹ = adj(A)/|A|\n• Q (2025): समाकलन ∫₀^(π/2) [√sin x / (√sin x + √cos x)] dx का मान ज्ञात कीजिए।\n  हल: गुणधर्म ∫₀ᵃ f(x)dx = ∫₀ᵃ f(a-x)dx लगाने पर 2I = π/2 => I = π/4." }],
+        flashcards: [{ front: "आव्यूह A के व्युत्क्रम का सूत्र?", back: "A⁻¹ = adj(A) / |A|" }],
+        quiz: [{ q: "sin(2x) का अवकलन क्या होगा?", options: ["cos(2x)", "2 cos(2x)", "-2 cos(2x)"], ans: 1, exp: "2 cos(2x)" }]
+      },
+      biology: {
+        topic: "Class 12 Biology + 5-Year Solved Papers (2022–2026)",
+        topicHi: "कक्षा 12 जीव विज्ञान + 5 साल के हल प्रश्न-पत्र",
+        notes: [{ title: "📜 2022–2026 Solved Questions (UP Board Biology)", body: "• DNA का द्विकुंडलित मॉडल वॉटसन एवं क्रिक ने दिया; प्रतिबंधन एंडोन्यूक्लिएज को 'आणविक कैंची' कहते हैं।\n• Q (2025): द्विनिषेचन (Double Fertilization) क्या है? हल: सत्य निषेचन + त्रिसंलयन (आवृतबीजी पौधों में)।" }],
+        flashcards: [{ front: "'आणविक कैंची' किस एंजाइम को कहते हैं?", back: "प्रतिबंधन एंडोन्यूक्लिएज" }],
+        quiz: [{ q: "DNA में एडेनीन (A) किससे जुड़ता है?", options: ["ग्वानीन", "साइटोसीन", "थायमीन (T)"], ans: 2, exp: "A=T" }]
+      },
+      accountancy: { topic: "Class 11–12 Accountancy", topicHi: "कक्षा 11–12 लेखाशास्त्र", notes: [{ title: "लेखांकन समीकरण", body: "• Assets = Liabilities + Capital | Real Account: आने वाली वस्तु डेबिट, जाने वाली क्रेडिट।" }], flashcards: [{ front: "लेखांकन समीकरण?", back: "Assets = Liabilities + Capital" }], quiz: [{ q: "Real Account में किसे डेबिट करते हैं?", options: ["जो बाहर जाए", "जो व्यापार में आए"], ans: 1, exp: "आने वाली वस्तु" }] },
+      economics: { topic: "Class 11–12 Economics", topicHi: "कक्षा 11–12 अर्थशास्त्र", notes: [{ title: "राष्ट्रीय आय व RBI", body: "• भारत का केंद्रीय बैंक भारतीय रिज़र्व बैंक (RBI) है।" }], flashcards: [{ front: "भारत का केंद्रीय बैंक?", back: "RBI" }], quiz: [{ q: "कीमत बढ़ने पर मांग?", options: ["बढ़ती है", "घटती है"], ans: 1, exp: "घटती है" }] },
+      bst: { topic: "Class 11–12 Business Studies", topicHi: "कक्षा 11–12 व्यावसायिक अध्ययन", notes: [{ title: "प्रबंध के सिद्धांत", body: "• हेनरी फेयोल ने प्रबंध के 14 सिद्धांत दिए; नियोजन (Planning) पहला कार्य है।" }], flashcards: [{ front: "प्रबंध के 14 सिद्धांत किसने दिए?", back: "हेनरी फेयोल" }], quiz: [{ q: "प्रबंध का पहला कार्य?", options: ["नियंत्रण", "नियोजन (Planning)"], ans: 1, exp: "नियोजन" }] },
+      maths_com: { topic: "Class 11–12 Applied Maths", topicHi: "कक्षा 11–12 व्यावहारिक गणित", notes: [{ title: "चक्रवृद्धि ब्याज", body: "• A = P(1 + R/100)ⁿ" }], flashcards: [{ front: "चक्रवृद्धि मिश्रधन सूत्र?", back: "A = P(1 + R/100)ⁿ" }], quiz: [{ q: "2, 5, 8, 10, 12 की माध्यिका?", options: ["5", "8", "10"], ans: 1, exp: "8" }] },
+      history: { topic: "Class 11–12 History", topicHi: "कक्षा 11–12 इतिहास", notes: [{ title: "हड़प्पा व मौर्य काल", body: "• विशाल स्नानागार मोहनजोदड़ो में मिला; कलिंग युद्ध 261 ई.पू. में हुआ।" }], flashcards: [{ front: "कलिंग युद्ध कब हुआ?", back: "261 ईसा पूर्व" }], quiz: [{ q: "विशाल स्नानागार कहाँ मिला?", options: ["हड़प्पा", "मोहनजोदड़ो"], ans: 1, exp: "मोहनजोदड़ो" }] },
+      polsci: { topic: "Class 11–12 Political Science", topicHi: "कक्षा 11–12 राजनीति विज्ञान", notes: [{ title: "संसद व संयुक्त राष्ट्र", body: "• संयुक्त राष्ट्र संघ (UN) की स्थापना 24 अक्टूबर 1945 को हुई।" }], flashcards: [{ front: "UN की स्थापना कब हुई?", back: "24 अक्टूबर 1945" }], quiz: [{ q: "लोकसभा सांसद बनने की न्यूनतम आयु?", options: ["18", "21", "25 वर्ष"], ans: 2, exp: "25 वर्ष" }] },
+      geography: { topic: "Class 11–12 Geography", topicHi: "कक्षा 11–12 भूगोल", notes: [{ title: "फसलें व पृथ्वी", body: "• खरीफ: धान, मक्का | रबी: गेहूँ, सरसों।" }], flashcards: [{ front: "गेहूँ किस ऋतु की फसल है?", back: "रबी फसल" }], quiz: [{ q: "खरीफ फसल कौन-सी है?", options: ["गेहूँ", "धान (चावल)"], ans: 1, exp: "धान" }] },
+      psychology: { topic: "Class 11–12 Psychology", topicHi: "कक्षा 11–12 मनोविज्ञान", notes: [{ title: "बुद्धिलब्धि (IQ)", body: "• IQ = (मानसिक आयु / वास्तविक आयु) × 100" }], flashcards: [{ front: "IQ का सूत्र?", back: "(MA / CA) × 100" }], quiz: [{ q: "MA = CA होने पर IQ कितना होगा?", options: ["50", "100", "120"], ans: 1, exp: "100" }] }
+    };
+
+    let state = {
+      lang: 'en', stage: 'pre', grade: 'Nursery', stream: 'Science', subject: null, module: 'notes', fcIdx: 0, fcFlipped: false, qIdx: 0, qScore: 0, qAns: null, kidsStars: 0,
+      uploadedFiles: JSON.parse(localStorage.getItem('vidyasetu_files')) || [],
+      feedbacks: JSON.parse(localStorage.getItem('vidyasetu_feedbacks')) || [{ id: 1, name: "Aarav Sharma", grade: "Class 10", rating: "⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)", msg: "UP Board 10th के सूत्र और 5-Year Solved Papers बहुत उपयोगी हैं!", date: "2026" }],
       stats: JSON.parse(localStorage.getItem('vidyasetu_stats')) || { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 50 }
     };
 
     function init() { renderStages(); renderGrades(); selectDefaultSubject(); updateStatsUI(); }
-    function toggleDrawer(open) {
-      document.getElementById('sideDrawer').classList.toggle('hidden', !open);
-      document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
-    }
-    function openAdminPanel() {
-      const pin = prompt("🔐 Enter Admin PIN to Upload PDF / Photo:");
-      if (pin === ADMIN_PIN) { switchView('admin'); renderAdminFiles(); }
-      else if (pin !== null) { alert("❌ Wrong Admin PIN!"); }
-    }
+    function toggleDrawer(open) { document.getElementById('sideDrawer').classList.toggle('hidden', !open); document.getElementById('drawerBackdrop').classList.toggle('hidden', !open); }
+    function openAdminPanel() { const pin = prompt("🔐 Enter Admin PIN:"); if (pin === ADMIN_PIN) { switchView('admin'); renderAdminFiles(); } else if (pin !== null) alert("❌ Wrong PIN!"); }
     function handleAdminUpload() {
-      const grade = document.getElementById('adminGrade').value;
-      const title = document.getElementById('adminTitle').value.trim();
-      const file = document.getElementById('adminFile').files[0];
-      if (!title || !file) { alert("Please enter a Title and select a file!"); return; }
-      if (file.size > 3 * 1024 * 1024) { alert("File size must be under 3 MB."); return; }
+      const grade = document.getElementById('adminGrade').value, title = document.getElementById('adminTitle').value.trim(), file = document.getElementById('adminFile').files[0];
+      if (!title || !file) return alert("Please enter Title and select file!");
+      if (file.size > 3 * 1024 * 1024) return alert("Max size 3 MB!");
       const reader = new FileReader();
       reader.onload = function(e) {
         state.uploadedFiles.unshift({ id: Date.now(), grade, title, fileName: file.name, fileType: file.type, dataUrl: e.target.result, date: new Date().toLocaleDateString() });
         localStorage.setItem('vidyasetu_files', JSON.stringify(state.uploadedFiles));
-        document.getElementById('adminTitle').value = '';
-        document.getElementById('adminFile').value = '';
-        document.getElementById('adminMsg').textContent = "✅ Uploaded! Students can now view & download it in 'PDF & Photos' tab.";
-        renderAdminFiles();
+        document.getElementById('adminTitle').value = ''; document.getElementById('adminFile').value = '';
+        document.getElementById('adminMsg').textContent = "✅ Uploaded!"; renderAdminFiles();
       };
       reader.readAsDataURL(file);
     }
-    function deleteAdminFile(id) {
-      state.uploadedFiles = state.uploadedFiles.filter(f => f.id !== id);
-      localStorage.setItem('vidyasetu_files', JSON.stringify(state.uploadedFiles));
-      renderAdminFiles();
-    }
+    function deleteAdminFile(id) { state.uploadedFiles = state.uploadedFiles.filter(f => f.id !== id); localStorage.setItem('vidyasetu_files', JSON.stringify(state.uploadedFiles)); renderAdminFiles(); }
     function renderAdminFiles() {
       const box = document.getElementById('adminUploadedList');
-      if (!state.uploadedFiles.length) { box.innerHTML = `<div class="section-sub">No files uploaded yet.</div>`; return; }
-      box.innerHTML = state.uploadedFiles.map(f => `
-        <div class="note-box" style="display:flex;justify-content:space-between;align-items:center;">
-          <div><div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div><div class="section-sub">Class: <b>${f.grade}</b> • ${f.fileName} (${f.date})</div></div>
-          <button class="btn" style="color:#ef4444;" onclick="deleteAdminFile(${f.id})">🗑️ Delete</button>
-        </div>
-      `).join('');
+      box.innerHTML = state.uploadedFiles.length ? state.uploadedFiles.map(f => `<div class="note-box" style="display:flex;justify-content:space-between;align-items:center;"><div><div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div><div class="section-sub">Class: <b>${f.grade}</b> • ${f.fileName}</div></div><button class="btn" style="color:#ef4444;" onclick="deleteAdminFile(${f.id})">🗑️ Delete</button></div>`).join('') : `<div class="section-sub">No files uploaded yet.</div>`;
     }
-    function submitFeedback(sendWhatsApp) {
-      const name = document.getElementById('fbName').value.trim();
-      const grade = document.getElementById('fbClass').value;
-      const rating = document.getElementById('fbRating').value;
-      const msg = document.getElementById('fbMessage').value.trim();
-      if (!name || !msg) { alert("कृपया अपना नाम और सुझाव लिखें!"); return; }
+    function submitFeedback(sendWA) {
+      const name = document.getElementById('fbName').value.trim(), grade = document.getElementById('fbClass').value, rating = document.getElementById('fbRating').value, msg = document.getElementById('fbMessage').value.trim();
+      if (!name || !msg) return alert("कृपया नाम और सुझाव लिखें!");
       state.feedbacks.unshift({ id: Date.now(), name, grade, rating, msg, date: new Date().toLocaleDateString() });
       localStorage.setItem('vidyasetu_feedbacks', JSON.stringify(state.feedbacks));
-      document.getElementById('fbName').value = '';
-      document.getElementById('fbMessage').value = '';
-      document.getElementById('fbStatusMsg').textContent = "✅ धन्यवाद! आपका Feedback सेव हो गया है।";
-      renderFeedbackList();
-      if (sendWhatsApp) {
-        const waText = `🎓 *VidyaSetu App Feedback*\n👤 Name: ${name}\n📚 Class: ${grade}\n⭐ Rating: ${rating}\n💬 Message: ${msg}\n🌐 ${APP_URL}`;
-        window.open("https://wa.me/?text=" + encodeURIComponent(waText), "_blank");
-      }
+      document.getElementById('fbName').value = ''; document.getElementById('fbMessage').value = '';
+      document.getElementById('fbStatusMsg').textContent = "✅ धन्यवाद! आपका Feedback सेव हो गया है।"; renderFeedbackList();
+      if (sendWA) window.open("https://wa.me/?text=" + encodeURIComponent(`🎓 *VidyaSetu Feedback*\n👤 ${name} (${grade})\n⭐ ${rating}\n💬 ${msg}\n🌐 ${APP_URL}`), "_blank");
     }
     function renderFeedbackList() {
       const box = document.getElementById('feedbackListContainer');
-      if (!box) return;
-      box.innerHTML = state.feedbacks.map(f => `
-        <div class="note-box">
-          <div class="note-top"><div class="note-title">👤 ${f.name} <span style="font-size:12px;color:#64748b;">(${f.grade})</span></div><span style="font-size:12px;font-weight:700;color:#d97706;">${f.rating}</span></div>
-          <div class="note-text">${f.msg}</div><div class="section-sub" style="margin-top:6px;">📅 ${f.date}</div>
-        </div>
-      `).join('');
+      if (box) box.innerHTML = state.feedbacks.map(f => `<div class="note-box"><div class="note-top"><div class="note-title">👤 ${f.name} (${f.grade})</div><span style="font-size:12px;font-weight:700;color:#d97706;">${f.rating}</span></div><div class="note-text">${f.msg}</div></div>`).join('');
     }
     function shareApp() {
-      const shareText = `🎓 VidyaSetu - KG to 12th Smart Learning App (CEO: Kanhaiya Tiwari)!\nHindi & English Notes, Talking Poems, PDFs, Flashcards & MCQ Quiz:\n${APP_URL}`;
-      if (navigator.share) { navigator.share({ title: "VidyaSetu Smart School", text: shareText, url: APP_URL }).catch(() => {}); }
-      else { window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank"); }
+      const t = `🎓 VidyaSetu - KG to 12th Smart School (CEO: Kanhaiya Tiwari)\n${APP_URL}`;
+      if (navigator.share) navigator.share({ title: "VidyaSetu", text: t, url: APP_URL }).catch(() => {});
+      else window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank");
     }
     function toggleLanguage() {
       state.lang = state.lang === 'en' ? 'hi' : 'en';
-      const btn = document.getElementById('langToggleBtn');
-      btn.classList.toggle('hi-active', state.lang === 'hi');
-      btn.textContent = state.lang === 'hi' ? '🌐 English' : '🌐 हिंदी / EN';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (i18n[state.lang][k]) el.textContent = i18n[state.lang][k];
-      });
-      renderStages(); renderGrades();
-      const list = getSubjects();
-      renderSubjects(list);
-      if (state.subject) selectSubject(list.find(s => s.id === state.subject.id) || list[0]);
+      const btn = document.getElementById('langToggleBtn'); btn.classList.toggle('hi-active', state.lang === 'hi'); btn.textContent = state.lang === 'hi' ? '🌐 English' : '🌐 हिंदी / EN';
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[state.lang][k]) el.textContent = i18n[state.lang][k]; });
+      renderStages(); renderGrades(); const list = getSubjects(); renderSubjects(list); if (state.subject) selectSubject(list.find(s => s.id === state.subject.id) || list[0]);
     }
     function switchView(v) {
-      ['Learn', 'Progress', 'Feedback', 'Admin'].forEach(name => {
-        document.getElementById('view' + name).classList.toggle('hidden', v !== name.toLowerCase());
-      });
-      document.getElementById('navLearn').classList.toggle('active', v === 'learn');
-      document.getElementById('navProgress').classList.toggle('active', v === 'progress');
-      if (v === 'progress') updateStatsUI();
-      if (v === 'feedback') renderFeedbackList();
-      if (v === 'learn') switchModule(state.module);
+      ['Learn', 'Progress', 'Feedback', 'Admin'].forEach(n => document.getElementById('view' + n).classList.toggle('hidden', v !== n.toLowerCase()));
+      document.getElementById('navLearn').classList.toggle('active', v === 'learn'); document.getElementById('navProgress').classList.toggle('active', v === 'progress');
+      if (v === 'progress') updateStatsUI(); if (v === 'feedback') renderFeedbackList(); if (v === 'learn') switchModule(state.module);
     }
-    function renderStages() {
-      document.getElementById('stageTabs').innerHTML = stages.map(st => `
-        <button class="stage-btn ${state.stage === st.id ? 'active' : ''}" onclick="selectStage('${st.id}')">
-          <div class="stage-name">${state.lang === 'hi' ? st.nameHi : st.name}</div>
-          <div class="stage-sub">${state.lang === 'hi' ? st.subHi : st.sub}</div>
-        </button>
-      `).join('');
-    }
+    function renderStages() { document.getElementById('stageTabs').innerHTML = stages.map(st => `<button class="stage-btn ${state.stage === st.id ? 'active' : ''}" onclick="selectStage('${st.id}')"><div class="stage-name">${state.lang === 'hi' ? st.nameHi : st.name}</div><div class="stage-sub">${state.lang === 'hi' ? st.subHi : st.sub}</div></button>`).join(''); }
     function selectStage(id) { state.stage = id; state.grade = stages.find(s => s.id === id).grades[0]; renderStages(); renderGrades(); selectDefaultSubject(); }
     function formatGrade(g) { return state.lang === 'hi' ? (gradeHiMap[g] || g) : g; }
     function renderGrades() {
       const st = stages.find(s => s.id === state.stage);
-      document.getElementById('gradePills').innerHTML = st.grades.map(g => `
-        <button class="grade-pill ${state.grade === g ? 'active' : ''}" onclick="selectGrade('${g}')">${formatGrade(g)}</button>
-      `).join('');
+      document.getElementById('gradePills').innerHTML = st.grades.map(g => `<button class="grade-pill ${state.grade === g ? 'active' : ''}" onclick="selectGrade('${g}')">${formatGrade(g)}</button>`).join('');
       const is11_12 = state.grade === 'Class 11' || state.grade === 'Class 12';
       document.getElementById('streamContainer').classList.toggle('hidden', !is11_12);
-      if (is11_12) {
-        document.getElementById('streamPills').innerHTML = ['Science', 'Commerce', 'Arts'].map(s => `
-          <button class="stream-btn ${state.stream === s ? 'active' : ''}" onclick="selectStream('${s}')">${state.lang === 'hi' ? streamHiMap[s] : s}</button>
-        `).join('');
-      }
-      const streamLabel = state.lang === 'hi' ? streamHiMap[state.stream] : state.stream;
-      document.getElementById('activeClassDisplay').textContent = is11_12 ? `${formatGrade(state.grade)} (${streamLabel})` : formatGrade(state.grade);
+      if (is11_12) document.getElementById('streamPills').innerHTML = ['Science', 'Commerce', 'Arts'].map(s => `<button class="stream-btn ${state.stream === s ? 'active' : ''}" onclick="selectStream('${s}')">${state.lang === 'hi' ? streamHiMap[s] : s}</button>`).join('');
+      document.getElementById('activeClassDisplay').textContent = is11_12 ? `${formatGrade(state.grade)} (${state.lang === 'hi' ? streamHiMap[state.stream] : state.stream})` : formatGrade(state.grade);
     }
     function selectGrade(g) { state.grade = g; renderGrades(); selectDefaultSubject(); }
     function selectStream(s) { state.stream = s; renderGrades(); selectDefaultSubject(); }
@@ -476,57 +498,32 @@
       return subjectsByStage.streams[state.stream];
     }
     function selectDefaultSubject() { const list = getSubjects(); renderSubjects(list); selectSubject(list[0]); }
-    function renderSubjects(list) {
-      document.getElementById('subjectGrid').innerHTML = list.map(sub => `
-        <button class="sub-card ${sub.color} ${state.subject && state.subject.id === sub.id ? 'active' : ''}" onclick='selectSubject(${JSON.stringify(sub)})'>
-          <div class="sub-icon">${sub.icon}</div>
-          <div><div class="sub-name">${state.lang === 'hi' && sub.nameHi ? sub.nameHi : sub.name}</div><div class="sub-grade">${formatGrade(state.grade)}</div></div>
-        </button>
-      `).join('');
-    }
+    function renderSubjects(list) { document.getElementById('subjectGrid').innerHTML = list.map(sub => `<button class="sub-card ${sub.color} ${state.subject && state.subject.id === sub.id ? 'active' : ''}" onclick='selectSubject(${JSON.stringify(sub)})'><div class="sub-icon">${sub.icon}</div><div><div class="sub-name">${state.lang === 'hi' && sub.nameHi ? sub.nameHi : sub.name}</div><div class="sub-grade">${formatGrade(state.grade)}</div></div></button>`).join(''); }
     function selectSubject(sub) {
-      state.subject = sub; state.fcIdx = 0; state.fcFlipped = false; state.qIdx = 0; state.qScore = 0; state.qAns = null;
-      renderSubjects(getSubjects());
+      state.subject = sub; state.fcIdx = 0; state.fcFlipped = false; state.qIdx = 0; state.qScore = 0; state.qAns = null; renderSubjects(getSubjects());
       document.getElementById('wsGradeLabel').textContent = formatGrade(state.grade);
       document.getElementById('wsSubjectTitle').textContent = `${sub.icon} ${state.lang === 'hi' && sub.nameHi ? sub.nameHi : sub.name}`;
-      const data = getData(sub);
-      document.getElementById('wsTopicTag').textContent = (state.lang === 'hi' && data.topicHi) ? data.topicHi : data.topic;
+      const data = getData(sub); document.getElementById('wsTopicTag').textContent = (state.lang === 'hi' && data.topicHi) ? data.topicHi : data.topic;
       const isKid = state.stage === 'pre' || state.grade === 'Class 1' || state.grade === 'Class 2';
       document.getElementById('tabKids').classList.toggle('hidden', !isKid);
       if (!isKid && state.module === 'kids') state.module = 'notes';
       switchModule(state.module);
     }
-    function getData(sub) {
-      return contentDB[sub.id] || { topic: `${state.grade} • Core Concepts`, notes: [{ title: sub.name, body: "Notes coming soon." }], flashcards: [{ front: sub.name, back: "Study regularly." }], quiz: [{ q: "Ready to learn?", options: ["Yes", "No"], ans: 0, exp: "Great!" }] };
-    }
+    function getData(sub) { return contentDB[sub.id] || { topic: sub.name, notes: [{ title: sub.name, body: "Notes ready." }], flashcards: [{ front: sub.name, back: "Keep learning!" }], quiz: [{ q: "Ready?", options: ["Yes", "No"], ans: 0, exp: "Great!" }] }; }
     function renderPoemsHTML() {
-      return `
-        <div style="margin-bottom:18px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="section-title">🎵 4 Talking English Poems</div><button class="btn" onclick="stopSpeech()">⏹️ Stop</button></div>
-          <div class="poem-grid">${kgPoems.english.map((p, idx) => `<div class="poem-card"><div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div><button class="speak-pill" onclick="speakPoem('en', ${idx})">🔊 Listen Poem</button></div>`).join('')}</div>
-        </div>
-        <div style="margin-bottom:18px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="section-title">🎶 4 बोलती हिंदी कविताएँ</div><button class="btn" onclick="stopSpeech()">⏹️ बंद करें</button></div>
-          <div class="poem-grid">${kgPoems.hindi.map((p, idx) => `<div class="poem-card hindi"><div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div><button class="speak-pill" style="background:#d1fae5;color:#065f46;border-color:#6ee7b7;" onclick="speakPoem('hi', ${idx})">🔊 कविता सुनें</button></div>`).join('')}</div>
-        </div>`;
+      return `<div style="margin-bottom:18px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="section-title">🎵 4 Talking English Poems</div><button class="btn" onclick="stopSpeech()">⏹️ Stop</button></div><div class="poem-grid">${kgPoems.english.map((p, i) => `<div class="poem-card"><div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div><button class="speak-pill" onclick="speakPoem('en', ${i})">🔊 Listen Poem</button></div>`).join('')}</div></div><div style="margin-bottom:18px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="section-title">🎶 4 बोलती हिंदी कविताएँ</div><button class="btn" onclick="stopSpeech()">⏹️ बंद करें</button></div><div class="poem-grid">${kgPoems.hindi.map((p, i) => `<div class="poem-card hindi"><div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div><button class="speak-pill" style="background:#d1fae5;color:#065f46;border-color:#6ee7b7;" onclick="speakPoem('hi', ${i})">🔊 कविता सुनें</button></div>`).join('')}</div></div>`;
     }
     function switchModule(mod) {
       state.module = mod;
-      ['notes', 'files', 'flashcards', 'quiz', 'kids'].forEach(m => {
-        const el = document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1));
-        if (el) el.classList.toggle('active', m === mod);
-      });
-      const box = document.getElementById('moduleContent');
-      const data = getData(state.subject);
+      ['notes', 'files', 'flashcards', 'quiz', 'kids'].forEach(m => { const el = document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1)); if (el) el.classList.toggle('active', m === mod); });
+      const box = document.getElementById('moduleContent'), data = getData(state.subject);
       if (mod === 'notes') {
-   }
         const copyTxt = state.lang === 'hi' ? '📋 कॉपी करें' : '📋 Copy';
         const poemsBlock = (state.subject && state.subject.id === 'rhymes') ? renderPoemsHTML() : '';
         box.innerHTML = poemsBlock + data.notes.map(n => `<div class="note-box"><div class="note-top"><div class="note-title">${n.title}</div><button class="copy-btn" onclick="navigator.clipboard.writeText(\`${n.title}: ${n.body.replace(/`/g, '')}\`)">${copyTxt}</button></div><div class="note-text">${n.body}</div></div>`).join('');
       } else if (mod === 'files') {
         const matching = state.uploadedFiles.filter(f => f.grade === state.grade || f.grade === 'ALL');
-        if (!matching.length) { box.innerHTML = `<div style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:8px;">📂</div><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के लिए कोई PDF या फोटो अपलोड नहीं हुई है।</div></div>`; return; }
-        box.innerHTML = matching.map(f => `<div class="note-box"><div class="note-top"><div><div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div><div class="section-sub">${f.fileName} • ${f.date}</div></div><a href="${f.dataUrl}" download="${f.fileName}" class="copy-btn">⬇️ Download</a></div>${f.fileType.startsWith('image/') ? `<img src="${f.dataUrl}" class="file-preview-img" />` : `<a href="${f.dataUrl}" target="_blank" class="btn btn-primary">📖 Open PDF</a>`}</div>`).join('');
+        box.innerHTML = matching.length ? matching.map(f => `<div class="note-box"><div class="note-top"><div><div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div><div class="section-sub">${f.fileName} • ${f.date}</div></div><a href="${f.dataUrl}" download="${f.fileName}" class="copy-btn">⬇️ Download</a></div>${f.fileType.startsWith('image/') ? `<img src="${f.dataUrl}" class="file-preview-img" />` : `<a href="${f.dataUrl}" target="_blank" class="btn btn-primary">📖 Open PDF</a>`}</div>`).join('') : `<div style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:8px;">📂</div><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के लिए कोई PDF या फोटो अपलोड नहीं हुई है।</div></div>`;
       } else if (mod === 'flashcards') {
         const c = data.flashcards[state.fcIdx];
         box.innerHTML = `<div class="fc-wrap"><div class="section-sub">Card ${state.fcIdx + 1} / ${data.flashcards.length}</div><div class="fc-card ${state.fcFlipped ? 'flipped' : ''}" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')"><div class="fc-tag">${state.fcFlipped ? 'Answer' : 'Question'}</div><div class="fc-text">${state.fcFlipped ? c.back : c.front}</div></div><div class="btn-row"><button class="btn" onclick="state.fcIdx=(state.fcIdx-1+${data.flashcards.length})%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">← Prev</button><button class="btn btn-primary" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')">Flip</button><button class="btn" onclick="state.fcIdx=(state.fcIdx+1)%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">Next →</button></div></div>`;
@@ -545,33 +542,14 @@
         }
       }
     }
-    function ansQuiz(i) {
-      if (state.qAns !== null) return;
-      state.qAns = i; const q = getData(state.subject).quiz[state.qIdx]; state.stats.totalQ++;
-      if (i === q.ans) { state.qScore++; state.stats.correctQ++; state.stats.points += 20; }
-      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); switchModule('quiz');
-    }
-    function nextQ() {
-      state.qIdx++; state.qAns = null;
-      if (state.qIdx >= getData(state.subject).quiz.length) { state.stats.quizzes++; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); }
-      switchModule('quiz');
-    }
+    function ansQuiz(i) { if (state.qAns !== null) return; state.qAns = i; const q = getData(state.subject).quiz[state.qIdx]; state.stats.totalQ++; if (i === q.ans) { state.qScore++; state.stats.correctQ++; state.stats.points += 20; } localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); switchModule('quiz'); }
+    function nextQ() { state.qIdx++; state.qAns = null; if (state.qIdx >= getData(state.subject).quiz.length) { state.stats.quizzes++; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); } switchModule('quiz'); }
     function speak(l, w) { state.kidsStars++; state.stats.points += 5; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${l} for ${w}`)); } switchModule('kids'); }
     function speakNum(n, w) { state.kidsStars++; state.stats.points += 5; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${n}, ${w}`)); } switchModule('kids'); }
-    function speakPoem(langType, idx) {
-      const p = kgPoems[langType][idx]; state.kidsStars += 2; state.stats.points += 10;
-      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
-      if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(p.text); u.lang = langType === 'hi' ? 'hi-IN' : 'en-US'; u.rate = 0.88; window.speechSynthesis.speak(u); }
-      if (state.module === 'kids') switchModule('kids');
-    }
+    function speakPoem(langType, idx) { const p = kgPoems[langType][idx]; state.kidsStars += 2; state.stats.points += 10; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(p.text); u.lang = langType === 'hi' ? 'hi-IN' : 'en-US'; u.rate = 0.88; window.speechSynthesis.speak(u); } if (state.module === 'kids') switchModule('kids'); }
     function stopSpeech() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
     function resetProgress() { state.stats = { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 0 }; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); updateStatsUI(); }
-    function updateStatsUI() {
-      document.getElementById('statStreak').textContent = `${state.stats.streak} Day`;
-      document.getElementById('statQuizzes').textContent = state.stats.quizzes;
-      document.getElementById('statAccuracy').textContent = `${state.stats.totalQ ? Math.round((state.stats.correctQ / state.stats.totalQ) * 100) : 0}%`;
-      document.getElementById('statPoints').textContent = `${state.stats.points} XP`;
-    }
+    function updateStatsUI() { document.getElementById('statStreak').textContent = `${state.stats.streak} Day`; document.getElementById('statQuizzes').textContent = state.stats.quizzes; document.getElementById('statAccuracy').textContent = `${state.stats.totalQ ? Math.round((state.stats.correctQ / state.stats.totalQ) * 100) : 0}%`; document.getElementById('statPoints').textContent = `${state.stats.points} XP`; }
     init();
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   </script>
