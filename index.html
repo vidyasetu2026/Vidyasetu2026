@@ -1,13 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-512.png.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VidyaSetu - KG to 12th Smart Learning App</title>
   <meta name="theme-color" content="#4f46e5" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="Gemini_Generated_Image_nhm9ianhm9ianhm9.png" />
 
   <style>
     :root {
@@ -51,11 +50,12 @@
     }
     .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
     .logo-box {
-      width: 38px; height: 38px; border-radius: 11px;
+      width: 40px; height: 40px; border-radius: 11px;
       background: linear-gradient(135deg, #4f46e5, #7c3aed);
       color: #fff; font-weight: 800; font-size: 19px;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 10px rgba(79,70,229,0.25);
+      overflow: hidden;
     }
     .brand-title { font-weight: 800; font-size: 17px; line-height: 1.1; }
     .brand-sub { font-size: 10px; color: var(--muted); font-weight: 600; }
@@ -168,12 +168,12 @@
     /* Notes & Files */
     .note-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
     .note-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .note-title { font-weight: 800; font-size: 15px; }
+    .note-title { font-weight: 800; font-size: 15px; color: #1e1b4b; }
     .copy-btn {
       background: var(--primary-light); color: var(--primary); border: none;
       padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
     }
-    .note-text { font-size: 14px; color: #334155; white-space: pre-line; }
+    .note-text { font-size: 14px; color: #334155; white-space: pre-line; line-height: 1.7; }
 
     /* Admin Form */
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
@@ -248,7 +248,7 @@
     <button class="drawer-item" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="openAdminPanel();toggleDrawer(false)">🔐 Admin Upload (PDF / Photo)</button>
     <button class="drawer-item" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0;" onclick="shareApp();toggleDrawer(false)">📤 Share VidyaSetu App</button>
     <div style="margin-top:auto;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px;">
-      <b>VidyaSetu Smart School</b><br/>KG to 12th Complete Learning App<br/>YouTube: @Vidyasetu2026
+      <b>VidyaSetu Smart School</b><br/>KG to 12th Complete Learning App<br/>Website: vidyasetu2026.tiiny.site
     </div>
   </aside>
 
@@ -257,7 +257,7 @@
       <div class="left-head">
         <button class="menu-btn" onclick="toggleDrawer(true)" title="Menu">☰</button>
         <div class="brand" onclick="switchView('learn')">
-          <div class="logo-box"><img src="icon-512.png.png" alt="VidyaSetu" style="width:42px; height:42px; border-radius:10px; object-fit:cover;"></div>
+          <div class="logo-box"><img src="Gemini_Generated_Image_nhm9ianhm9ianhm9.png" alt="VidyaSetu" style="width:40px; height:40px; border-radius:10px; object-fit:cover;"></div>
           <div>
             <div class="brand-title">VidyaSetu</div>
             <div class="brand-sub" data-i18n="tagline">KG to 12th Smart School</div>
@@ -398,7 +398,7 @@
   </main>
 
   <script>
-    const ADMIN_PIN = "2026"; // Change your secret PIN here
+    const ADMIN_PIN = "2026";
 
     const i18n = {
       en: {
@@ -427,9 +427,9 @@
     const subjectsByStage = {
       pre: [
         { id: 'alphabets', name: 'Alphabets & Phonics', icon: '🔤', color: 'c-amber' },
-        { id: 'numbers', name: 'Numbers & Counting', icon: '🔢', color: 'c-blue' },
+        { id: 'numbers', name: 'Numbers & Tables', icon: '🔢', color: 'c-blue' },
         { id: 'shapes', name: 'Colors & Shapes', icon: '🎨', color: 'c-purple' },
-        { id: 'rhymes', name: 'Stories & Rhymes', icon: '🧸', color: 'c-green' }
+        { id: 'rhymes', name: 'Stories & GK', icon: '🧸', color: 'c-green' }
       ],
       primary: [
         { id: 'maths_pri', name: 'Mathematics', icon: '➕', color: 'c-blue' },
@@ -473,18 +473,134 @@
 
     const contentDB = {
       alphabets: {
-        topic: "A–Z Alphabets, Hindi Varnamala & Phonics",
+        topic: "Complete A–Z Alphabets, Phonics, Words & Opposites (KG)",
         notes: [
-          { title: "A to Z Words (अंग्रेजी वर्णमाला)", body: "🍎 A - Apple | ⚽ B - Ball | 🐱 C - Cat | 🐶 D - Dog | 🐘 E - Elephant\n🐠 F - Fish | 🍇 G - Grapes | 🏠 H - House | 🍦 I - Ice Cream | 🃏 J - Joker\n🪁 K - Kite | 🦁 L - Lion | 🐒 M - Monkey | 🪺 N - Nest | 🍊 O - Orange\n🦚 P - Peacock | 👑 Q - Queen | 🐇 R - Rabbit | ☀️ S - Sun | 🐅 T - Tiger\n☂️ U - Umbrella | 🚐 V - Van | ⌚ W - Watch | 🎄 X - Xmas | 🐃 Y - Yak | 🦓 Z - Zebra" },
-          { title: "Vowels & Consonants (स्वर और व्यंजन)", body: "Vowels (5): A, E, I, O, U\nConsonants (21): B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Y, Z" }
+          {
+            title: "1. A to Z Complete Vocabulary (5 Words Each Letter)",
+            body: "🍎 A: Apple (सेब), Ant (चींटी), Aeroplane (हवाई जहाज), Axe (कुल्हाड़ी), Alligator (मगरमच्छ)\n⚽ B: Ball (गेंद), Bat (बल्ला), Boy (लड़का), Banana (केला), Butterfly (तितली)\n🐱 C: Cat (बिल्ली), Car (कार), Cup (कप), Cow (गाय), Cake (केक)\n🐶 D: Dog (कुत्ता), Duck (बत्तख), Drum (ढोल), Doll (गुड़िया), Door (दरवाजा)\n🐘 E: Elephant (हाथी), Egg (अंडा), Engine (इंजन), Eye (आँख), Eagle (बाज)\n🐠 F: Fish (मछली), Fan (पंखा), Frog (मेंढक), Flower (फूल), Flag (झंडा)\n🍇 G: Grapes (अंगूर), Girl (लड़की), Goat (बकरी), Gun (बंदूक), Gift (उपहार)\n🏠 H: Hat (टोपी), Hen (मुर्गी), House (घर), Horse (घोड़ा), Hand (हाथ)\n🍦 I: Ice Cream (आइसक्रीम), Igloo (बर्फ का घर), Inkpot (दवात), Insect (कीड़ा), Iron (प्रेस)\n🃏 J: Jug (जग), Joker (जोकर), Jam (जैम), Jeep (जीप), Jellyfish (जेलीफिश)\n🪁 K: Kite (पतंग), King (राजा), Key (चाबी), Kangaroo (कंगारू), Kettle (केतली)\n🦁 L: Lion (शेर), Leaf (पत्ता), Lamp (दीपक), Lock (ताला), Lemon (नींबू)\n🐒 M: Monkey (बंदर), Mango (आम), Moon (चाँद), Mat (चटाई), Milk (दूध)\n🪺 N: Nest (घोंसला), Net (जाल), Nose (नाक), Nurse (नर्स), Nut (अखरोट)\n🍊 O: Orange (संतरा), Owl (उल्लू), Onion (प्याज), Ostrich (शुतुरमुर्ग), Octopus (ऑक्टोपस)\n🦚 P: Parrot (तोता), Pen (कलम), Pig (सूअर), Peacock (मोर), Pencil (पेंसिल)\n👑 Q: Queen (रानी), Quilt (रजाई), Quill (पंख), Quail (बटेर), Queue (कतार)\n🐇 R: Rabbit (खरगोश), Rose (गुलाब), Rat (चूहा), Ring (अंगूठी), Rainbow (इंद्रधनुष)\n☀️ S: Sun (सूरज), Ship (जहाज), Star (तारा), Snake (साँप), Spoon (चम्मच)\n🐅 T: Tiger (बाघ), Tree (पेड़), Top (लट्टू), Train (रेलगाड़ी), Table (मेज)\n☂️ U: Umbrella (छाता), Urn (कलश), Uniform (वर्दी), Unicorn (यूनिकॉर्न), Uncle (चाचा)\n🚐 V: Van (वैन), Violin (वायलिन), Vase (फूलदान), Vulture (गिद्ध), Vegetables (सब्जियाँ)\n⌚ W: Watch (घड़ी), Water (पानी), Wheel (पहिया), Whale (व्हेल), Window (खिड़की)\n🎄 X: Xmas Tree (क्रिसमस ट्री), Xylophone (ज़ाइलोफ़ोन), X-Ray (एक्स-रे), Fox (लोमड़ी), Box (डिब्बा)\n🐃 Y: Yak (याक), Yo-Yo (यो-यो), Yacht (नाव), Yellow (पीला), Yam (रतालू)\n🦓 Z: Zebra (ज़ेबरा), Zoo (चिड़ियाघर), Zip (ज़िप), Zero (शून्य), Zigzag (टेढ़ा-मेढ़ा)"
+          },
+          {
+            title: "2. Vowels & Consonants (स्वर और व्यंजन — 26 Letters)",
+            body: "• Total Alphabets: 26 (Capital: A–Z | Small: a–z)\n• Vowels (5 स्वर): A, E, I, O, U (इनसे पहले 'An' लगता है — जैसे An Apple, An Elephant)\n• Consonants (21 व्यंजन): B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Y, Z"
+          },
+          {
+            title: "3. Two & Three Letter Words (LKG & UKG Reading)",
+            body: "• 2-Letter Sight Words:\nam, an, as, at, be, by, do, go, he, hi, in, is, it, me, my, no, of, on, or, so, to, up, us, we\n\n• 3-Letter Rhyming / CVC Words:\n-at: bat, cat, fat, hat, mat, rat, sat\n-en: den, hen, men, pen, ten\n-in: bin, fin, pin, tin, win\n-ot: cot, dot, hot, not, pot, top\n-un: bun, fun, gun, run, sun"
+          },
+          {
+            title: "4. Opposite Words (विलोम शब्द — UKG)",
+            body: "• Big (बड़ा) × Small (छोटा)\n• Hot (गर्म) × Cold (ठंडा)\n• Day (दिन) × Night (रात)\n• Up (ऊपर) × Down (नीचे)\n• In (अंदर) × Out (बाहर)\n• Happy (खुश) × Sad (उदास)\n• Fast (तेज़) × Slow (धीमा)\n• Good (अच्छा) × Bad (बुरा)"
+          }
         ],
         flashcards: [
-          { front: "🍎 A is for...", back: "Apple (सेब)" },
-          { front: "🦁 L is for...", back: "Lion (शेर)" }
+          { front: "🍎 A is for...", back: "Apple (सेब), Ant (चींटी), Aeroplane" },
+          { front: "🐘 E is for...", back: "Elephant (हाथी), Egg (अंडा), Eye" },
+          { front: "🦁 L is for...", back: "Lion (शेर), Leaf (पत्ता), Lemon" },
+          { front: "🦚 P is for...", back: "Peacock (मोर), Parrot (तोता), Pen" },
+          { front: "☂️ U is for...", back: "Umbrella (छाता), Uniform, Uncle" },
+          { front: "🦓 Z is for...", back: "Zebra (ज़ेबरा), Zoo (चिड़ियाघर), Zero" },
+          { front: "How many Vowels in English?", back: "5 Vowels: A, E, I, O, U" },
+          { front: "Opposite of 'Hot'?", back: "Cold (ठंडा)" }
         ],
         quiz: [
           { q: "Which letter comes right after B?", options: ["A", "C", "D", "E"], ans: 1, exp: "Alphabet order: A, B, C, D!" },
-          { q: "Which of these is a Vowel?", options: ["B", "K", "O", "M"], ans: 2, exp: "A, E, I, O, U are the 5 vowels." }
+          { q: "Which of these is a Vowel?", options: ["B", "K", "O", "M"], ans: 2, exp: "A, E, I, O, U are the 5 vowels." },
+          { q: "Q is for...?", options: ["Queen", "Rabbit", "Tiger", "Kite"], ans: 0, exp: "Q is for Queen (रानी)." },
+          { q: "What is the opposite of 'Big'?", options: ["Tall", "Small", "Fast", "Hot"], ans: 1, exp: "Big (बड़ा) × Small (छोटा)." },
+          { q: "How many total letters are in the English Alphabet?", options: ["20", "24", "26", "30"], ans: 2, exp: "There are 26 letters from A to Z." }
+        ]
+      },
+      numbers: {
+        topic: "1 to 100 Counting, Number Names & Tables 2 to 10 (KG)",
+        notes: [
+          {
+            title: "1. Counting 1 to 100 (गिनती 1 से 100 तक)",
+            body: "1,   2,   3,   4,   5,   6,   7,   8,   9,   10\n11, 12, 13, 14, 15, 16, 17, 18, 19, 20\n21, 22, 23, 24, 25, 26, 27, 28, 29, 30\n31, 32, 33, 34, 35, 36, 37, 38, 39, 40\n41, 42, 43, 44, 45, 46, 47, 48, 49, 50\n51, 52, 53, 54, 55, 56, 57, 58, 59, 60\n61, 62, 63, 64, 65, 66, 67, 68, 69, 70\n71, 72, 73, 74, 75, 76, 77, 78, 79, 80\n81, 82, 83, 84, 85, 86, 87, 88, 89, 90\n91, 92, 93, 94, 95, 96, 97, 98, 99, 100"
+          },
+          {
+            title: "2. Number Names 1 to 20 (अंकों के नाम)",
+            body: "1 – One (एक)          | 11 – Eleven (ग्यारह)\n2 – Two (दो)           | 12 – Twelve (बारह)\n3 – Three (तीन)       | 13 – Thirteen (तेरह)\n4 – Four (चार)         | 14 – Fourteen (चौदह)\n5 – Five (पाँच)        | 15 – Fifteen (पंद्रह)\n6 – Six (छह)           | 16 – Sixteen (सोलह)\n7 – Seven (सात)      | 17 – Seventeen (सत्रह)\n8 – Eight (आठ)        | 18 – Eighteen (अठारह)\n9 – Nine (नौ)           | 19 – Nineteen (उन्नीस)\n10 – Ten (दस)          | 20 – Twenty (बीस)\n\nTens: 30 – Thirty | 40 – Forty | 50 – Fifty | 60 – Sixty | 70 – Seventy | 80 – Eighty | 90 – Ninety | 100 – One Hundred"
+          },
+          {
+            title: "3. Tables of 2, 3, 4 & 5 (पहाड़े 2 से 5 तक)",
+            body: "📌 Table of 2:   2×1=2 | 2×2=4 | 2×3=6 | 2×4=8 | 2×5=10 | 2×6=12 | 2×7=14 | 2×8=16 | 2×9=18 | 2×10=20\n\n📌 Table of 3:   3×1=3 | 3×2=6 | 3×3=9 | 3×4=12 | 3×5=15 | 3×6=18 | 3×7=21 | 3×8=24 | 3×9=27 | 3×10=30\n\n📌 Table of 4:   4×1=4 | 4×2=8 | 4×3=12 | 4×4=16 | 4×5=20 | 4×6=24 | 4×7=28 | 4×8=32 | 4×9=36 | 4×10=40\n\n📌 Table of 5:   5×1=5 | 5×2=10 | 5×3=15 | 5×4=20 | 5×5=25 | 5×6=30 | 5×7=35 | 5×8=40 | 5×9=45 | 5×10=50"
+          },
+          {
+            title: "4. Tables of 6, 7, 8, 9 & 10 (पहाड़े 6 से 10 तक)",
+            body: "📌 Table of 6:   6×1=6 | 6×2=12 | 6×3=18 | 6×4=24 | 6×5=30 | 6×6=36 | 6×7=42 | 6×8=48 | 6×9=54 | 6×10=60\n\n📌 Table of 7:   7×1=7 | 7×2=14 | 7×3=21 | 7×4=28 | 7×5=35 | 7×6=42 | 7×7=49 | 7×8=56 | 7×9=63 | 7×10=70\n\n📌 Table of 8:   8×1=8 | 8×2=16 | 8×3=24 | 8×4=32 | 8×5=40 | 8×6=48 | 8×7=56 | 8×8=64 | 8×9=72 | 8×10=80\n\n📌 Table of 9:   9×1=9 | 9×2=18 | 9×3=27 | 9×4=36 | 9×5=45 | 9×6=54 | 9×7=63 | 9×8=72 | 9×9=81 | 9×10=90\n\n📌 Table of 10: 10×1=10 | 10×2=20 | 10×3=30 | 10×4=40 | 10×5=50 | 10×6=60 | 10×7=70 | 10×8=80 | 10×9=90 | 10×10=100"
+          },
+          {
+            title: "5. Reverse Counting 20 to 1 (उल्टी गिनती)",
+            body: "20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1"
+          }
+        ],
+        flashcards: [
+          { front: "Spelling of 8?", back: "E - I - G - H - T (Eight)" },
+          { front: "Spelling of 12?", back: "T - W - E - L - V - E (Twelve)" },
+          { front: "2 × 6 = ?", back: "12 (Twelve)" },
+          { front: "3 × 7 = ?", back: "21 (Twenty-One)" },
+          { front: "4 × 8 = ?", back: "32 (Thirty-Two)" },
+          { front: "5 × 9 = ?", back: "45 (Forty-Five)" },
+          { front: "What comes after 49?", back: "50 (Fifty)" }
+        ],
+        quiz: [
+          { q: "What comes right after 19?", options: ["18", "20", "21", "10"], ans: 1, exp: "19 के बाद 20 (Twenty) आता है।" },
+          { q: "What is 2 × 7 = ?", options: ["12", "14", "16", "18"], ans: 1, exp: "2 × 7 = 14." },
+          { q: "What is 5 × 6 = ?", options: ["25", "30", "35", "20"], ans: 1, exp: "5 × 6 = 30." },
+          { q: "Which spelling is correct for 15?", options: ["Fiveteen", "Fifteen", "Fifty", "Fiften"], ans: 1, exp: "15 की सही स्पेलिंग Fifteen है।" },
+          { q: "What comes before 100?", options: ["98", "99", "101", "90"], ans: 1, exp: "100 से पहले 99 आता है।" }
+        ]
+      },
+      shapes: {
+        topic: "Colors & 2D Shapes (रंगों और आकृतियों के नाम)",
+        notes: [
+          {
+            title: "1. Colors Name (रंगों के नाम)",
+            body: "🔴 Red – लाल (Apple, Tomato)\n🔵 Blue – नीला (Sky, Water)\n🟡 Yellow – पीला (Sun, Banana, Mango)\n🟢 Green – हरा (Leaf, Grass, Parrot)\n🟠 Orange – नारंगी (Orange, Carrot)\n🟣 Purple – बैंगनी (Brinjal, Grapes)\n🩷 Pink – गुलाबी (Lotus, Rose)\n⚫ Black – काला (Hair, Crow)\n⚪ White – सफ़ेद (Milk, Teeth, Snow)\n🟤 Brown – भूरा (Chocolate, Tree Trunk)"
+          },
+          {
+            title: "2. Shapes Name (आकृतियों के नाम)",
+            body: "⭕ Circle (गोला) – Round like a Ball, Sun, Coin (0 corners)\n🟥 Square (वर्ग) – 4 equal sides like a Ludo board, Bread slice\n▭ Rectangle (आयत) – Opposite sides equal like a Book, Door, Mobile\n🔺 Triangle (त्रिभुज) – 3 sides & 3 corners like a Samosa, Pizza slice\n⭐ Star (तारा) – 5 points like stars in the night sky\n🥚 Oval (अंडाकार) – Egg shape\n💎 Diamond (हीरा) – Kite shape (4 sides)"
+          }
+        ],
+        flashcards: [
+          { front: "Color of the Sky & Water?", back: "Blue (नीला)" },
+          { front: "Color of a Leaf & Grass?", back: "Green (हरा)" },
+          { front: "Shape with 3 sides (like Samosa)?", back: "Triangle (त्रिभुज)" },
+          { front: "Round shape with 0 corners?", back: "Circle (गोला)" }
+        ],
+        quiz: [
+          { q: "What is the color of a ripe Banana?", options: ["Blue", "Yellow", "Black", "Pink"], ans: 1, exp: "Banana is Yellow (पीला)." },
+          { q: "How many sides does a Triangle have?", options: ["2", "3", "4", "5"], ans: 1, exp: "A Triangle has 3 sides." },
+          { q: "Which shape looks like a Ball or Coin?", options: ["Square", "Triangle", "Circle", "Star"], ans: 2, exp: "Circle (गोला) is round like a ball." }
+        ]
+      },
+      rhymes: {
+        topic: "Fruits, Vegetables, Animals, Days & Months (KG GK)",
+        notes: [
+          {
+            title: "1. Fruits & Vegetables (फल और सब्जियाँ)",
+            body: "• Fruits: 🍎 Apple (सेब), 🍌 Banana (केला), 🥭 Mango (आम), 🍇 Grapes (अंगूर), 🍊 Orange (संतरा), 🍉 Watermelon (तरबूज), 🍍 Pineapple (अनानास), 🍓 Strawberry (स्ट्रॉबेरी)\n\n• Vegetables: 🥔 Potato (आलू), 🍅 Tomato (टमाटर), 🧅 Onion (प्याज), 🥕 Carrot (गाजर), 🍆 Brinjal (बैंगन), 🫛 Peas (मटर), 🥬 Cabbage (पत्तागोभी), 🌶️ Chilli (मिर्च)"
+          },
+          {
+            title: "2. Domestic & Wild Animals (पालतू और जंगली जानवर)",
+            body: "• Domestic Animals: 🐄 Cow (गाय), 🐕 Dog (कुत्ता), 🐈 Cat (बिल्ली), 🐐 Goat (बकरी), 🐎 Horse (घोड़ा), 🐑 Sheep (भेड़), 🐪 Camel (ऊँट)\n\n• Wild Animals: 🦁 Lion (शेर), 🐅 Tiger (बाघ), 🐘 Elephant (हाथी), 🐒 Monkey (बंदर), 🐻 Bear (भालू), 🦓 Zebra (ज़ेबरा), 🦒 Giraffe (जिराफ़)"
+          },
+          {
+            title: "3. Days of the Week & Months of the Year",
+            body: "• 7 Days of a Week:\n1. Sunday (रविवार)  2. Monday (सोमवार)  3. Tuesday (मंगलवार)  4. Wednesday (बुधवार)  5. Thursday (गुरुवार)  6. Friday (शुक्रवार)  7. Saturday (शनिवार)\n\n• 12 Months of a Year:\nJanuary, February, March, April, May, June, July, August, September, October, November, December"
+          }
+        ],
+        flashcards: [
+          { front: "King of the Jungle?", back: "Lion (शेर)" },
+          { front: "National Animal of India?", back: "Tiger (बाघ)" },
+          { front: "National Bird of India?", back: "Peacock (मोर)" },
+          { front: "How many days in a week?", back: "7 Days (Sunday to Saturday)" }
+        ],
+        quiz: [
+          { q: "Which animal is called the King of the Jungle?", options: ["Cow", "Lion", "Goat", "Rabbit"], ans: 1, exp: "Lion (शेर) is the King of the Jungle." },
+          { q: "How many months are there in a year?", options: ["7", "10", "12", "15"], ans: 2, exp: "There are 12 months in a year." },
+          { q: "Which one is a Vegetable?", options: ["Mango", "Potato", "Banana", "Grapes"], ans: 1, exp: "Potato (आलू) is a vegetable." }
         ]
       },
       maths_10: {
@@ -594,9 +710,9 @@
     }
 
     function shareApp() {
-      const shareText = "🎓 VidyaSetu - KG to 12th Smart Learning App! Study Notes, PDFs, Flashcards & MCQ Quiz:\nhttps://vidyasetu2026.tiiny.site";
+      const shareText = "🎓 VidyaSetu - KG to 12th Smart Learning App! Study Notes, PDFs, Flashcards & MCQ Quiz:\nhttps://vidyasetu2026.github.io/Vidyasetu2026/\nWebsite: https://vidyasetu2026.tiiny.site";
       if (navigator.share) {
-        navigator.share({ title: "VidyaSetu Smart School", text: shareText, url: "https://vidyasetu2026.tiiny.site" }).catch(() => {});
+        navigator.share({ title: "VidyaSetu Smart School", text: shareText, url: "https://vidyasetu2026.github.io/Vidyasetu2026/" }).catch(() => {});
       } else {
         window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank");
       }
@@ -795,25 +911,45 @@
           </div>
         `;
       } else if (mod === 'kids') {
-        const items = [
-          { l: 'A', w: 'Apple', e: '🍎' }, { l: 'B', w: 'Ball', e: '⚽' }, { l: 'C', w: 'Cat', e: '🐱' },
-          { l: 'D', w: 'Dog', e: '🐶' }, { l: 'E', w: 'Elephant', e: '🐘' }, { l: 'F', w: 'Fish', e: '🐠' },
-          { l: 'G', w: 'Grapes', e: '🍇' }, { l: 'H', w: 'House', e: '🏠' }, { l: 'I', w: 'Ice Cream', e: '🍦' },
-          { l: 'J', w: 'Joker', e: '🃏' }, { l: 'K', w: 'Kite', e: '🪁' }, { l: 'L', w: 'Lion', e: '🦁' },
-          { l: 'M', w: 'Monkey', e: '🐒' }, { l: 'N', w: 'Nest', e: '🪺' }, { l: 'O', w: 'Orange', e: '🍊' },
-          { l: 'P', w: 'Peacock', e: '🦚' }, { l: 'Q', w: 'Queen', e: '👑' }, { l: 'R', w: 'Rabbit', e: '🐇' },
-          { l: 'S', w: 'Sun', e: '☀️' }, { l: 'T', w: 'Tiger', e: '🐅' }, { l: 'U', w: 'Umbrella', e: '☂️' },
-          { l: 'V', w: 'Van', e: '🚐' }, { l: 'W', w: 'Watch', e: '⌚' }, { l: 'X', w: 'Xmas Tree', e: '🎄' },
-          { l: 'Y', w: 'Yak', e: '🐃' }, { l: 'Z', w: 'Zebra', e: '🦓' }
-        ];
-        box.innerHTML = `
-          <div>
-            <div style="font-weight:800;">🔊 Tap any Letter A–Z to Hear! (Stars: ⭐ ${state.kidsStars})</div>
-            <div class="kids-grid">
-              ${items.map(p => `<button class="phonic-btn" onclick="speak('${p.l}','${p.w}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}
+        if (state.subject && state.subject.id === 'numbers') {
+          const nums = [
+            { l: '1', w: 'One', e: '1️⃣' }, { l: '2', w: 'Two', e: '2️⃣' }, { l: '3', w: 'Three', e: '3️⃣' },
+            { l: '4', w: 'Four', e: '4️⃣' }, { l: '5', w: 'Five', e: '5️⃣' }, { l: '6', w: 'Six', e: '6️⃣' },
+            { l: '7', w: 'Seven', e: '7️⃣' }, { l: '8', w: 'Eight', e: '8️⃣' }, { l: '9', w: 'Nine', e: '9️⃣' },
+            { l: '10', w: 'Ten', e: '🔟' }, { l: '11', w: 'Eleven', e: '🔢' }, { l: '12', w: 'Twelve', e: '🔢' },
+            { l: '13', w: 'Thirteen', e: '🔢' }, { l: '14', w: 'Fourteen', e: '🔢' }, { l: '15', w: 'Fifteen', e: '🔢' },
+            { l: '16', w: 'Sixteen', e: '🔢' }, { l: '17', w: 'Seventeen', e: '🔢' }, { l: '18', w: 'Eighteen', e: '🔢' },
+            { l: '19', w: 'Nineteen', e: '🔢' }, { l: '20', w: 'Twenty', e: '🎯' }
+          ];
+          box.innerHTML = `
+            <div>
+              <div style="font-weight:800;">🔊 Tap any Number 1–20 to Hear! (Stars: ⭐ ${state.kidsStars})</div>
+              <div class="kids-grid">
+                ${nums.map(p => `<button class="phonic-btn" onclick="speakNum('${p.l}','${p.w}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        } else {
+          const items = [
+            { l: 'A', w: 'Apple', e: '🍎' }, { l: 'B', w: 'Ball', e: '⚽' }, { l: 'C', w: 'Cat', e: '🐱' },
+            { l: 'D', w: 'Dog', e: '🐶' }, { l: 'E', w: 'Elephant', e: '🐘' }, { l: 'F', w: 'Fish', e: '🐠' },
+            { l: 'G', w: 'Grapes', e: '🍇' }, { l: 'H', w: 'House', e: '🏠' }, { l: 'I', w: 'Ice Cream', e: '🍦' },
+            { l: 'J', w: 'Joker', e: '🃏' }, { l: 'K', w: 'Kite', e: '🪁' }, { l: 'L', w: 'Lion', e: '🦁' },
+            { l: 'M', w: 'Monkey', e: '🐒' }, { l: 'N', w: 'Nest', e: '🪺' }, { l: 'O', w: 'Orange', e: '🍊' },
+            { l: 'P', w: 'Peacock', e: '🦚' }, { l: 'Q', w: 'Queen', e: '👑' }, { l: 'R', w: 'Rabbit', e: '🐇' },
+            { l: 'S', w: 'Sun', e: '☀️' }, { l: 'T', w: 'Tiger', e: '🐅' }, { l: 'U', w: 'Umbrella', e: '☂️' },
+            { l: 'V', w: 'Van', e: '🚐' }, { l: 'W', w: 'Watch', e: '⌚' }, { l: 'X', w: 'Xmas Tree', e: '🎄' },
+            { l: 'Y', w: 'Yak', e: '🐃' }, { l: 'Z', w: 'Zebra', e: '🦓' }
+          ];
+          box.innerHTML = `
+            <div>
+              <div style="font-weight:800;">🔊 Tap any Letter A–Z to Hear! (Stars: ⭐ ${state.kidsStars})</div>
+              <div class="kids-grid">
+                ${items.map(p => `<button class="phonic-btn" onclick="speak('${p.l}','${p.w}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}
+              </div>
+            </div>
+          `;
+        }
       }
     }
 
@@ -840,6 +976,13 @@
       state.kidsStars++; state.stats.points += 5;
       localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
       if ('speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${l} for ${w}`));
+      switchModule('kids');
+    }
+
+    function speakNum(n, w) {
+      state.kidsStars++; state.stats.points += 5;
+      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
+      if ('speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${n}, ${w}`));
       switchModule('kids');
     }
 
