@@ -1,0 +1,17 @@
+{
+  "name": "VidyaSetu - KG to 12th Smart School",
+  "short_name": "VidyaSetu",
+  "start_url": "/Vidyasetu2026/",
+  "scope": "/Vidyasetu2026/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135755.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
