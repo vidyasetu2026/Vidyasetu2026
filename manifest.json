@@ -1,4 +1,5 @@
 {
+  "id": "/Vidyasetu2026/",
   "name": "VidyaSetu - KG to 12th Smart School",
   "short_name": "VidyaSetu",
   "start_url": "/Vidyasetu2026/",
@@ -8,10 +9,9 @@
   "theme_color": "#4f46e5",
   "icons": [
     {
-      "src": "icon-512.png.png",
+      "src": "YAHAN_NAYI_SQUARE_FILE_KA_NAAM",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/jpeg"
     }
   ]
 }
