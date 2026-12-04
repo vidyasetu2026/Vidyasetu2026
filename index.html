@@ -1,0 +1,861 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidyaSetu - KG to 12th Smart Learning App</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="manifest" href="manifest.json" />
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-light: #eef2ff;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 14px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .left-head { display: flex; align-items: center; gap: 10px; }
+    .menu-btn {
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
+      background: #f8fafc; font-size: 18px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .logo-box {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff; font-weight: 800; font-size: 19px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(79,70,229,0.25);
+    }
+    .brand-title { font-weight: 800; font-size: 17px; line-height: 1.1; }
+    .brand-sub { font-size: 10px; color: var(--muted); font-weight: 600; }
+
+    .controls { display: flex; align-items: center; gap: 6px; }
+    .lang-btn, .share-btn {
+      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: #f1f5f9; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .share-btn { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .nav-group { display: flex; background: #f1f5f9; padding: 3px; border-radius: 11px; }
+    .nav-btn {
+      padding: 6px 10px; border-radius: 8px; border: none; background: transparent;
+      font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .nav-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+    /* Side Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 50; }
+    .side-drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 270px; max-width: 82vw;
+      background: #fff; z-index: 51; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.15); overflow-y: auto;
+    }
+    .drawer-item {
+      width: 100%; text-align: left; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #f8fafc; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Container */
+    main { max-width: 1100px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    /* Stage & Class Selector */
+    .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .section-title { font-size: 17px; font-weight: 800; }
+    .section-sub { font-size: 12px; color: var(--muted); }
+    .badge-pill {
+      background: var(--primary-light); color: var(--primary);
+      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    }
+
+    .stage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    @media(min-width: 640px) { .stage-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stage-btn {
+      padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: #fff; text-align: left; cursor: pointer; transition: 0.2s;
+    }
+    .stage-btn.active { border: 2px solid var(--primary); background: var(--primary-light); }
+    .stage-name { font-size: 13px; font-weight: 800; }
+    .stage-btn.active .stage-name { color: var(--primary); }
+    .stage-sub { font-size: 11px; color: var(--muted); }
+
+    .grade-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .grade-pill {
+      padding: 7px 15px; border-radius: 999px; border: none;
+      background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .grade-pill.active { background: #0f172a; color: #fff; }
+
+    .stream-row {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .stream-btn {
+      padding: 6px 12px; border-radius: 8px; border: none;
+      background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .stream-btn.active { background: var(--primary); color: #fff; }
+
+    /* Subjects */
+    .subject-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
+    @media(min-width: 640px) { .subject-grid { grid-template-columns: repeat(4, 1fr); } }
+    .sub-card {
+      padding: 16px; border-radius: 16px; border: 2px solid transparent;
+      text-align: left; cursor: pointer; transition: 0.2s;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .sub-card.active { border-color: var(--primary); box-shadow: 0 4px 12px rgba(79,70,229,0.15); transform: translateY(-2px); }
+    .sub-icon { font-size: 26px; }
+    .sub-name { font-size: 14px; font-weight: 800; }
+    .sub-grade { font-size: 11px; opacity: 0.75; font-weight: 600; }
+    .c-blue { background: #eff6ff; color: #1e40af; }
+    .c-green { background: #ecfdf5; color: #065f46; }
+    .c-amber { background: #fffbeb; color: #92400e; }
+    .c-purple { background: #faf5ff; color: #6b21a8; }
+
+    /* Workspace */
+    .workspace { background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .ws-header {
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      color: #fff; padding: 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .ws-meta { font-size: 11px; color: #a5b4fc; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .ws-title { font-size: 22px; font-weight: 800; margin-top: 2px; }
+    .mod-tabs { display: flex; flex-wrap: wrap; gap: 6px; background: rgba(255,255,255,0.12); padding: 6px; border-radius: 12px; }
+    .mod-btn {
+      padding: 7px 12px; border-radius: 8px; border: none; background: transparent;
+      color: rgba(255,255,255,0.85); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .mod-btn.active { background: #fff; color: #0f172a; }
+    .mod-btn.kids { background: #fbbf24; color: #0f172a; }
+    .ws-body { padding: 20px; }
+
+    /* Notes & Files */
+    .note-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+    .note-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .note-title { font-weight: 800; font-size: 15px; }
+    .copy-btn {
+      background: var(--primary-light); color: var(--primary); border: none;
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
+    }
+    .note-text { font-size: 14px; color: #334155; white-space: pre-line; }
+
+    /* Admin Form */
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-label { font-size: 13px; font-weight: 700; color: #334155; }
+    .form-input {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      font-size: 14px; background: #f8fafc; width: 100%;
+    }
+    .file-preview-img { max-width: 100%; max-height: 280px; border-radius: 10px; margin-top: 10px; border: 1px solid var(--border); }
+
+    /* Flashcards */
+    .fc-wrap { max-width: 480px; margin: 0 auto; text-align: center; }
+    .fc-card {
+      min-height: 200px; border-radius: 16px; padding: 24px; margin: 14px 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; border: 2px solid #c7d2fe; background: #eef2ff;
+    }
+    .fc-card.flipped { border-color: #a7f3d0; background: #ecfdf5; }
+    .fc-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 8px; }
+    .fc-card.flipped .fc-tag { color: #059669; }
+    .fc-text { font-size: 18px; font-weight: 800; }
+    .btn-row { display: flex; justify-content: space-between; gap: 10px; }
+    .btn {
+      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Quiz */
+    .quiz-wrap { max-width: 600px; margin: 0 auto; }
+    .q-text { font-size: 17px; font-weight: 800; margin: 12px 0 16px; }
+    .opt-btn {
+      width: 100%; padding: 13px 16px; margin-bottom: 10px; border-radius: 12px;
+      border: 1px solid var(--border); background: #fff; text-align: left;
+      font-size: 14px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between;
+    }
+    .opt-btn.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 800; }
+    .opt-btn.wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .exp-box { background: #fffbeb; border: 1px solid #fde68a; padding: 12px 16px; border-radius: 10px; font-size: 13px; color: #78350f; margin-top: 10px; }
+
+    /* Kids Zone */
+    .kids-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    @media(min-width: 640px) { .kids-grid { grid-template-columns: repeat(6, 1fr); } }
+    .phonic-btn {
+      padding: 14px 8px; border-radius: 14px; border: 2px solid #fde68a; background: #fffbeb;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+    }
+    .phonic-emoji { font-size: 28px; }
+    .phonic-let { font-size: 22px; font-weight: 900; color: #b45309; }
+    .phonic-word { font-size: 11px; font-weight: 700; }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media(min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-val { font-size: 24px; font-weight: 800; margin: 4px 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Side Menu Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
+  <aside id="sideDrawer" class="side-drawer hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-weight:800;font-size:18px;color:#4f46e5;">🎓 VidyaSetu Menu</div>
+      <button onclick="toggleDrawer(false)" class="btn" style="padding:4px 10px;">✕</button>
+    </div>
+    <button class="drawer-item" onclick="selectStage('pre');switchView('learn');toggleDrawer(false)">🧸 Pre-Primary (Nursery – UKG)</button>
+    <button class="drawer-item" onclick="selectStage('primary');switchView('learn');toggleDrawer(false)">🌱 Primary (Class 1 – 5)</button>
+    <button class="drawer-item" onclick="selectStage('middle');switchView('learn');toggleDrawer(false)">📐 Middle (Class 6 – 8)</button>
+    <button class="drawer-item" onclick="selectStage('senior');switchView('learn');toggleDrawer(false)">🎓 Secondary & Sr. (Class 9 – 12)</button>
+    <button class="drawer-item" onclick="switchView('progress');toggleDrawer(false)">🏆 Student Progress</button>
+    <button class="drawer-item" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="openAdminPanel();toggleDrawer(false)">🔐 Admin Upload (PDF / Photo)</button>
+    <button class="drawer-item" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0;" onclick="shareApp();toggleDrawer(false)">📤 Share VidyaSetu App</button>
+    <div style="margin-top:auto;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px;">
+      <b>VidyaSetu Smart School</b><br/>KG to 12th Complete Learning App<br/>YouTube: @Vidyasetu2026
+    </div>
+  </aside>
+
+  <header>
+    <div class="header-inner">
+      <div class="left-head">
+        <button class="menu-btn" onclick="toggleDrawer(true)" title="Menu">☰</button>
+        <div class="brand" onclick="switchView('learn')">
+          <div class="logo-box">V</div>
+          <div>
+            <div class="brand-title">VidyaSetu</div>
+            <div class="brand-sub" data-i18n="tagline">KG to 12th Smart School</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="share-btn" onclick="shareApp()">📤 Share</button>
+        <button class="lang-btn" onclick="toggleLanguage()">🌐 EN/हिं</button>
+        <div class="nav-group">
+          <button id="navLearn" class="nav-btn active" onclick="switchView('learn')">📚 <span data-i18n="navLearn">Study</span></button>
+          <button id="navProgress" class="nav-btn" onclick="switchView('progress')">🏆 <span data-i18n="navProgress">Progress</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LEARN VIEW -->
+  <main id="viewLearn">
+    <section class="card">
+      <div class="card-top">
+        <div>
+          <div class="section-title" data-i18n="selectClassTitle">Select Your Stage & Class</div>
+          <div class="section-sub" data-i18n="selectClassSub">Curriculum tailored from Pre-Primary to Senior Secondary</div>
+        </div>
+        <div class="badge-pill">🎓 <span id="activeClassDisplay">Nursery</span></div>
+      </div>
+
+      <div id="stageTabs" class="stage-grid"></div>
+      <div id="gradePills" class="grade-row"></div>
+
+      <div id="streamContainer" class="stream-row hidden">
+        <span style="font-size:12px;font-weight:700;color:#64748b;" data-i18n="selectStream">Select Stream:</span>
+        <div id="streamPills" style="display:flex;gap:8px;"></div>
+      </div>
+    </section>
+
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="section-title" data-i18n="subjectsHeading">Available Subjects</div>
+        <div class="section-sub" data-i18n="tapSubject">Tap any subject to start</div>
+      </div>
+      <div id="subjectGrid" class="subject-grid"></div>
+    </section>
+
+    <section class="workspace">
+      <div class="ws-header">
+        <div>
+          <div class="ws-meta"><span id="wsGradeLabel">Nursery</span> • <span id="wsTopicTag">Core Module</span></div>
+          <div id="wsSubjectTitle" class="ws-title">🔤 Alphabets & Phonics</div>
+        </div>
+
+        <div class="mod-tabs">
+          <button id="tabNotes" class="mod-btn active" onclick="switchModule('notes')">📖 <span data-i18n="modNotes">Notes</span></button>
+          <button id="tabFiles" class="mod-btn" onclick="switchModule('files')">📄 <span data-i18n="modFiles">PDF & Photos</span></button>
+          <button id="tabFlashcards" class="mod-btn" onclick="switchModule('flashcards')">🗂️ <span data-i18n="modFlashcards">Flashcards</span></button>
+          <button id="tabQuiz" class="mod-btn" onclick="switchModule('quiz')">✍️ <span data-i18n="modQuiz">MCQ Quiz</span></button>
+          <button id="tabKids" class="mod-btn kids hidden" onclick="switchModule('kids')">🎨 <span data-i18n="modKids">Kids Zone</span></button>
+        </div>
+      </div>
+
+      <div id="moduleContent" class="ws-body"></div>
+    </section>
+  </main>
+
+  <!-- PROGRESS VIEW -->
+  <main id="viewProgress" class="hidden">
+    <div class="card" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div style="font-size:20px;font-weight:800;" data-i18n="progressTitle">Student Learning Dashboard</div>
+        <div style="font-size:13px;opacity:0.9;" data-i18n="progressSub">Track your daily streak, quiz accuracy, and points</div>
+      </div>
+      <button onclick="resetProgress()" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">🔄 Reset</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="card"><div>🔥</div><div id="statStreak" class="stat-val">1 Day</div><div class="section-sub">Study Streak</div></div>
+      <div class="card"><div>✅</div><div id="statQuizzes" class="stat-val">0</div><div class="section-sub">Quizzes Done</div></div>
+      <div class="card"><div>🎯</div><div id="statAccuracy" class="stat-val" style="color:#10b981;">0%</div><div class="section-sub">Accuracy</div></div>
+      <div class="card"><div>⭐</div><div id="statPoints" class="stat-val" style="color:#f59e0b;">50 XP</div><div class="section-sub">Points</div></div>
+    </div>
+  </main>
+
+  <!-- ADMIN UPLOAD VIEW -->
+  <main id="viewAdmin" class="hidden">
+    <div class="card" style="background:linear-gradient(135deg,#0f172a,#312e81);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div style="font-size:20px;font-weight:800;">🔐 Admin Study Material Uploader</div>
+        <div style="font-size:13px;opacity:0.9;">Upload PDF Notes, Question Papers, or Diagrams directly for students</div>
+      </div>
+      <button onclick="switchView('learn')" class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:none;">← Back to Study</button>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-bottom:14px;">📤 Upload New PDF or Image (Photo)</div>
+      
+      <div class="form-group">
+        <label class="form-label">1. Select Class / Stage</label>
+        <select id="adminGrade" class="form-input">
+          <option value="ALL">All Classes (Common Notice / Pattern)</option>
+          <option value="Nursery">Nursery</option>
+          <option value="LKG">LKG</option>
+          <option value="UKG">UKG</option>
+          <option value="Class 1">Class 1</option>
+          <option value="Class 2">Class 2</option>
+          <option value="Class 3">Class 3</option>
+          <option value="Class 4">Class 4</option>
+          <option value="Class 5">Class 5</option>
+          <option value="Class 6">Class 6</option>
+          <option value="Class 7">Class 7</option>
+          <option value="Class 8">Class 8</option>
+          <option value="Class 9">Class 9</option>
+          <option value="Class 10">Class 10</option>
+          <option value="Class 11">Class 11</option>
+          <option value="Class 12">Class 12</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">2. Title / Chapter Name (e.g., UP Board 2027 Model Paper)</label>
+        <input type="text" id="adminTitle" class="form-input" placeholder="Enter title for students..." />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">3. Choose PDF or Image File from Phone/PC (Max 3 MB)</label>
+        <input type="file" id="adminFile" class="form-input" accept=".pdf,image/*" />
+      </div>
+
+      <button onclick="handleAdminUpload()" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px;">✅ Publish to VidyaSetu App</button>
+      <div id="adminMsg" style="margin-top:10px;font-size:13px;font-weight:700;color:#059669;"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-bottom:10px;">📚 Uploaded Files List</div>
+      <div id="adminUploadedList"></div>
+    </div>
+  </main>
+
+  <script>
+    const ADMIN_PIN = "2026"; // Change your secret PIN here
+
+    const i18n = {
+      en: {
+        tagline: "KG to 12th Smart School", navLearn: "Study", navProgress: "Progress",
+        selectClassTitle: "Select Your Stage & Class", selectClassSub: "Curriculum tailored from Pre-Primary to Senior Secondary",
+        selectStream: "Select Stream:", subjectsHeading: "Available Subjects", tapSubject: "Tap any subject to start",
+        modNotes: "Notes", modFiles: "PDF & Photos", modFlashcards: "Flashcards", modQuiz: "MCQ Quiz", modKids: "Kids Zone",
+        progressTitle: "Student Learning Dashboard", progressSub: "Track your daily streak, quiz accuracy, and points"
+      },
+      hi: {
+        tagline: "KG से 12वीं स्मार्ट स्कूल", navLearn: "पढ़ाई करें", navProgress: "प्रगति",
+        selectClassTitle: "अपनी कक्षा (Class) चुनें", selectClassSub: "नर्सरी से कक्षा 12वीं तक का संपूर्ण पाठ्यक्रम",
+        selectStream: "स्ट्रीम चुनें:", subjectsHeading: "विषय (Subjects)", tapSubject: "पढ़ाई शुरू करने के लिए विषय चुनें",
+        modNotes: "नोट्स", modFiles: "PDF और फोटो", modFlashcards: "फ्लैशकार्ड", modQuiz: "क्विज़ टेस्ट", modKids: "किड्स ज़ोन",
+        progressTitle: "छात्र प्रगति डैशबोर्ड", progressSub: "अपनी दैनिक स्ट्रीक, क्विज़ स्कोर और पॉइंट्स देखें"
+      }
+    };
+
+    const stages = [
+      { id: 'pre', name: 'Pre-Primary', sub: 'Nursery – UKG', grades: ['Nursery', 'LKG', 'UKG'] },
+      { id: 'primary', name: 'Primary', sub: 'Class 1 – 5', grades: ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'] },
+      { id: 'middle', name: 'Middle', sub: 'Class 6 – 8', grades: ['Class 6', 'Class 7', 'Class 8'] },
+      { id: 'senior', name: 'Secondary & Sr.', sub: 'Class 9 – 12', grades: ['Class 9', 'Class 10', 'Class 11', 'Class 12'] }
+    ];
+
+    const subjectsByStage = {
+      pre: [
+        { id: 'alphabets', name: 'Alphabets & Phonics', icon: '🔤', color: 'c-amber' },
+        { id: 'numbers', name: 'Numbers & Counting', icon: '🔢', color: 'c-blue' },
+        { id: 'shapes', name: 'Colors & Shapes', icon: '🎨', color: 'c-purple' },
+        { id: 'rhymes', name: 'Stories & Rhymes', icon: '🧸', color: 'c-green' }
+      ],
+      primary: [
+        { id: 'maths_pri', name: 'Mathematics', icon: '➕', color: 'c-blue' },
+        { id: 'evs', name: 'EVS (Our World)', icon: '🌱', color: 'c-green' },
+        { id: 'english_pri', name: 'English Grammar', icon: '📖', color: 'c-amber' },
+        { id: 'gk_pri', name: 'General Knowledge', icon: '🌍', color: 'c-purple' }
+      ],
+      middle: [
+        { id: 'maths_mid', name: 'Mathematics', icon: '📐', color: 'c-blue' },
+        { id: 'science_mid', name: 'Science', icon: '🔬', color: 'c-green' },
+        { id: 'sst_mid', name: 'Social Science', icon: '🏛️', color: 'c-amber' },
+        { id: 'english_mid', name: 'English Literature', icon: '✍️', color: 'c-purple' }
+      ],
+      senior_9_10: [
+        { id: 'maths_10', name: 'Mathematics', icon: '📊', color: 'c-blue' },
+        { id: 'science_10', name: 'Science (Phy/Chem/Bio)', icon: '⚛️', color: 'c-green' },
+        { id: 'sst_10', name: 'Social Studies', icon: '🗺️', color: 'c-amber' },
+        { id: 'english_10', name: 'English Communicative', icon: '📚', color: 'c-purple' }
+      ],
+      streams: {
+        Science: [
+          { id: 'physics', name: 'Physics', icon: '⚡', color: 'c-blue' },
+          { id: 'chemistry', name: 'Chemistry', icon: '🧪', color: 'c-green' },
+          { id: 'maths_12', name: 'Mathematics', icon: '📐', color: 'c-purple' },
+          { id: 'biology', name: 'Biology', icon: '🧬', color: 'c-amber' }
+        ],
+        Commerce: [
+          { id: 'accountancy', name: 'Accountancy', icon: '📒', color: 'c-green' },
+          { id: 'economics', name: 'Economics', icon: '📈', color: 'c-blue' },
+          { id: 'bst', name: 'Business Studies', icon: '💼', color: 'c-amber' },
+          { id: 'maths_com', name: 'Applied Maths', icon: '🧮', color: 'c-purple' }
+        ],
+        Arts: [
+          { id: 'history', name: 'History', icon: '🏺', color: 'c-amber' },
+          { id: 'polsci', name: 'Political Science', icon: '⚖️', color: 'c-blue' },
+          { id: 'geography', name: 'Geography', icon: '🌐', color: 'c-green' },
+          { id: 'psychology', name: 'Psychology', icon: '🧠', color: 'c-purple' }
+        ]
+      }
+    };
+
+    const contentDB = {
+      alphabets: {
+        topic: "A–Z Alphabets, Hindi Varnamala & Phonics",
+        notes: [
+          { title: "A to Z Words (अंग्रेजी वर्णमाला)", body: "🍎 A - Apple | ⚽ B - Ball | 🐱 C - Cat | 🐶 D - Dog | 🐘 E - Elephant\n🐠 F - Fish | 🍇 G - Grapes | 🏠 H - House | 🍦 I - Ice Cream | 🃏 J - Joker\n🪁 K - Kite | 🦁 L - Lion | 🐒 M - Monkey | 🪺 N - Nest | 🍊 O - Orange\n🦚 P - Peacock | 👑 Q - Queen | 🐇 R - Rabbit | ☀️ S - Sun | 🐅 T - Tiger\n☂️ U - Umbrella | 🚐 V - Van | ⌚ W - Watch | 🎄 X - Xmas | 🐃 Y - Yak | 🦓 Z - Zebra" },
+          { title: "Vowels & Consonants (स्वर और व्यंजन)", body: "Vowels (5): A, E, I, O, U\nConsonants (21): B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Y, Z" }
+        ],
+        flashcards: [
+          { front: "🍎 A is for...", back: "Apple (सेब)" },
+          { front: "🦁 L is for...", back: "Lion (शेर)" }
+        ],
+        quiz: [
+          { q: "Which letter comes right after B?", options: ["A", "C", "D", "E"], ans: 1, exp: "Alphabet order: A, B, C, D!" },
+          { q: "Which of these is a Vowel?", options: ["B", "K", "O", "M"], ans: 2, exp: "A, E, I, O, U are the 5 vowels." }
+        ]
+      },
+      maths_10: {
+        topic: "UP Board 2027 Pattern & Important Formulas",
+        notes: [
+          { title: "UP Board Class 10th Exam Pattern (70 + 30)", body: "• Written Exam: 70 Marks (20 MCQ on OMR Sheet + 50 Descriptive)\n• Practical/Internal: 30 Marks | Passing: 33% | No Negative Marking" },
+          { title: "Quadratic Formula (Shridharacharya Rule)", body: "For ax² + bx + c = 0:\nx = [ -b ± √(b² - 4ac) ] / 2a\nDiscriminant (D) = b² - 4ac." }
+        ],
+        flashcards: [
+          { front: "UP Board Class 10th OMR Marks?", back: "20 Marks (20 MCQ Questions)" },
+          { front: "What is sin 30°?", back: "1 / 2 (or 0.5)" }
+        ],
+        quiz: [
+          { q: "UP Board Class 10th mein OMR sheet par kitne MCQ aate hain?", options: ["10", "20", "30", "50"], ans: 1, exp: "Section A mein 20 MCQ sawal OMR sheet par karne hote hain." },
+          { q: "If sin A = 3/5, what is cos A?", options: ["4/5", "3/4", "5/3", "1/5"], ans: 0, exp: "sin²A + cos²A = 1 => cos A = 4/5." }
+        ]
+      }
+    };
+
+    let state = {
+      lang: 'en', stage: 'pre', grade: 'Nursery', stream: 'Science',
+      subject: null, module: 'notes', fcIdx: 0, fcFlipped: false,
+      qIdx: 0, qScore: 0, qAns: null, kidsStars: 0,
+      uploadedFiles: JSON.parse(localStorage.getItem('vidyasetu_files')) || [],
+      stats: JSON.parse(localStorage.getItem('vidyasetu_stats')) || { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 50 }
+    };
+
+    function init() {
+      renderStages();
+      renderGrades();
+      selectDefaultSubject();
+      updateStatsUI();
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('sideDrawer').classList.toggle('hidden', !open);
+      document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
+    }
+
+    function openAdminPanel() {
+      const pin = prompt("🔐 Enter Admin PIN to Upload PDF / Photo:");
+      if (pin === ADMIN_PIN) {
+        switchView('admin');
+        renderAdminFiles();
+      } else if (pin !== null) {
+        alert("❌ Wrong Admin PIN!");
+      }
+    }
+
+    function handleAdminUpload() {
+      const grade = document.getElementById('adminGrade').value;
+      const title = document.getElementById('adminTitle').value.trim();
+      const fileInput = document.getElementById('adminFile');
+      const file = fileInput.files[0];
+
+      if (!title || !file) {
+        alert("Please enter a Title and select a PDF or Image file!");
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        alert("File size is too large! Please select a file under 3 MB.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const newFile = {
+          id: Date.now(),
+          grade: grade,
+          title: title,
+          fileName: file.name,
+          fileType: file.type,
+          dataUrl: e.target.result,
+          date: new Date().toLocaleDateString()
+        };
+        state.uploadedFiles.unshift(newFile);
+        localStorage.setItem('vidyasetu_files', JSON.stringify(state.uploadedFiles));
+        document.getElementById('adminTitle').value = '';
+        fileInput.value = '';
+        document.getElementById('adminMsg').textContent = "✅ Uploaded! Students can now view & download it in 'PDF & Photos' tab.";
+        renderAdminFiles();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function deleteAdminFile(id) {
+      state.uploadedFiles = state.uploadedFiles.filter(f => f.id !== id);
+      localStorage.setItem('vidyasetu_files', JSON.stringify(state.uploadedFiles));
+      renderAdminFiles();
+    }
+
+    function renderAdminFiles() {
+      const box = document.getElementById('adminUploadedList');
+      if (!state.uploadedFiles.length) {
+        box.innerHTML = `<div class="section-sub">No files uploaded yet.</div>`;
+        return;
+      }
+      box.innerHTML = state.uploadedFiles.map(f => `
+        <div class="note-box" style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div>
+            <div class="section-sub">Class: <b>${f.grade}</b> • ${f.fileName} (${f.date})</div>
+          </div>
+          <button class="btn" style="color:#ef4444;" onclick="deleteAdminFile(${f.id})">🗑️ Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function shareApp() {
+      const shareText = "🎓 VidyaSetu - KG to 12th Smart Learning App! Study Notes, PDFs, Flashcards & MCQ Quiz:\nhttps://vidyasetu2026.tiiny.site";
+      if (navigator.share) {
+        navigator.share({ title: "VidyaSetu Smart School", text: shareText, url: "https://vidyasetu2026.tiiny.site" }).catch(() => {});
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank");
+      }
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'hi' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[state.lang][k]) el.textContent = i18n[state.lang][k];
+      });
+    }
+
+    function switchView(v) {
+      document.getElementById('viewLearn').classList.toggle('hidden', v !== 'learn');
+      document.getElementById('viewProgress').classList.toggle('hidden', v !== 'progress');
+      document.getElementById('viewAdmin').classList.toggle('hidden', v !== 'admin');
+      document.getElementById('navLearn').classList.toggle('active', v === 'learn');
+      document.getElementById('navProgress').classList.toggle('active', v === 'progress');
+      if (v === 'progress') updateStatsUI();
+      if (v === 'learn') switchModule(state.module);
+    }
+
+    function renderStages() {
+      document.getElementById('stageTabs').innerHTML = stages.map(st => `
+        <button class="stage-btn ${state.stage === st.id ? 'active' : ''}" onclick="selectStage('${st.id}')">
+          <div class="stage-name">${st.name}</div>
+          <div class="stage-sub">${st.sub}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectStage(id) {
+      state.stage = id;
+      state.grade = stages.find(s => s.id === id).grades[0];
+      renderStages();
+      renderGrades();
+      selectDefaultSubject();
+    }
+
+    function renderGrades() {
+      const st = stages.find(s => s.id === state.stage);
+      document.getElementById('gradePills').innerHTML = st.grades.map(g => `
+        <button class="grade-pill ${state.grade === g ? 'active' : ''}" onclick="selectGrade('${g}')">${g}</button>
+      `).join('');
+
+      const is11_12 = state.grade === 'Class 11' || state.grade === 'Class 12';
+      document.getElementById('streamContainer').classList.toggle('hidden', !is11_12);
+      if (is11_12) {
+        document.getElementById('streamPills').innerHTML = ['Science', 'Commerce', 'Arts'].map(s => `
+          <button class="stream-btn ${state.stream === s ? 'active' : ''}" onclick="selectStream('${s}')">${s}</button>
+        `).join('');
+      }
+      document.getElementById('activeClassDisplay').textContent = is11_12 ? `${state.grade} (${state.stream})` : state.grade;
+    }
+
+    function selectGrade(g) { state.grade = g; renderGrades(); selectDefaultSubject(); }
+    function selectStream(s) { state.stream = s; renderGrades(); selectDefaultSubject(); }
+
+    function getSubjects() {
+      if (state.stage === 'pre') return subjectsByStage.pre;
+      if (state.stage === 'primary') return subjectsByStage.primary;
+      if (state.stage === 'middle') return subjectsByStage.middle;
+      if (state.grade === 'Class 9' || state.grade === 'Class 10') return subjectsByStage.senior_9_10;
+      return subjectsByStage.streams[state.stream];
+    }
+
+    function selectDefaultSubject() {
+      const list = getSubjects();
+      renderSubjects(list);
+      selectSubject(list[0]);
+    }
+
+    function renderSubjects(list) {
+      document.getElementById('subjectGrid').innerHTML = list.map(sub => `
+        <button class="sub-card ${sub.color} ${state.subject && state.subject.id === sub.id ? 'active' : ''}" onclick='selectSubject(${JSON.stringify(sub)})'>
+          <div class="sub-icon">${sub.icon}</div>
+          <div>
+            <div class="sub-name">${sub.name}</div>
+            <div class="sub-grade">${state.grade}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectSubject(sub) {
+      state.subject = sub;
+      state.fcIdx = 0; state.fcFlipped = false;
+      state.qIdx = 0; state.qScore = 0; state.qAns = null;
+      renderSubjects(getSubjects());
+
+      document.getElementById('wsGradeLabel').textContent = state.grade;
+      document.getElementById('wsSubjectTitle').textContent = `${sub.icon} ${sub.name}`;
+      const data = getData(sub);
+      document.getElementById('wsTopicTag').textContent = data.topic;
+
+      const isKid = state.stage === 'pre' || state.grade === 'Class 1' || state.grade === 'Class 2';
+      document.getElementById('tabKids').classList.toggle('hidden', !isKid);
+      if (!isKid && state.module === 'kids') state.module = 'notes';
+      switchModule(state.module);
+    }
+
+    function getData(sub) {
+      if (contentDB[sub.id]) return contentDB[sub.id];
+      return {
+        topic: `${state.grade} • Core Concepts`,
+        notes: [
+          { title: `Chapter 1: Fundamentals of ${sub.name}`, body: `Welcome to ${state.grade} ${sub.name}! Focus on core definitions, NCERT examples, and key formulas.` },
+          { title: "UP Board 2027 Special Tip", body: "Class 12th mein ab sabhi subjects 80 Theory + 20 Practical ke hain. Previous year papers zaroor solve karein!" }
+        ],
+        flashcards: [
+          { front: `Key Goal in ${sub.name}?`, back: "Strong conceptual clarity and regular practice." }
+        ],
+        quiz: [
+          { q: `Which habit gives the best result in ${sub.name}?`, options: ["Cramming", "Concept clarity & MCQ practice", "Skipping chapters", "None"], ans: 1, exp: "Regular practice builds long-term memory." }
+        ]
+      };
+    }
+
+    function switchModule(mod) {
+      state.module = mod;
+      ['notes', 'files', 'flashcards', 'quiz', 'kids'].forEach(m => {
+        const el = document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1));
+        if (el) el.classList.toggle('active', m === mod);
+      });
+      const box = document.getElementById('moduleContent');
+      const data = getData(state.subject);
+
+      if (mod === 'notes') {
+        box.innerHTML = data.notes.map(n => `
+          <div class="note-box">
+            <div class="note-top">
+              <div class="note-title">${n.title}</div>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText(\`${n.title}: ${n.body.replace(/`/g, '')}\`)">📋 Copy</button>
+            </div>
+            <div class="note-text">${n.body}</div>
+          </div>
+        `).join('');
+      } else if (mod === 'files') {
+        const matching = state.uploadedFiles.filter(f => f.grade === state.grade || f.grade === 'ALL');
+        if (!matching.length) {
+          box.innerHTML = `<div style="text-align:center;padding:24px;">
+            <div style="font-size:32px;margin-bottom:8px;">📂</div>
+            <div style="font-weight:800;">Abhi ${state.grade} ke liye koi PDF ya Photo upload nahi hui hai.</div>
+            <div class="section-sub" style="margin-top:4px;">Admin menu (☰ → Admin Upload) se PDF notes ya charts upload kar sakte hain.</div>
+          </div>`;
+          return;
+        }
+        box.innerHTML = matching.map(f => `
+          <div class="note-box">
+            <div class="note-top">
+              <div>
+                <div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div>
+                <div class="section-sub">${f.fileName} • Uploaded on ${f.date}</div>
+              </div>
+              <a href="${f.dataUrl}" download="${f.fileName}" class="copy-btn">⬇️ Download</a>
+            </div>
+            ${f.fileType.startsWith('image/') ? `<img src="${f.dataUrl}" class="file-preview-img" alt="${f.title}" />` : `<div style="margin-top:8px;"><a href="${f.dataUrl}" target="_blank" class="btn btn-primary">📖 Open PDF</a></div>`}
+          </div>
+        `).join('');
+      } else if (mod === 'flashcards') {
+        const c = data.flashcards[state.fcIdx];
+        box.innerHTML = `
+          <div class="fc-wrap">
+            <div class="section-sub">Card ${state.fcIdx + 1} of ${data.flashcards.length} (Tap card to flip)</div>
+            <div class="fc-card ${state.fcFlipped ? 'flipped' : ''}" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')">
+              <div class="fc-tag">${state.fcFlipped ? 'Answer' : 'Question'}</div>
+              <div class="fc-text">${state.fcFlipped ? c.back : c.front}</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn" onclick="state.fcIdx=(state.fcIdx-1+${data.flashcards.length})%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">← Prev</button>
+              <button class="btn btn-primary" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')">Flip</button>
+              <button class="btn" onclick="state.fcIdx=(state.fcIdx+1)%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">Next →</button>
+            </div>
+          </div>
+        `;
+      } else if (mod === 'quiz') {
+        if (state.qIdx >= data.quiz.length) {
+          box.innerHTML = `<div style="text-align:center;padding:20px;"><h3>🎉 Quiz Completed!</h3><p style="margin:10px 0;">Score: <b>${state.qScore}/${data.quiz.length}</b></p><button class="btn btn-primary" onclick="state.qIdx=0;state.qScore=0;state.qAns=null;switchModule('quiz')">Restart Quiz</button></div>`;
+          return;
+        }
+        const q = data.quiz[state.qIdx];
+        box.innerHTML = `
+          <div class="quiz-wrap">
+            <div class="section-sub">Question ${state.qIdx + 1} of ${data.quiz.length} • Score: ${state.qScore}</div>
+            <div class="q-text">${q.q}</div>
+            ${q.options.map((o, i) => {
+              let cls = 'opt-btn';
+              if (state.qAns !== null) {
+                if (i === q.ans) cls += ' correct';
+                else if (i === state.qAns) cls += ' wrong';
+              }
+              return `<button class="${cls}" onclick="ansQuiz(${i})"><span>${o}</span><span>${state.qAns !== null && i === q.ans ? '✅' : ''}</span></button>`;
+            }).join('')}
+            ${state.qAns !== null ? `<div class="exp-box">💡 ${q.exp}</div><div style="text-align:right;margin-top:12px;"><button class="btn btn-primary" onclick="nextQ()">Next →</button></div>` : ''}
+          </div>
+        `;
+      } else if (mod === 'kids') {
+        const items = [
+          { l: 'A', w: 'Apple', e: '🍎' }, { l: 'B', w: 'Ball', e: '⚽' }, { l: 'C', w: 'Cat', e: '🐱' },
+          { l: 'D', w: 'Dog', e: '🐶' }, { l: 'E', w: 'Elephant', e: '🐘' }, { l: 'F', w: 'Fish', e: '🐠' },
+          { l: 'G', w: 'Grapes', e: '🍇' }, { l: 'H', w: 'House', e: '🏠' }, { l: 'I', w: 'Ice Cream', e: '🍦' },
+          { l: 'J', w: 'Joker', e: '🃏' }, { l: 'K', w: 'Kite', e: '🪁' }, { l: 'L', w: 'Lion', e: '🦁' },
+          { l: 'M', w: 'Monkey', e: '🐒' }, { l: 'N', w: 'Nest', e: '🪺' }, { l: 'O', w: 'Orange', e: '🍊' },
+          { l: 'P', w: 'Peacock', e: '🦚' }, { l: 'Q', w: 'Queen', e: '👑' }, { l: 'R', w: 'Rabbit', e: '🐇' },
+          { l: 'S', w: 'Sun', e: '☀️' }, { l: 'T', w: 'Tiger', e: '🐅' }, { l: 'U', w: 'Umbrella', e: '☂️' },
+          { l: 'V', w: 'Van', e: '🚐' }, { l: 'W', w: 'Watch', e: '⌚' }, { l: 'X', w: 'Xmas Tree', e: '🎄' },
+          { l: 'Y', w: 'Yak', e: '🐃' }, { l: 'Z', w: 'Zebra', e: '🦓' }
+        ];
+        box.innerHTML = `
+          <div>
+            <div style="font-weight:800;">🔊 Tap any Letter A–Z to Hear! (Stars: ⭐ ${state.kidsStars})</div>
+            <div class="kids-grid">
+              ${items.map(p => `<button class="phonic-btn" onclick="speak('${p.l}','${p.w}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function ansQuiz(i) {
+      if (state.qAns !== null) return;
+      state.qAns = i;
+      const q = getData(state.subject).quiz[state.qIdx];
+      state.stats.totalQ++;
+      if (i === q.ans) { state.qScore++; state.stats.correctQ++; state.stats.points += 20; }
+      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
+      switchModule('quiz');
+    }
+
+    function nextQ() {
+      state.qIdx++; state.qAns = null;
+      if (state.qIdx >= getData(state.subject).quiz.length) {
+        state.stats.quizzes++;
+        localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
+      }
+      switchModule('quiz');
+    }
+
+    function speak(l, w) {
+      state.kidsStars++; state.stats.points += 5;
+      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
+      if ('speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${l} for ${w}`));
+      switchModule('kids');
+    }
+
+    function resetProgress() {
+      state.stats = { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 0 };
+      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('statStreak').textContent = `${state.stats.streak} Day`;
+      document.getElementById('statQuizzes').textContent = state.stats.quizzes;
+      const acc = state.stats.totalQ ? Math.round((state.stats.correctQ / state.stats.totalQ) * 100) : 0;
+      document.getElementById('statAccuracy').textContent = `${acc}%`;
+      document.getElementById('statPoints').textContent = `${state.stats.points} XP`;
+    }
+
+    init();
+  </script>
+</body>
+</html>
