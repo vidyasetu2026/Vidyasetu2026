@@ -65,6 +65,7 @@
       padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
       background: #f1f5f9; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+    .lang-btn.hi-active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
     .share-btn { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
     .nav-group { display: flex; background: #f1f5f9; padding: 3px; border-radius: 11px; }
     .nav-btn {
@@ -77,11 +78,11 @@
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 50; }
     .side-drawer {
       position: fixed; top: 0; left: 0; bottom: 0; width: 270px; max-width: 82vw;
-      background: #fff; z-index: 51; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      background: #fff; z-index: 51; padding: 20px; display: flex; flex-direction: column; gap: 10px;
       box-shadow: 4px 0 20px rgba(0,0,0,0.15); overflow-y: auto;
     }
     .drawer-item {
-      width: 100%; text-align: left; padding: 11px 14px; border-radius: 10px;
+      width: 100%; text-align: left; padding: 10px 14px; border-radius: 10px;
       border: 1px solid var(--border); background: #f8fafc; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
@@ -173,14 +174,29 @@
       background: var(--primary-light); color: var(--primary); border: none;
       padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
     }
-    .note-text { font-size: 14px; color: #334155; white-space: pre-line; line-height: 1.7; }
+    .speak-pill {
+      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .note-text { font-size: 14px; color: #334155; white-space: pre-line; line-height: 1.75; }
 
-    /* Admin Form */
+    /* Poem Cards Grid */
+    .poem-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    @media(min-width: 640px) { .poem-grid { grid-template-columns: repeat(2, 1fr); } }
+    .poem-card {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #fde68a; border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .poem-card.hindi { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border-color: #a7f3d0; }
+    .poem-lines { font-size: 14px; font-weight: 600; color: #1e293b; white-space: pre-line; line-height: 1.7; }
+
+    /* Admin & Feedback Form */
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .form-label { font-size: 13px; font-weight: 700; color: #334155; }
     .form-input {
       padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      font-size: 14px; background: #f8fafc; width: 100%;
+      font-size: 14px; background: #f8fafc; width: 100%; font-family: inherit;
     }
     .file-preview-img { max-width: 100%; max-height: 280px; border-radius: 10px; margin-top: 10px; border: 1px solid var(--border); }
 
@@ -240,18 +256,19 @@
       <div style="font-weight:800;font-size:18px;color:#4f46e5;">🎓 VidyaSetu Menu</div>
       <button onclick="toggleDrawer(false)" class="btn" style="padding:4px 10px;">✕</button>
     </div>
-    <button class="drawer-item" onclick="selectStage('pre');switchView('learn');toggleDrawer(false)">🧸 Pre-Primary (Nursery – UKG)</button>
-    <button class="drawer-item" onclick="selectStage('primary');switchView('learn');toggleDrawer(false)">🌱 Primary (Class 1 – 5)</button>
-    <button class="drawer-item" onclick="selectStage('middle');switchView('learn');toggleDrawer(false)">📐 Middle (Class 6 – 8)</button>
-    <button class="drawer-item" onclick="selectStage('senior');switchView('learn');toggleDrawer(false)">🎓 Secondary & Sr. (Class 9 – 12)</button>
-    <button class="drawer-item" onclick="switchView('progress');toggleDrawer(false)">🏆 Student Progress</button>
+    <button class="drawer-item" onclick="selectStage('pre');switchView('learn');toggleDrawer(false)">🧸 Pre-Primary (नर्सरी – UKG)</button>
+    <button class="drawer-item" onclick="selectStage('primary');switchView('learn');toggleDrawer(false)">🌱 Primary (कक्षा 1 – 5)</button>
+    <button class="drawer-item" onclick="selectStage('middle');switchView('learn');toggleDrawer(false)">📐 Middle (कक्षा 6 – 8)</button>
+    <button class="drawer-item" onclick="selectStage('senior');switchView('learn');toggleDrawer(false)">🎓 Secondary & Sr. (कक्षा 9 – 12)</button>
+    <button class="drawer-item" onclick="switchView('progress');toggleDrawer(false)">🏆 Student Progress (प्रगति)</button>
+    <button class="drawer-item" style="background:#fffbeb;color:#92400e;border-color:#fde68a;" onclick="switchView('feedback');toggleDrawer(false)">💬 Send Feedback (सुझाव दें)</button>
     <button class="drawer-item" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="openAdminPanel();toggleDrawer(false)">🔐 Admin Upload (PDF / Photo)</button>
     <button class="drawer-item" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0;" onclick="shareApp();toggleDrawer(false)">📤 Share VidyaSetu App</button>
     <div style="margin-top:auto;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px;line-height:1.6;">
       <b style="color:#0f172a;font-size:13px;">VidyaSetu Smart School</b><br/>
       👑 <b>Founder & CEO:</b> Kanhaiya Tiwari<br/>
-      📚 KG to 12th Complete Learning App<br/>
-      🌐 Website: https://vidyasetu2026.github.io/Vidyasetu2026/
+      📚 KG to 12th Smart Learning App<br/>
+      🌐 App Link: vidyasetu2026.github.io/Vidyasetu2026
     </div>
   </aside>
 
@@ -270,7 +287,7 @@
 
       <div class="controls">
         <button class="share-btn" onclick="shareApp()">📤 Share</button>
-        <button class="lang-btn" onclick="toggleLanguage()">🌐 EN/हिं</button>
+        <button id="langToggleBtn" class="lang-btn" onclick="toggleLanguage()">🌐 हिंदी / EN</button>
         <div class="nav-group">
           <button id="navLearn" class="nav-btn active" onclick="switchView('learn')">📚 <span data-i18n="navLearn">Study</span></button>
           <button id="navProgress" class="nav-btn" onclick="switchView('progress')">🏆 <span data-i18n="navProgress">Progress</span></button>
@@ -326,8 +343,10 @@
       <div id="moduleContent" class="ws-body"></div>
     </section>
 
-    <footer style="text-align:center;font-size:12px;color:#64748b;padding:8px 0 16px;">
-      🎓 <b>VidyaSetu Smart School</b> • Founder & CEO: <b>Kanhaiya Tiwari</b> • <a href="https://vidyasetu2026.tiiny.site" target="_blank" style="color:#4f46e5;font-weight:700;text-decoration:none;">vidyasetu2026.tiiny.site</a>
+    <footer style="text-align:center;font-size:12px;color:#64748b;padding:8px 0 16px;line-height:1.8;">
+      🎓 <b>VidyaSetu Smart School</b> • Founder & CEO: <b>Kanhaiya Tiwari</b><br/>
+      <a href="https://vidyasetu2026.github.io/Vidyasetu2026/" target="_blank" style="color:#4f46e5;font-weight:700;text-decoration:none;">vidyasetu2026.github.io/Vidyasetu2026</a> •
+      <button onclick="switchView('feedback')" style="background:none;border:none;color:#059669;font-weight:800;cursor:pointer;text-decoration:underline;">💬 Send Feedback / सुझाव दें</button>
     </footer>
   </main>
 
@@ -342,10 +361,66 @@
     </div>
 
     <div class="stats-grid">
-      <div class="card"><div>🔥</div><div id="statStreak" class="stat-val">1 Day</div><div class="section-sub">Study Streak</div></div>
-      <div class="card"><div>✅</div><div id="statQuizzes" class="stat-val">0</div><div class="section-sub">Quizzes Done</div></div>
-      <div class="card"><div>🎯</div><div id="statAccuracy" class="stat-val" style="color:#10b981;">0%</div><div class="section-sub">Accuracy</div></div>
-      <div class="card"><div>⭐</div><div id="statPoints" class="stat-val" style="color:#f59e0b;">50 XP</div><div class="section-sub">Points</div></div>
+      <div class="card"><div>🔥</div><div id="statStreak" class="stat-val">1 Day</div><div class="section-sub" data-i18n="stStreak">Study Streak</div></div>
+      <div class="card"><div>✅</div><div id="statQuizzes" class="stat-val">0</div><div class="section-sub" data-i18n="stQuizzes">Quizzes Done</div></div>
+      <div class="card"><div>🎯</div><div id="statAccuracy" class="stat-val" style="color:#10b981;">0%</div><div class="section-sub" data-i18n="stAcc">Accuracy</div></div>
+      <div class="card"><div>⭐</div><div id="statPoints" class="stat-val" style="color:#f59e0b;">50 XP</div><div class="section-sub" data-i18n="stPts">Points</div></div>
+    </div>
+  </main>
+
+  <!-- FEEDBACK VIEW -->
+  <main id="viewFeedback" class="hidden">
+    <div class="card" style="background:linear-gradient(135deg,#059669,#047857);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div style="font-size:20px;font-weight:800;">💬 Student & Parent Feedback (सुझाव व प्रतिक्रिया)</div>
+        <div style="font-size:13px;opacity:0.95;">VidyaSetu को और बेहतर बनाने के लिए अपना अनुभव या सुझाव साझा करें</div>
+      </div>
+      <button onclick="switchView('learn')" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">← Back to Study</button>
+    </div>
+
+    <div class="card">
+      <div class="form-group">
+        <label class="form-label">1. आपका नाम (Student / Parent Name)</label>
+        <input type="text" id="fbName" class="form-input" placeholder="अपना नाम लिखें..." />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">2. कक्षा (Class)</label>
+        <select id="fbClass" class="form-input">
+          <option value="Pre-Primary (Nursery-UKG)">Pre-Primary (Nursery – UKG)</option>
+          <option value="Primary (Class 1-5)">Primary (Class 1 – 5)</option>
+          <option value="Middle (Class 6-8)">Middle (Class 6 – 8)</option>
+          <option value="Class 9-10">Class 9 – 10</option>
+          <option value="Class 11-12">Class 11 – 12</option>
+          <option value="Parent / Teacher">Parent / Teacher</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">3. App Rating (रेटिंग दें)</label>
+        <select id="fbRating" class="form-input">
+          <option value="⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)">⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)</option>
+          <option value="⭐⭐⭐⭐ (4/5 - अच्छा)">⭐⭐⭐⭐ (4/5 - अच्छा)</option>
+          <option value="⭐⭐⭐ (3/5 - ठीक है)">⭐⭐⭐ (3/5 - ठीक है)</option>
+          <option value="⭐⭐ (2/5 - सुधार की ज़रूरत)">⭐⭐ (2/5 - सुधार की ज़रूरत)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">4. आपका सुझाव या संदेश (Your Message / Feedback)</label>
+        <textarea id="fbMessage" class="form-input" rows="4" placeholder="आपको VidyaSetu ऐप कैसा लगा? या आप किस विषय के नोट्स चाहते हैं?"></textarea>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button onclick="submitFeedback(false)" class="btn btn-primary" style="flex:1;padding:12px;font-size:14px;">✅ Save Feedback in App</button>
+        <button onclick="submitFeedback(true)" class="btn" style="flex:1;padding:12px;font-size:14px;background:#ecfdf5;color:#065f46;border-color:#a7f3d0;">📲 Save & Send on WhatsApp</button>
+      </div>
+      <div id="fbStatusMsg" style="margin-top:12px;font-size:13px;font-weight:700;color:#059669;"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-bottom:10px;">🌟 Recent Reviews & Feedback</div>
+      <div id="feedbackListContainer"></div>
     </div>
   </main>
 
@@ -406,6 +481,7 @@
 
   <script>
     const ADMIN_PIN = "2026";
+    const APP_URL = "https://vidyasetu2026.github.io/Vidyasetu2026/";
 
     const i18n = {
       en: {
@@ -413,887 +489,393 @@
         selectClassTitle: "Select Your Stage & Class", selectClassSub: "Curriculum tailored from Pre-Primary to Senior Secondary",
         selectStream: "Select Stream:", subjectsHeading: "Available Subjects", tapSubject: "Tap any subject to start",
         modNotes: "Notes", modFiles: "PDF & Photos", modFlashcards: "Flashcards", modQuiz: "MCQ Quiz", modKids: "Kids Zone",
-        progressTitle: "Student Learning Dashboard", progressSub: "Track your daily streak, quiz accuracy, and points"
+        progressTitle: "Student Learning Dashboard", progressSub: "Track your daily streak, quiz accuracy, and points",
+        stStreak: "Study Streak", stQuizzes: "Quizzes Done", stAcc: "Accuracy", stPts: "Points"
       },
       hi: {
         tagline: "KG से 12वीं स्मार्ट स्कूल • CEO: कन्हैया तिवारी", navLearn: "पढ़ाई करें", navProgress: "प्रगति",
-        selectClassTitle: "अपनी कक्षा (Class) चुनें", selectClassSub: "नर्सरी से कक्षा 12वीं तक का संपूर्ण पाठ्यक्रम",
-        selectStream: "स्ट्रीम चुनें:", subjectsHeading: "विषय (Subjects)", tapSubject: "पढ़ाई शुरू करने के लिए विषय चुनें",
+        selectClassTitle: "अपनी कक्षा (Class) चुनें", selectClassSub: "नर्सरी से कक्षा 12वीं तक का संपूर्ण हिंदी व अंग्रेज़ी पाठ्यक्रम",
+        selectStream: "स्ट्रीम (संकाय) चुनें:", subjectsHeading: "उपलब्ध विषय (Subjects)", tapSubject: "पढ़ाई शुरू करने के लिए विषय चुनें",
         modNotes: "नोट्स", modFiles: "PDF और फोटो", modFlashcards: "फ्लैशकार्ड", modQuiz: "क्विज़ टेस्ट", modKids: "किड्स ज़ोन",
-        progressTitle: "छात्र प्रगति डैशबोर्ड", progressSub: "अपनी दैनिक स्ट्रीक, क्विज़ स्कोर और पॉइंट्स देखें"
+        progressTitle: "छात्र प्रगति डैशबोर्ड", progressSub: "अपनी दैनिक स्ट्रीक, क्विज़ स्कोर और पॉइंट्स देखें",
+        stStreak: "दैनिक स्ट्रीक", stQuizzes: "पूर्ण क्विज़", stAcc: "सटीकता", stPts: "अंक (XP)"
       }
     };
 
+    const gradeHiMap = {
+      'Nursery': 'नर्सरी (Nursery)', 'LKG': 'एल.के.जी (LKG)', 'UKG': 'यू.के.जी (UKG)',
+      'Class 1': 'कक्षा 1', 'Class 2': 'कक्षा 2', 'Class 3': 'कक्षा 3', 'Class 4': 'कक्षा 4', 'Class 5': 'कक्षा 5',
+      'Class 6': 'कक्षा 6', 'Class 7': 'कक्षा 7', 'Class 8': 'कक्षा 8',
+      'Class 9': 'कक्षा 9', 'Class 10': 'कक्षा 10', 'Class 11': 'कक्षा 11', 'Class 12': 'कक्षा 12'
+    };
+
+    const streamHiMap = {
+      'Science': 'विज्ञान (Science)',
+      'Commerce': 'वाणिज्य (Commerce)',
+      'Arts': 'कला (Arts)'
+    };
+
     const stages = [
-      { id: 'pre', name: 'Pre-Primary', sub: 'Nursery – UKG', grades: ['Nursery', 'LKG', 'UKG'] },
-      { id: 'primary', name: 'Primary', sub: 'Class 1 – 5', grades: ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'] },
-      { id: 'middle', name: 'Middle', sub: 'Class 6 – 8', grades: ['Class 6', 'Class 7', 'Class 8'] },
-      { id: 'senior', name: 'Secondary & Sr.', sub: 'Class 9 – 12', grades: ['Class 9', 'Class 10', 'Class 11', 'Class 12'] }
+      { id: 'pre', name: 'Pre-Primary', sub: 'Nursery – UKG', nameHi: 'प्री-प्राइमरी', subHi: 'नर्सरी – UKG', grades: ['Nursery', 'LKG', 'UKG'] },
+      { id: 'primary', name: 'Primary', sub: 'Class 1 – 5', nameHi: 'प्राइमरी', subHi: 'कक्षा 1 – 5', grades: ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'] },
+      { id: 'middle', name: 'Middle', sub: 'Class 6 – 8', nameHi: 'मिडिल स्कूल', subHi: 'कक्षा 6 – 8', grades: ['Class 6', 'Class 7', 'Class 8'] },
+      { id: 'senior', name: 'Secondary & Sr.', sub: 'Class 9 – 12', nameHi: 'हाईस्कूल व इंटर', subHi: 'कक्षा 9 – 12', grades: ['Class 9', 'Class 10', 'Class 11', 'Class 12'] }
     ];
 
     const subjectsByStage = {
       pre: [
-        { id: 'alphabets', name: 'Alphabets & Phonics', icon: '🔤', color: 'c-amber' },
-        { id: 'numbers', name: 'Numbers & Tables', icon: '🔢', color: 'c-blue' },
-        { id: 'shapes', name: 'Colors & Shapes', icon: '🎨', color: 'c-purple' },
-        { id: 'rhymes', name: 'Stories & GK', icon: '🧸', color: 'c-green' }
+        { id: 'alphabets', name: 'Alphabets & Phonics', nameHi: 'वर्णमाला व शब्द (A–Z)', icon: '🔤', color: 'c-amber' },
+        { id: 'numbers', name: 'Numbers & Tables', nameHi: 'गिनती व पहाड़े (1–100)', icon: '🔢', color: 'c-blue' },
+        { id: 'shapes', name: 'Colors & Shapes', nameHi: 'रंग और आकृतियाँ', icon: '🎨', color: 'c-purple' },
+        { id: 'rhymes', name: 'Poems, Stories & GK', nameHi: 'बोलती कविताएँ (हिंदी/EN) व GK', icon: '🧸', color: 'c-green' }
       ],
       primary: [
-        { id: 'maths_pri', name: 'Mathematics', icon: '➕', color: 'c-blue' },
-        { id: 'evs', name: 'EVS (Our World)', icon: '🌱', color: 'c-green' },
-        { id: 'english_pri', name: 'English Grammar', icon: '📖', color: 'c-amber' },
-        { id: 'gk_pri', name: 'General Knowledge', icon: '🌍', color: 'c-purple' }
+        { id: 'maths_pri', name: 'Mathematics', nameHi: 'गणित (Mathematics)', icon: '➕', color: 'c-blue' },
+        { id: 'evs', name: 'EVS (Our World)', nameHi: 'पर्यावरण अध्ययन (EVS)', icon: '🌱', color: 'c-green' },
+        { id: 'english_pri', name: 'English Grammar', nameHi: 'अंग्रेज़ी व्याकरण', icon: '📖', color: 'c-amber' },
+        { id: 'gk_pri', name: 'General Knowledge', nameHi: 'सामान्य ज्ञान (GK)', icon: '🌍', color: 'c-purple' }
       ],
       middle: [
-        { id: 'maths_mid', name: 'Mathematics', icon: '📐', color: 'c-blue' },
-        { id: 'science_mid', name: 'Science', icon: '🔬', color: 'c-green' },
-        { id: 'sst_mid', name: 'Social Science', icon: '🏛️', color: 'c-amber' },
-        { id: 'english_mid', name: 'English Literature', icon: '✍️', color: 'c-purple' }
+        { id: 'maths_mid', name: 'Mathematics', nameHi: 'गणित (Mathematics)', icon: '📐', color: 'c-blue' },
+        { id: 'science_mid', name: 'Science', nameHi: 'विज्ञान (Science)', icon: '🔬', color: 'c-green' },
+        { id: 'sst_mid', name: 'Social Science', nameHi: 'सामाजिक विज्ञान', icon: '🏛️', color: 'c-amber' },
+        { id: 'english_mid', name: 'English Literature', nameHi: 'अंग्रेज़ी साहित्य व व्याकरण', icon: '✍️', color: 'c-purple' }
       ],
       senior_9_10: [
-        { id: 'maths_10', name: 'Mathematics', icon: '📊', color: 'c-blue' },
-        { id: 'science_10', name: 'Science (Phy/Chem/Bio)', icon: '⚛️', color: 'c-green' },
-        { id: 'sst_10', name: 'Social Studies', icon: '🗺️', color: 'c-amber' },
-        { id: 'english_10', name: 'English Communicative', icon: '📚', color: 'c-purple' }
+        { id: 'maths_10', name: 'Mathematics', nameHi: 'गणित (UP Board)', icon: '📊', color: 'c-blue' },
+        { id: 'science_10', name: 'Science (Phy/Chem/Bio)', nameHi: 'विज्ञान (भौतिक/रसायन/जीव)', icon: '⚛️', color: 'c-green' },
+        { id: 'sst_10', name: 'Social Studies', nameHi: 'सामाजिक विज्ञान', icon: '🗺️', color: 'c-amber' },
+        { id: 'english_10', name: 'English Communicative', nameHi: 'अंग्रेज़ी (English)', icon: '📚', color: 'c-purple' }
       ],
       streams: {
         Science: [
-          { id: 'physics', name: 'Physics', icon: '⚡', color: 'c-blue' },
-          { id: 'chemistry', name: 'Chemistry', icon: '🧪', color: 'c-green' },
-          { id: 'maths_12', name: 'Mathematics', icon: '📐', color: 'c-purple' },
-          { id: 'biology', name: 'Biology', icon: '🧬', color: 'c-amber' }
+          { id: 'physics', name: 'Physics', nameHi: 'भौतिक विज्ञान (Physics)', icon: '⚡', color: 'c-blue' },
+          { id: 'chemistry', name: 'Chemistry', nameHi: 'रसायन विज्ञान (Chemistry)', icon: '🧪', color: 'c-green' },
+          { id: 'maths_12', name: 'Mathematics', nameHi: 'गणित (Maths)', icon: '📐', color: 'c-purple' },
+          { id: 'biology', name: 'Biology', nameHi: 'जीव विज्ञान (Biology)', icon: '🧬', color: 'c-amber' }
         ],
         Commerce: [
-          { id: 'accountancy', name: 'Accountancy', icon: '📒', color: 'c-green' },
-          { id: 'economics', name: 'Economics', icon: '📈', color: 'c-blue' },
-          { id: 'bst', name: 'Business Studies', icon: '💼', color: 'c-amber' },
-          { id: 'maths_com', name: 'Applied Maths', icon: '🧮', color: 'c-purple' }
+          { id: 'accountancy', name: 'Accountancy', nameHi: 'लेखाशास्त्र (Accountancy)', icon: '📒', color: 'c-green' },
+          { id: 'economics', name: 'Economics', nameHi: 'अर्थशास्त्र (Economics)', icon: '📈', color: 'c-blue' },
+          { id: 'bst', name: 'Business Studies', nameHi: 'व्यावसायिक अध्ययन', icon: '💼', color: 'c-amber' },
+          { id: 'maths_com', name: 'Applied Maths', nameHi: 'व्यावहारिक गणित', icon: '🧮', color: 'c-purple' }
         ],
         Arts: [
-          { id: 'history', name: 'History', icon: '🏺', color: 'c-amber' },
-          { id: 'polsci', name: 'Political Science', icon: '⚖️', color: 'c-blue' },
-          { id: 'geography', name: 'Geography', icon: '🌐', color: 'c-green' },
-          { id: 'psychology', name: 'Psychology', icon: '🧠', color: 'c-purple' }
+          { id: 'history', name: 'History', nameHi: 'इतिहास (History)', icon: '🏺', color: 'c-amber' },
+          { id: 'polsci', name: 'Political Science', nameHi: 'राजनीति विज्ञान', icon: '⚖️', color: 'c-blue' },
+          { id: 'geography', name: 'Geography', nameHi: 'भूगोल (Geography)', icon: '🌐', color: 'c-green' },
+          { id: 'psychology', name: 'Psychology', nameHi: 'मनोविज्ञान (Psychology)', icon: '🧠', color: 'c-purple' }
         ]
       }
+    };
+
+    const kgPoems = {
+      english: [
+        {
+          title: "1. Twinkle, Twinkle, Little Star ⭐",
+          text: "Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky."
+        },
+        {
+          title: "2. Johny, Johny, Yes Papa 🍬",
+          text: "Johny, Johny, Yes Papa?\nEating sugar? No, Papa!\nTelling lies? No, Papa!\nOpen your mouth, Ha! Ha! Ha!"
+        },
+        {
+          title: "3. Baa, Baa, Black Sheep 🐑",
+          text: "Baa, baa, black sheep, have you any wool?\nYes sir, yes sir, three bags full!\nOne for the master, one for the dame,\nAnd one for the little boy who lives down the lane."
+        },
+        {
+          title: "4. Humpty Dumpty 🥚",
+          text: "Humpty Dumpty sat on a wall,\nHumpty Dumpty had a great fall.\nAll the king's horses and all the king's men,\nCouldn't put Humpty together again."
+        }
+      ],
+      hindi: [
+        {
+          title: "1. मछली जल की रानी है 🐠",
+          text: "मछली जल की रानी है,\nजीवन उसका पानी है।\nहाथ लगाओ तो डर जाएगी,\nबाहर निकालो तो मर जाएगी।"
+        },
+        {
+          title: "2. चंदा मामा दूर के 🌙",
+          text: "चंदा मामा दूर के,\nपुए पकाएं बूर के।\nआप खाएं थाली में,\nमुन्ने को दें प्याली में।"
+        },
+        {
+          title: "3. आलू कचालू बेटा कहाँ गए थे 🥔",
+          text: "आलू कचालू बेटा कहाँ गए थे,\nबैंगन की टोकरी में सो रहे थे।\nबैंगन ने लात मारी रो रहे थे,\nमम्मी ने प्यार किया हँस रहे थे।"
+        },
+        {
+          title: "4. नानी तेरी मोरनी को मोर ले गए 🦚",
+          text: "नानी तेरी मोरनी को मोर ले गए,\nबाकी जो बचा था काले चोर ले गए।\nखाके पीके मोटे होके चोर बैठे रेल में,\nचोरों वाला डिब्बा कट के पहुँचा सीधे जेल में।"
+        }
+      ]
     };
 
     const contentDB = {
       /* ================= PRE-PRIMARY (KG) ================= */
       alphabets: {
-        topic: "Complete A–Z Alphabets, Phonics, Words & Opposites (KG)",
+        topic: "Complete A–Z Alphabets, Hindi Varnamala & Phonics",
+        topicHi: "संपूर्ण A–Z वर्णमाला, हिंदी व अंग्रेज़ी शब्द",
         notes: [
           {
-            title: "1. A to Z Complete Vocabulary (5 Words Each Letter)",
+            title: "1. A to Z Complete Vocabulary (अंग्रेज़ी वर्णमाला व अर्थ)",
             body: "🍎 A: Apple (सेब), Ant (चींटी), Aeroplane (हवाई जहाज), Axe (कुल्हाड़ी), Alligator (मगरमच्छ)\n⚽ B: Ball (गेंद), Bat (बल्ला), Boy (लड़का), Banana (केला), Butterfly (तितली)\n🐱 C: Cat (बिल्ली), Car (कार), Cup (कप), Cow (गाय), Cake (केक)\n🐶 D: Dog (कुत्ता), Duck (बत्तख), Drum (ढोल), Doll (गुड़िया), Door (दरवाजा)\n🐘 E: Elephant (हाथी), Egg (अंडा), Engine (इंजन), Eye (आँख), Eagle (बाज)\n🐠 F: Fish (मछली), Fan (पंखा), Frog (मेंढक), Flower (फूल), Flag (झंडा)\n🍇 G: Grapes (अंगूर), Girl (लड़की), Goat (बकरी), Gun (बंदूक), Gift (उपहार)\n🏠 H: Hat (टोपी), Hen (मुर्गी), House (घर), Horse (घोड़ा), Hand (हाथ)\n🍦 I: Ice Cream (आइसक्रीम), Igloo (बर्फ का घर), Inkpot (दवात), Insect (कीड़ा), Iron (प्रेस)\n🃏 J: Jug (जग), Joker (जोकर), Jam (जैम), Jeep (जीप), Jellyfish (जेलीफिश)\n🪁 K: Kite (पतंग), King (राजा), Key (चाबी), Kangaroo (कंगारू), Kettle (केतली)\n🦁 L: Lion (शेर), Leaf (पत्ता), Lamp (दीपक), Lock (ताला), Lemon (नींबू)\n🐒 M: Monkey (बंदर), Mango (आम), Moon (चाँद), Mat (चटाई), Milk (दूध)\n🪺 N: Nest (घोंसला), Net (जाल), Nose (नाक), Nurse (नर्स), Nut (अखरोट)\n🍊 O: Orange (संतरा), Owl (उल्लू), Onion (प्याज), Ostrich (शुतुरमुर्ग), Octopus (ऑक्टोपस)\n🦚 P: Parrot (तोता), Pen (कलम), Pig (सूअर), Peacock (मोर), Pencil (पेंसिल)\n👑 Q: Queen (रानी), Quilt (रजाई), Quill (पंख), Quail (बटेर), Queue (कतार)\n🐇 R: Rabbit (खरगोश), Rose (गुलाब), Rat (चूहा), Ring (अंगूठी), Rainbow (इंद्रधनुष)\n☀️ S: Sun (सूरज), Ship (जहाज), Star (तारा), Snake (साँप), Spoon (चम्मच)\n🐅 T: Tiger (बाघ), Tree (पेड़), Top (लट्टू), Train (रेलगाड़ी), Table (मेज)\n☂️ U: Umbrella (छाता), Urn (कलश), Uniform (वर्दी), Unicorn (यूनिकॉर्न), Uncle (चाचा)\n🚐 V: Van (वैन), Violin (वायलिन), Vase (फूलदान), Vulture (गिद्ध), Vegetables (सब्जियाँ)\n⌚ W: Watch (घड़ी), Water (पानी), Wheel (पहिया), Whale (व्हेल), Window (खिड़की)\n🎄 X: Xmas Tree (क्रिसमस ट्री), Xylophone (ज़ाइलोफ़ोन), X-Ray (एक्स-रे), Fox (लोमड़ी), Box (डिब्बा)\n🐃 Y: Yak (याक), Yo-Yo (यो-यो), Yacht (नाव), Yellow (पीला), Yam (रतालू)\n🦓 Z: Zebra (ज़ेबरा), Zoo (चिड़ियाघर), Zip (ज़िप), Zero (शून्य), Zigzag (टेढ़ा-मेढ़ा)"
           },
           {
-            title: "2. Vowels & Consonants (स्वर और व्यंजन — 26 Letters)",
-            body: "• Total Alphabets: 26 (Capital: A–Z | Small: a–z)\n• Vowels (5 स्वर): A, E, I, O, U (इनसे पहले 'An' लगता है — जैसे An Apple, An Elephant)\n• Consonants (21 व्यंजन): B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Y, Z"
+            title: "2. Vowels & Consonants (स्वर और व्यंजन — 26 अक्षर)",
+            body: "• कुल अक्षर (Total Alphabets): 26 (Capital: A–Z | Small: a–z)\n• Vowels (5 स्वर): A, E, I, O, U (इनसे पहले 'An' लगता है — जैसे An Apple, An Elephant)\n• Consonants (21 व्यंजन): B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Y, Z"
           },
           {
-            title: "3. Two & Three Letter Words + Opposites",
-            body: "• 2-Letter Words: am, an, as, at, be, by, do, go, he, hi, in, is, it, me, my, no, of, on, or, so, to, up, us, we\n• 3-Letter CVC Words: bat, cat, hat, mat | den, hen, pen | bin, pin, tin | cot, hot, pot | bun, run, sun\n• Opposites: Big × Small | Hot × Cold | Day × Night | Up × Down | Happy × Sad | Fast × Slow"
+            title: "3. Opposite Words (विलोम शब्द — UKG)",
+            body: "• Big (बड़ा) × Small (छोटा) | Hot (गर्म) × Cold (ठंडा)\n• Day (दिन) × Night (रात) | Up (ऊपर) × Down (नीचे)\n• In (अंदर) × Out (बाहर) | Happy (खुश) × Sad (उदास)\n• Fast (तेज़) × Slow (धीमा) | Good (अच्छा) × Bad (बुरा)"
           }
         ],
         flashcards: [
-          { front: "🍎 A is for...", back: "Apple (सेब), Ant (चींटी), Aeroplane" },
-          { front: "🐘 E is for...", back: "Elephant (हाथी), Egg (अंडा), Eye" },
-          { front: "🦁 L is for...", back: "Lion (शेर), Leaf (पत्ता), Lemon" },
-          { front: "How many Vowels in English?", back: "5 Vowels: A, E, I, O, U" },
-          { front: "Opposite of 'Hot'?", back: "Cold (ठंडा)" }
+          { front: "🍎 A is for... (A से क्या होता है?)", back: "Apple (सेब), Ant (चींटी), Aeroplane (हवाई जहाज)" },
+          { front: "🐘 E is for... (E से क्या होता है?)", back: "Elephant (हाथी), Egg (अंडा), Eye (आँख)" },
+          { front: "🦁 L is for... (L से क्या होता है?)", back: "Lion (शेर), Leaf (पत्ता), Lemon (नींबू)" },
+          { front: "अंग्रेज़ी में कितने Vowels (स्वर) होते हैं?", back: "5 Vowels: A, E, I, O, U" },
+          { front: "'Hot' (गर्म) का विलोम शब्द क्या है?", back: "Cold (ठंडा)" }
         ],
         quiz: [
-          { q: "Which letter comes right after B?", options: ["A", "C", "D", "E"], ans: 1, exp: "Alphabet order: A, B, C, D!" },
-          { q: "Which of these is a Vowel?", options: ["B", "K", "O", "M"], ans: 2, exp: "A, E, I, O, U are the 5 vowels." },
-          { q: "What is the opposite of 'Big'?", options: ["Tall", "Small", "Fast", "Hot"], ans: 1, exp: "Big (बड़ा) × Small (छोटा)." }
+          { q: "B के ठीक बाद कौन-सा अक्षर आता है? (Which letter comes after B?)", options: ["A", "C", "D", "E"], ans: 1, exp: "क्रम: A, B, C, D!" },
+          { q: "इनमें से कौन-सा एक Vowel (स्वर) है?", options: ["B", "K", "O", "M"], ans: 2, exp: "A, E, I, O, U ये 5 स्वर (Vowels) हैं।" },
+          { q: "'Big' (बड़ा) का Opposite (विलोम) क्या है?", options: ["Tall", "Small (छोटा)", "Fast", "Hot"], ans: 1, exp: "Big (बड़ा) × Small (छोटा)।" }
         ]
       },
       numbers: {
-        topic: "1 to 100 Counting, Number Names & Tables 2 to 10 (KG)",
+        topic: "1 to 100 Counting, Number Names & Tables 2 to 10",
+        topicHi: "1 से 100 गिनती, स्पेलिंग और 2 से 10 तक पहाड़े",
         notes: [
           {
             title: "1. Counting 1 to 100 (गिनती 1 से 100 तक)",
             body: "1,   2,   3,   4,   5,   6,   7,   8,   9,   10\n11, 12, 13, 14, 15, 16, 17, 18, 19, 20\n21, 22, 23, 24, 25, 26, 27, 28, 29, 30\n31, 32, 33, 34, 35, 36, 37, 38, 39, 40\n41, 42, 43, 44, 45, 46, 47, 48, 49, 50\n51, 52, 53, 54, 55, 56, 57, 58, 59, 60\n61, 62, 63, 64, 65, 66, 67, 68, 69, 70\n71, 72, 73, 74, 75, 76, 77, 78, 79, 80\n81, 82, 83, 84, 85, 86, 87, 88, 89, 90\n91, 92, 93, 94, 95, 96, 97, 98, 99, 100"
           },
           {
-            title: "2. Number Names 1 to 20 (अंकों के नाम)",
-            body: "1 – One | 2 – Two | 3 – Three | 4 – Four | 5 – Five | 6 – Six | 7 – Seven | 8 – Eight | 9 – Nine | 10 – Ten\n11 – Eleven | 12 – Twelve | 13 – Thirteen | 14 – Fourteen | 15 – Fifteen | 16 – Sixteen | 17 – Seventeen | 18 – Eighteen | 19 – Nineteen | 20 – Twenty"
+            title: "2. Number Names 1 to 20 (अंकों के नाम व स्पेलिंग)",
+            body: "1 – One (एक) | 2 – Two (दो) | 3 – Three (तीन) | 4 – Four (चार) | 5 – Five (पाँच)\n6 – Six (छह) | 7 – Seven (सात) | 8 – Eight (आठ) | 9 – Nine (नौ) | 10 – Ten (दस)\n11 – Eleven (ग्यारह) | 12 – Twelve (बारह) | 13 – Thirteen (तेरह) | 14 – Fourteen (चौदह) | 15 – Fifteen (पंद्रह)\n16 – Sixteen (सोलह) | 17 – Seventeen (सत्रह) | 18 – Eighteen (अठारह) | 19 – Nineteen (उन्नीस) | 20 – Twenty (बीस)"
           },
           {
             title: "3. Tables of 2 to 10 (पहाड़े 2 से 10 तक)",
-            body: "• Table of 2: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20\n• Table of 3: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30\n• Table of 4: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40\n• Table of 5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50\n• Table of 6: 6, 12, 18, 24, 30, 36, 42, 48, 54, 60\n• Table of 7: 7, 14, 21, 28, 35, 42, 49, 56, 63, 70\n• Table of 8: 8, 16, 24, 32, 40, 48, 56, 64, 72, 80\n• Table of 9: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90\n• Table of 10: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100"
+            body: "• 2 का पहाड़ा (Table of 2): 2, 4, 6, 8, 10, 12, 14, 16, 18, 20\n• 3 का पहाड़ा (Table of 3): 3, 6, 9, 12, 15, 18, 21, 24, 27, 30\n• 4 का पहाड़ा (Table of 4): 4, 8, 12, 16, 20, 24, 28, 32, 36, 40\n• 5 का पहाड़ा (Table of 5): 5, 10, 15, 20, 25, 30, 35, 40, 45, 50\n• 6 का पहाड़ा (Table of 6): 6, 12, 18, 24, 30, 36, 42, 48, 54, 60\n• 7 का पहाड़ा (Table of 7): 7, 14, 21, 28, 35, 42, 49, 56, 63, 70\n• 8 का पहाड़ा (Table of 8): 8, 16, 24, 32, 40, 48, 56, 64, 72, 80\n• 9 का पहाड़ा (Table of 9): 9, 18, 27, 36, 45, 54, 63, 72, 81, 90\n• 10 का पहाड़ा (Table of 10): 10, 20, 30, 40, 50, 60, 70, 80, 90, 100"
           }
         ],
         flashcards: [
-          { front: "Spelling of 12?", back: "T - W - E - L - V - E (Twelve)" },
-          { front: "2 × 6 = ?", back: "12 (Twelve)" },
-          { front: "4 × 8 = ?", back: "32 (Thirty-Two)" },
-          { front: "5 × 9 = ?", back: "45 (Forty-Five)" }
+          { front: "12 की अंग्रेज़ी स्पेलिंग क्या है?", back: "T - W - E - L - V - E (Twelve - बारह)" },
+          { front: "2 × 6 = ? (दो छक्के)", back: "12 (बारह)" },
+          { front: "4 × 8 = ? (चार अट्ठे)", back: "32 (बत्तीस)" },
+          { front: "5 × 9 = ? (पाँच नम्मे)", back: "45 (पैंतालीस)" }
         ],
         quiz: [
-          { q: "What comes right after 19?", options: ["18", "20", "21", "10"], ans: 1, exp: "19 के बाद 20 आता है।" },
-          { q: "What is 2 × 7 = ?", options: ["12", "14", "16", "18"], ans: 1, exp: "2 × 7 = 14." },
-          { q: "What is 5 × 6 = ?", options: ["25", "30", "35", "20"], ans: 1, exp: "5 × 6 = 30." }
+          { q: "19 के ठीक बाद कौन-सी संख्या आती है?", options: ["18", "20 (Twenty)", "21", "10"], ans: 1, exp: "19 के बाद 20 (Twenty) आता है।" },
+          { q: "2 × 7 (दो सत्ते) कितना होता है?", options: ["12", "14", "16", "18"], ans: 1, exp: "2 × 7 = 14।" },
+          { q: "5 × 6 (पाँच छक्के) कितना होता है?", options: ["25", "30", "35", "20"], ans: 1, exp: "5 × 6 = 30।" }
         ]
       },
       shapes: {
-        topic: "Colors & 2D Shapes (रंगों और आकृतियों के नाम)",
+        topic: "Colors & 2D Shapes",
+        topicHi: "रंगों और आकृतियों के नाम (हिंदी व अंग्रेज़ी)",
         notes: [
-          { title: "1. Colors Name", body: "🔴 Red (लाल) | 🔵 Blue (नीला) | 🟡 Yellow (पीला) | 🟢 Green (हरा) | 🟠 Orange (नारंगी) | 🟣 Purple (बैंगनी) | 🩷 Pink (गुलाबी) | ⚫ Black (काला) | ⚪ White (सफ़ेद)" },
-          { title: "2. Shapes Name", body: "⭕ Circle (गोला) | 🟥 Square (वर्ग - 4 equal sides) | ▭ Rectangle (आयत) | 🔺 Triangle (त्रिभुज - 3 sides) | ⭐ Star (तारा) | 🥚 Oval (अंडाकार)" }
+          { title: "1. Colors Name (रंगों के नाम)", body: "🔴 Red (लाल) | 🔵 Blue (नीला) | 🟡 Yellow (पीला) | 🟢 Green (हरा) | 🟠 Orange (नारंगी) | 🟣 Purple (बैंगनी) | 🩷 Pink (गुलाबी) | ⚫ Black (काला) | ⚪ White (सफ़ेद)" },
+          { title: "2. Shapes Name (आकृतियों के नाम)", body: "⭕ Circle (गोला — गेंद जैसा) | 🟥 Square (वर्ग — 4 बराबर भुजाएँ) | ▭ Rectangle (आयत — किताब जैसा) | 🔺 Triangle (त्रिभुज — 3 भुजाएँ, समोसे जैसा) | ⭐ Star (तारा) | 🥚 Oval (अंडाकार)" }
         ],
         flashcards: [
-          { front: "Shape with 3 sides?", back: "Triangle (त्रिभुज)" },
-          { front: "Round shape with 0 corners?", back: "Circle (गोला)" }
+          { front: "3 भुजाओं वाली आकृति को क्या कहते हैं?", back: "Triangle (त्रिभुज)" },
+          { front: "गेंद जैसी गोल आकृति को क्या कहते हैं?", back: "Circle (गोला)" }
         ],
         quiz: [
-          { q: "How many sides does a Triangle have?", options: ["2", "3", "4", "5"], ans: 1, exp: "A Triangle has 3 sides." }
+          { q: "एक Triangle (त्रिभुज) में कितनी भुजाएँ होती हैं?", options: ["2", "3", "4", "5"], ans: 1, exp: "त्रिभुज (Triangle) में 3 भुजाएँ होती हैं।" }
         ]
       },
       rhymes: {
-        topic: "Fruits, Vegetables, Animals, Days & Months (KG GK)",
+        topic: "Talking Poems (4 English + 4 Hindi), Fruits & Animals",
+        topicHi: "बोलती कविताएँ (4 हिंदी + 4 अंग्रेज़ी), फल, जानवर व GK",
         notes: [
-          { title: "1. Fruits & Vegetables", body: "• Fruits: Apple, Banana, Mango, Grapes, Orange, Watermelon, Pineapple\n• Vegetables: Potato, Tomato, Onion, Carrot, Brinjal, Peas, Cabbage" },
-          { title: "2. Days & Months", body: "• 7 Days: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday\n• 12 Months: Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec" }
+          { title: "1. Fruits & Vegetables (फल और सब्जियाँ)", body: "• फल (Fruits): Apple (सेब), Banana (केला), Mango (आम), Grapes (अंगूर), Orange (संतरा), Watermelon (तरबूज), Pineapple (अनानास)\n• सब्जियाँ (Vegetables): Potato (आलू), Tomato (टमाटर), Onion (प्याज), Carrot (गाजर), Brinjal (बैंगन), Peas (मटर), Cabbage (पत्तागोभी)" },
+          { title: "2. Days & Months (सप्ताह के दिन व साल के महीने)", body: "• 7 दिन: Sunday (रविवार), Monday (सोमवार), Tuesday (मंगलवार), Wednesday (बुधवार), Thursday (गुरुवार), Friday (शुक्रवार), Saturday (शनिवार)\n• 12 महीने: जनवरी, फरवरी, मार्च, अप्रैल, मई, जून, जुलाई, अगस्त, सितंबर, अक्टूबर, नवंबर, दिसंबर" }
         ],
         flashcards: [
-          { front: "National Animal of India?", back: "Tiger (बाघ)" },
-          { front: "How many days in a week?", back: "7 Days" }
+          { front: "भारत का राष्ट्रीय पशु क्या है?", back: "Tiger (बाघ)" },
+          { front: "मछली का जीवन क्या है?", back: "पानी (मछली जल की रानी है, जीवन उसका पानी है)" },
+          { front: "Twinkle Twinkle Little...?", back: "Star ⭐" }
         ],
         quiz: [
-          { q: "How many months are there in a year?", options: ["7", "10", "12", "15"], ans: 2, exp: "There are 12 months in a year." }
+          { q: "'मछली जल की रानी है' कविता में उसका जीवन क्या है?", options: ["दूध", "पानी", "आसमान", "जंगल"], ans: 1, exp: "मछली जल की रानी है, जीवन उसका पानी है।" },
+          { q: "एक साल में कुल कितने महीने होते हैं?", options: ["7", "10", "12", "15"], ans: 2, exp: "एक वर्ष में 12 महीने होते हैं।" }
         ]
       },
 
       /* ================= PRIMARY (CLASS 1 - 5) ================= */
       maths_pri: {
-        topic: "Number System, Fractions, Geometry & Measurement (Class 1–5)",
+        topic: "Number System, Fractions, Geometry & Measurement",
+        topicHi: "स्थानीय मान, भिन्न, परिमाप, क्षेत्रफल और मापन (कक्षा 1–5)",
         notes: [
-          { title: "1. Place Value & Basic Operations", body: "• Place Value: Ones, Tens, Hundreds, Thousands, Ten Thousands (e.g., in 4,562: 4 is at Thousands = 4000).\n• Even Numbers: Divisible by 2 (2, 4, 6, 8, 10...) | Odd Numbers: 1, 3, 5, 7, 9...\n• Factors & Multiples: LCM (Least Common Multiple) & HCF (Highest Common Factor)." },
-          { title: "2. Fractions, Perimeter & Area Formulas", body: "• Fraction = Numerator / Denominator (e.g., 1/2 = Half, 1/4 = Quarter).\n• Perimeter of Square = 4 × Side | Area of Square = Side × Side\n• Perimeter of Rectangle = 2 × (Length + Breadth) | Area = Length × Breadth" },
-          { title: "3. Standard Units (Measurement)", body: "• 1 Kilometer (km) = 1000 Meters (m) | 1 Meter (m) = 100 Centimeters (cm)\n• 1 Kilogram (kg) = 1000 Grams (g) | 1 Liter (L) = 1000 Milliliters (mL)\n• 1 Hour = 60 Minutes | 1 Minute = 60 Seconds" }
+          { title: "1. स्थानीय मान व सम-विषम संख्याएँ (Place Value, Even & Odd)", body: "• स्थानीय मान (Place Value): इकाई, दहाई, सैकड़ा, हजार, दस हजार (जैसे 4,562 में 4 का स्थानीय मान = 4000)।\n• सम संख्या (Even): जो 2 से कट जाए (2, 4, 6, 8, 10...) | विषम संख्या (Odd): 1, 3, 5, 7, 9..." },
+          { title: "2. भिन्न, परिमाप और क्षेत्रफल के सूत्र (Formulas)", body: "• भिन्न (Fraction) = अंश (Numerator) / हर (Denominator) — जैसे 1/2 = आधा, 1/4 = चौथाई।\n• वर्ग का परिमाप (Perimeter of Square) = 4 × भुजा | वर्ग का क्षेत्रफल = भुजा × भुजा\n• आयत का परिमाप (Perimeter of Rectangle) = 2 × (लम्बाई + चौड़ाई) | आयत का क्षेत्रफल = लम्बाई × चौड़ाई" },
+          { title: "3. मापन की इकाइयाँ (Standard Units)", body: "• 1 किलोमीटर (km) = 1000 मीटर (m) | 1 मीटर (m) = 100 सेंटीमीटर (cm)\n• 1 किलोग्राम (kg) = 1000 ग्राम (g) | 1 लीटर (L) = 1000 मिलीलीटर (mL)\n• 1 घंटा = 60 मिनट | 1 मिनट = 60 सेकंड" }
         ],
         flashcards: [
-          { front: "Perimeter of a Square?", back: "4 × Side" },
-          { front: "1 Kilogram = ? Grams", back: "1000 Grams" },
-          { front: "Area of Rectangle?", back: "Length × Breadth" }
+          { front: "वर्ग का परिमाप (Perimeter of Square)?", back: "4 × भुजा (4 × Side)" },
+          { front: "1 किलोग्राम में कितने ग्राम होते हैं?", back: "1000 ग्राम (Grams)" },
+          { front: "आयत का क्षेत्रफल (Area of Rectangle)?", back: "लम्बाई × चौड़ाई (Length × Breadth)" }
         ],
         quiz: [
-          { q: "How many centimeters are in 1 meter?", options: ["10 cm", "100 cm", "1000 cm", "50 cm"], ans: 1, exp: "1 Meter = 100 Centimeters." },
-          { q: "What is the area of a square of side 5 cm?", options: ["20 sq cm", "25 sq cm", "10 sq cm", "15 sq cm"], ans: 1, exp: "Area = Side × Side = 5 × 5 = 25 sq cm." }
+          { q: "1 मीटर में कितने सेंटीमीटर होते हैं?", options: ["10 cm", "100 cm", "1000 cm", "50 cm"], ans: 1, exp: "1 मीटर = 100 सेंटीमीटर होता है।" },
+          { q: "5 cm भुजा वाले वर्ग (Square) का क्षेत्रफल क्या होगा?", options: ["20 वर्ग सेमी", "25 वर्ग सेमी", "10 वर्ग सेमी", "15 वर्ग सेमी"], ans: 1, exp: "क्षेत्रफल = भुजा × भुजा = 5 × 5 = 25 वर्ग सेमी।" }
         ]
       },
       evs: {
-        topic: "Plants, Human Body, Water, Air & Solar System (Class 1–5)",
+        topic: "Plants, Human Body, Water & Solar System",
+        topicHi: "पौधों के भाग, मानव शरीर और सौरमंडल (कक्षा 1–5)",
         notes: [
-          { title: "1. Parts of a Plant & Photosynthesis", body: "• Root (जड़): Absorbs water & minerals from soil.\n• Stem (तना): Carries water to leaves | Leaf (पत्ती): Kitchen of the plant (makes food using sunlight, water, and CO₂).\n• Flower (फूल) → Fruit (फल) → Seed (बीज)." },
-          { title: "2. Human Body & Sense Organs", body: "• 5 Sense Organs: Eyes (See), Ears (Hear), Nose (Smell), Tongue (Taste), Skin (Feel).\n• Adult human body has 206 bones. Heart pumps blood to all parts of the body." },
-          { title: "3. Our Solar System (8 Planets)", body: "Sun → Mercury, Venus, Earth, Mars, Jupiter (Largest), Saturn (Rings), Uranus, Neptune.\n• Earth is called the 'Blue Planet' because 71% of its surface is covered with water." }
+          { title: "1. पौधे के भाग व प्रकाश संश्लेषण (Parts of Plant)", body: "• जड़ (Root): मिट्टी से जल और खनिज सोखती है।\n• तना (Stem): पानी को पत्तियों तक पहुँचाता है | पत्ती (Leaf): पौधे का रसोईघर (सूर्य के प्रकाश, जल और CO₂ से भोजन बनाती है)।" },
+          { title: "2. मानव शरीर व ज्ञानेंद्रियाँ (Human Body)", body: "• 5 ज्ञानेंद्रियाँ: आँख (देखना), कान (सुनना), नाक (सूँघना), जीभ (स्वाद), त्वचा (स्पर्श)।\n• वयस्क मानव शरीर में कुल 206 हड्डियाँ होती हैं।" },
+          { title: "3. हमारा सौरमंडल (8 ग्रह — Solar System)", body: "सूर्य → बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति (सबसे बड़ा ग्रह), शनि (छल्ले वाला ग्रह), अरुण, वरुण।\n• पृथ्वी को 'नीला ग्रह' (Blue Planet) कहते हैं क्योंकि इसकी 71% सतह जल से ढकी है।" }
         ],
         flashcards: [
-          { front: "Which part is called the 'Kitchen of the Plant'?", back: "Leaf (पत्ती)" },
-          { front: "Largest planet in our Solar System?", back: "Jupiter (बृहस्पति)" }
+          { front: "पौधे का 'रसोईघर' किस भाग को कहते हैं?", back: "पत्ती (Leaf) को" },
+          { front: "सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?", back: "बृहस्पति (Jupiter)" }
         ],
         quiz: [
-          { q: "How many bones are in an adult human body?", options: ["106", "206", "306", "250"], ans: 1, exp: "An adult human skeleton has 206 bones." },
-          { q: "Which gas do plants absorb during photosynthesis?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"], ans: 1, exp: "Plants take in Carbon Dioxide and release Oxygen." }
+          { q: "वयस्क मनुष्य के शरीर में कुल कितनी हड्डियाँ होती हैं?", options: ["106", "206", "306", "250"], ans: 1, exp: "मानव कंकाल में 206 हड्डियाँ होती हैं।" },
+          { q: "प्रकाश संश्लेषण में पौधे कौन-सी गैस लेते हैं?", options: ["ऑक्सीजन", "कार्बन डाइऑक्साइड (CO₂)", "नाइट्रोजन", "हाइड्रोजन"], ans: 1, exp: "पौधे CO₂ ग्रहण करते हैं और ऑक्सीजन छोड़ते हैं।" }
         ]
       },
       english_pri: {
-        topic: "Parts of Speech, Articles & Tenses Basics (Class 1–5)",
+        topic: "Parts of Speech, Articles & Tenses Basics",
+        topicHi: "संज्ञा, सर्वनाम, क्रिया और Articles के नियम (कक्षा 1–5)",
         notes: [
-          { title: "1. Parts of Speech (शब्दांश)", body: "• Noun (संज्ञा): Name of person, place, animal, or thing (Ram, Delhi, Book).\n• Pronoun (सर्वनाम): Used in place of a noun (He, She, It, They, We).\n• Verb (क्रिया): Action word (Run, Eat, Play, Write).\n• Adjective (विशेषण): Describes a noun (Tall boy, Red apple)." },
-          { title: "2. Use of Articles (A, An, The)", body: "• 'An' is used before vowel sounds (a, e, i, o, u): An apple, An honest man.\n• 'A' is used before consonant sounds: A cat, A university.\n• 'The' is used for unique/famous things: The Sun, The Ganga, The Taj Mahal." }
+          { title: "1. Parts of Speech (शब्द भेद)", body: "• Noun (संज्ञा): किसी व्यक्ति, स्थान या वस्तु का नाम (Ram, Delhi, Book)।\n• Pronoun (सर्वनाम): संज्ञा के स्थान पर प्रयुक्त शब्द (He, She, It, They, We)।\n• Verb (क्रिया): कार्य करने वाले शब्द (Run, Eat, Play, Write)।\n• Adjective (विशेषण): विशेषता बताने वाले शब्द (Tall boy, Red apple)।" },
+          { title: "2. Articles (A, An, The) का प्रयोग", body: "• 'An' का प्रयोग स्वर ध्वनि (a, e, i, o, u) से पहले होता है: An apple, An honest man।\n• 'A' का प्रयोग व्यंजन ध्वनि से पहले होता है: A cat, A university।\n• 'The' का प्रयोग प्रसिद्ध व अद्वितीय चीजों के लिए होता है: The Sun, The Ganga, The Taj Mahal।" }
         ],
         flashcards: [
-          { front: "What is a Verb?", back: "An action word (e.g., run, eat, sleep)." },
-          { front: "Article before 'Umbrella'?", back: "An (An umbrella)" }
+          { front: "Verb (क्रिया) किसे कहते हैं?", back: "कार्य करने वाले शब्द को (जैसे: run, eat, sleep)।" },
+          { front: "'Umbrella' से पहले कौन-सा Article लगेगा?", back: "An (An umbrella)" }
         ],
         quiz: [
-          { q: "Choose the correct article: He is ___ honest man.", options: ["a", "an", "the", "none"], ans: 1, exp: "'Honest' starts with a vowel sound 'o', so 'an' is used." }
+          { q: "सही Article चुनें: He is ___ honest man.", options: ["a", "an", "the", "none"], ans: 1, exp: "'Honest' का उच्चारण स्वर 'ओ' से शुरू होता है, इसलिए 'an' लगेगा।" }
         ]
       },
       gk_pri: {
-        topic: "India National Symbols, Capitals & Continents (Class 1–5)",
+        topic: "National Symbols, Continents & Oceans",
+        topicHi: "भारत के राष्ट्रीय प्रतीक, महाद्वीप व महासागर (कक्षा 1–5)",
         notes: [
-          { title: "1. National Symbols of India", body: "• National Flag: Tiranga | National Emblem: Lion Capital of Ashoka\n• National Anthem: Jana Gana Mana | National Song: Vande Mataram\n• National Animal: Bengal Tiger | National Bird: Indian Peacock | National Flower: Lotus" },
-          { title: "2. Continents & Oceans", body: "• 7 Continents: Asia (Largest), Africa, North America, South America, Antarctica, Europe, Australia.\n• 5 Oceans: Pacific (Largest), Atlantic, Indian, Southern, Arctic." }
+          { title: "1. भारत के राष्ट्रीय प्रतीक (National Symbols)", body: "• राष्ट्रीय ध्वज: तिरंगा | राष्ट्रीय चिह्न: अशोक स्तंभ (सारनाथ)\n• राष्ट्रगान: जन-गण-मन | राष्ट्रीय गीत: वन्दे मातरम्\n• राष्ट्रीय पशु: बाघ (Tiger) | राष्ट्रीय पक्षी: मोर (Peacock) | राष्ट्रीय पुष्प: कमल (Lotus)" },
+          { title: "2. महाद्वीप और महासागर (Continents & Oceans)", body: "• 7 महाद्वीप: एशिया (सबसे बड़ा), अफ्रीका, उत्तरी अमेरिका, दक्षिणी अमेरिका, अंटार्कटिका, यूरोप, ऑस्ट्रेलिया।\n• 5 महासागर: प्रशांत (सबसे बड़ा), अटलांटिक, हिंद महासागर, दक्षिणी, आर्कटिक।" }
         ],
         flashcards: [
-          { front: "Largest Continent in the world?", back: "Asia" },
-          { front: "Largest Ocean in the world?", back: "Pacific Ocean" }
+          { front: "विश्व का सबसे बड़ा महाद्वीप कौन-सा है?", back: "एशिया (Asia)" },
+          { front: "विश्व का सबसे बड़ा महासागर कौन-सा है?", back: "प्रशांत महासागर (Pacific Ocean)" }
         ],
         quiz: [
-          { q: "Which is the largest continent in the world?", options: ["Africa", "Europe", "Asia", "Australia"], ans: 2, exp: "Asia is the largest continent by area and population." }
+          { q: "विश्व का सबसे बड़ा महाद्वीप कौन-सा है?", options: ["अफ्रीका", "यूरोप", "एशिया (Asia)", "ऑस्ट्रेलिया"], ans: 2, exp: "क्षेत्रफल और जनसंख्या दोनों में एशिया सबसे बड़ा महाद्वीप है।" }
         ]
       },
 
       /* ================= MIDDLE (CLASS 6 - 8) ================= */
       maths_mid: {
-        topic: "Algebra, Linear Equations, Ratio & Mensuration (Class 6–8)",
+        topic: "Algebra, Simple Interest & Mensuration",
+        topicHi: "बीजगणित सर्वसमिकाएँ, साधारण ब्याज व क्षेत्रमिति (कक्षा 6–8)",
         notes: [
-          { title: "1. Algebraic Identities (बीजगणित सूत्र)", body: "• (a + b)² = a² + 2ab + b²\n• (a - b)² = a² - 2ab + b²\n• a² - b² = (a + b)(a - b)\n• (x + a)(x + b) = x² + (a + b)x + ab" },
-          { title: "2. Percentage, Profit & Loss, Simple Interest", body: "• Profit % = (Profit / CP) × 100 | Loss % = (Loss / CP) × 100\n• Simple Interest (SI) = (P × R × T) / 100\n• Pythagoras Theorem (Right Triangle): Hypotenuse² = Base² + Perpendicular²" },
-          { title: "3. Mensuration (2D & 3D Formulas)", body: "• Area of Circle = πr² | Circumference = 2πr (π = 22/7)\n• Volume of Cube = a³ | Total Surface Area = 6a²\n• Volume of Cuboid = l × b × h | Volume of Cylinder = πr²h" }
+          { title: "1. बीजगणित के महत्वपूर्ण सूत्र (Algebraic Identities)", body: "• (a + b)² = a² + 2ab + b²\n• (a - b)² = a² - 2ab + b²\n• a² - b² = (a + b)(a - b)\n• (x + a)(x + b) = x² + (a + b)x + ab" },
+          { title: "2. लाभ-हानि, साधारण ब्याज व पाइथागोरस प्रमेय", body: "• लाभ % = (लाभ / क्रय मूल्य) × 100 | हानि % = (हानि / क्रय मूल्य) × 100\n• साधारण ब्याज (SI) = (मूलधन × दर × समय) / 100\n• पाइथागोरस प्रमेय: कर्ण² = आधार² + लम्ब²" },
+          { title: "3. क्षेत्रमिति के सूत्र (Mensuration Formulas)", body: "• वृत्त का क्षेत्रफल = πr² | वृत्त की परिधि = 2πr (π = 22/7)\n• घन का आयतन = a³ | घन का संपूर्ण पृष्ठ = 6a²\n• घनाभ का आयतन = l × b × h | बेलन का आयतन = πr²h" }
         ],
         flashcards: [
-          { front: "(a + b)² = ?", back: "a² + 2ab + b²" },
-          { front: "Simple Interest (SI) Formula?", back: "(P × R × T) / 100" },
-          { front: "Area of a Circle?", back: "πr²" }
+          { front: "(a + b)² का सूत्र क्या है?", back: "a² + 2ab + b²" },
+          { front: "साधारण ब्याज (SI) का सूत्र?", back: "(मूलधन × दर × समय) / 100" },
+          { front: "वृत्त का क्षेत्रफल (Area of Circle)?", back: "πr²" }
         ],
         quiz: [
-          { q: "What is the value of a² - b²?", options: ["(a - b)²", "(a + b)(a - b)", "a² + b²", "2ab"], ans: 1, exp: "a² - b² = (a + b)(a - b)." },
-          { q: "If Principal = ₹1000, Rate = 10%, Time = 2 years, what is SI?", options: ["₹100", "₹200", "₹150", "₹250"], ans: 1, exp: "SI = (1000 × 10 × 2)/100 = ₹200." }
+          { q: "a² - b² का मान किसके बराबर होता है?", options: ["(a - b)²", "(a + b)(a - b)", "a² + b²", "2ab"], ans: 1, exp: "a² - b² = (a + b)(a - b) होता है।" },
+          { q: "यदि मूलधन = ₹1000, दर = 10%, समय = 2 वर्ष हो, तो साधारण ब्याज क्या होगा?", options: ["₹100", "₹200", "₹150", "₹250"], ans: 1, exp: "SI = (1000 × 10 × 2)/100 = ₹200।" }
         ]
       },
       science_mid: {
-        topic: "Cell Structure, Force & Pressure, Light & Microorganisms (Class 6–8)",
+        topic: "Cell Structure, Force, Pressure & Light",
+        topicHi: "कोशिका संरचना, बल, दाब और प्रकाश का परावर्तन (कक्षा 6–8)",
         notes: [
-          { title: "1. Cell — The Fundamental Unit of Life", body: "• Cell was discovered by Robert Hooke in 1665.\n• Mitochondria: Powerhouse of the cell (produces ATP energy).\n• Chloroplast (only in plant cells): Contains chlorophyll for photosynthesis.\n• Cell Wall is present in plant cells, absent in animal cells." },
-          { title: "2. Force, Friction & Pressure", body: "• Pressure = Force / Area (SI Unit: Pascal, Pa).\n• Friction always opposes motion; lubricants and ball bearings reduce friction.\n• Sound needs a medium (solid, liquid, or gas) to travel; it cannot travel in vacuum." },
-          { title: "3. Light & Reflection", body: "• Laws of Reflection: (1) Angle of incidence (∠i) = Angle of reflection (∠r). (2) Incident ray, reflected ray, and normal lie in the same plane." }
+          { title: "1. कोशिका — जीवन की मौलिक इकाई (Cell)", body: "• कोशिका की खोज रॉबर्ट हुक ने 1665 में की थी।\n• माइटोकॉन्ड्रिया (Mitochondria): कोशिका का ऊर्जा घर (Powerhouse) — ATP ऊर्जा बनाता है।\n• हरितलवक (Chloroplast): केवल पादप कोशिका में पाया जाता है, प्रकाश संश्लेषण में सहायक है।" },
+          { title: "2. बल, घर्षण और दाब (Force, Friction & Pressure)", body: "• दाब (Pressure) = बल / क्षेत्रफल (SI मात्रक: पास्कल, Pa)।\n• घर्षण सदैव गति का विरोध करता है; स्नेहक (Lubricants) व बॉल बेयरिंग घर्षण कम करते हैं।\n• ध्वनि निर्वात (Vacuum) में नहीं चल सकती; इसे चलने के लिए माध्यम चाहिए।" },
+          { title: "3. प्रकाश का परावर्तन (Reflection of Light)", body: "• परावर्तन के नियम: (1) आपतन कोण (∠i) = परावर्तन कोण (∠r)। (2) आपतित किरण, परावर्तित किरण व अभिलम्ब एक ही तल में होते हैं।" }
         ],
         flashcards: [
-          { front: "Powerhouse of the Cell?", back: "Mitochondria" },
-          { front: "SI Unit of Pressure?", back: "Pascal (N/m²)" }
+          { front: "कोशिका का 'ऊर्जा घर' (Powerhouse) किसे कहते हैं?", back: "माइटोकॉन्ड्रिया (Mitochondria)" },
+          { front: "दाब (Pressure) का SI मात्रक क्या है?", back: "पास्कल (Pascal / N/m²)" }
         ],
         quiz: [
-          { q: "Which organelle is known as the 'Powerhouse of the Cell'?", options: ["Nucleus", "Mitochondria", "Ribosome", "Vacuole"], ans: 1, exp: "Mitochondria generates energy (ATP) for the cell." }
+          { q: "किस कोशिकांग को 'कोशिका का ऊर्जा घर' (Powerhouse) कहा जाता है?", options: ["केंद्रक", "माइटोकॉन्ड्रिया", "राइबोसोम", "रिक्तिका"], ans: 1, exp: "माइटोकॉन्ड्रिया कोशिका में ATP के रूप में ऊर्जा उत्पन्न करता है।" }
         ]
       },
       sst_mid: {
-        topic: "Indian History, Constitution & Resources (Class 6–8)",
+        topic: "Indian Constitution & Revolt of 1857",
+        topicHi: "भारतीय संविधान, मौलिक अधिकार व 1857 की क्रांति (कक्षा 6–8)",
         notes: [
-          { title: "1. Indian Constitution & Civics", body: "• Dr. B.R. Ambedkar is the Chairman of the Drafting Committee of the Indian Constitution.\n• Constitution was adopted on 26 Nov 1949 and came into effect on 26 Jan 1950 (Republic Day).\n• 6 Fundamental Rights: Right to Equality, Freedom, Against Exploitation, Freedom of Religion, Cultural & Educational Rights, Constitutional Remedies." },
-          { title: "2. Revolt of 1857 & Freedom Struggle", body: "• Revolt of 1857 started from Meerut (10 May 1857); Mangal Pandey was a key hero.\n• Important Leaders: Rani Lakshmibai (Jhansi), Nana Saheb (Kanpur), Kunwar Singh (Bihar)." }
+          { title: "1. भारतीय संविधान एवं नागरिक शास्त्र", body: "• डॉ. भीमराव अंबेडकर संविधान प्रारूप समिति (Drafting Committee) के अध्यक्ष थे।\n• संविधान 26 नवंबर 1949 को अंगीकृत हुआ और 26 जनवरी 1950 (गणतंत्र दिवस) को लागू हुआ।\n• 6 मौलिक अधिकार: समानता का अधिकार, स्वतंत्रता का अधिकार, शोषण के विरुद्ध अधिकार, धार्मिक स्वतंत्रता, संस्कृति व शिक्षा का अधिकार, संवैधानिक उपचारों का अधिकार।" },
+          { title: "2. 1857 का प्रथम स्वतंत्रता संग्राम", body: "• 1857 की क्रांति की शुरुआत 10 मई 1857 को मेरठ से हुई थी; मंगल पांडे इसके प्रमुख नायक थे।\n• प्रमुख नेता: रानी लक्ष्मीबाई (झाँसी), नाना साहेब (कानपुर), कुँवर सिंह (बिहार)।" }
         ],
         flashcards: [
-          { front: "When did Indian Constitution come into effect?", back: "26 January 1950" },
-          { front: "Where did the Revolt of 1857 begin?", back: "Meerut (10 May 1857)" }
+          { front: "भारत का संविधान कब लागू हुआ?", back: "26 जनवरी 1950" },
+          { front: "1857 की क्रांति कहाँ से शुरू हुई थी?", back: "मेरठ (10 मई 1857)" }
         ],
         quiz: [
-          { q: "Who was the Chairman of the Drafting Committee of the Indian Constitution?", options: ["Mahatma Gandhi", "Dr. B.R. Ambedkar", "Jawaharlal Nehru", "Dr. Rajendra Prasad"], ans: 1, exp: "Dr. B.R. Ambedkar chaired the Drafting Committee." }
+          { q: "भारतीय संविधान की प्रारूप समिति (Drafting Committee) के अध्यक्ष कौन थे?", options: ["महात्मा गांधी", "डॉ. भीमराव अंबेडकर", "जवाहरलाल नेहरू", "डॉ. राजेंद्र प्रसाद"], ans: 1, exp: "डॉ. बी.आर. अंबेडकर प्रारूप समिति के अध्यक्ष थे।" }
         ]
       },
       english_mid: {
-        topic: "Tenses, Active-Passive Voice & Formal Letters (Class 6–8)",
+        topic: "Tenses & Active-Passive Voice Rules",
+        topicHi: "काल (Tenses) और Active-Passive Voice के नियम (कक्षा 6–8)",
         notes: [
-          { title: "1. Tenses Quick Chart", body: "• Present Indefinite: Sub + V1(s/es) + Obj (He plays cricket).\n• Past Indefinite: Sub + V2 + Obj (He played cricket).\n• Future Indefinite: Sub + will/shall + V1 + Obj (He will play cricket)." },
-          { title: "2. Active & Passive Voice Rule", body: "• Active: Ram writes a letter.\n• Passive: A letter is written by Ram. (Always use V3 in Passive Voice)." }
+          { title: "1. Tenses संक्षिप्त चार्ट", body: "• Present Indefinite: Sub + V1(s/es) + Obj (He plays cricket).\n• Past Indefinite: Sub + V2 + Obj (He played cricket).\n• Future Indefinite: Sub + will/shall + V1 + Obj (He will play cricket)." },
+          { title: "2. Active & Passive Voice नियम", body: "• Active: Ram writes a letter.\n• Passive: A letter is written by Ram. (Passive Voice में सदैव क्रिया की 3rd Form 'V3' लगती है)।" }
         ],
         flashcards: [
-          { front: "Which verb form is always used in Passive Voice?", back: "Past Participle (V3)" }
+          { front: "Passive Voice में क्रिया की कौन-सी Form लगती है?", back: "Third Form / Past Participle (V3)" }
         ],
         quiz: [
-          { q: "Change to Passive: 'She sings a song.'", options: ["A song is sung by her.", "A song was sung by her.", "A song is singing by her.", "None"], ans: 0, exp: "Present Indefinite passive uses is/am/are + V3." }
+          { q: "Passive में बदलें: 'She sings a song.'", options: ["A song is sung by her.", "A song was sung by her.", "A song is singing by her.", "None"], ans: 0, exp: "Present Indefinite के Passive में is/am/are + V3 लगता है।" }
         ]
       },
 
       /* ================= CLASS 9 & 10 (UP BOARD / NCERT) ================= */
       maths_10: {
         topic: "UP Board Class 10th Pattern & Master Formulas",
+        topicHi: "यूपी बोर्ड कक्षा 10 गणित परीक्षा पैटर्न व महत्वपूर्ण सूत्र",
         notes: [
-          { title: "1. UP Board Class 10th Exam Pattern (70 + 30)", body: "• Written Exam: 70 Marks (Section A: 20 MCQ on OMR Sheet + Section B: 50 Descriptive)\n• Internal/Project: 30 Marks | Minimum Passing: 33% | No Negative Marking." },
-          { title: "2. Quadratic Equations & Arithmetic Progression (AP)", body: "• Quadratic Formula: x = [ -b ± √(b² - 4ac) ] / 2a | Discriminant D = b² - 4ac\n• If D > 0: Two distinct real roots | D = 0: Two equal real roots | D < 0: No real roots.\n• AP nth term: aₙ = a + (n - 1)d | Sum of n terms: Sₙ = (n/2)[2a + (n - 1)d]" },
-          { title: "3. Trigonometry & Coordinate Geometry", body: "• sin²θ + cos²θ = 1 | 1 + tan²θ = sec²θ | 1 + cot²θ = cosec²θ\n• Values: sin 0°=0, sin 30°=1/2, sin 45°=1/√2, sin 60°=√3/2, sin 90°=1\n• Distance Formula: √[(x₂ - x₁)² + (y₂ - y₁)²]" }
+          { title: "1. UP Board कक्षा 10वीं परीक्षा पैटर्न (70 + 30 अंक)", body: "• लिखित परीक्षा: 70 अंक (खंड 'अ': OMR शीट पर 20 बहुविकल्पीय प्रश्न + खंड 'ब': 50 अंक वर्णनात्मक प्रश्न)\n• आंतरिक मूल्यांकन/प्रोजेक्ट: 30 अंक | उत्तीर्णांक: 33% | कोई निगेटिव मार्किंग नहीं।" },
+          { title: "2. द्विघात समीकरण (Quadratic Equations) व समांतर श्रेणी (AP)", body: "• श्रीधराचार्य सूत्र: x = [ -b ± √(b² - 4ac) ] / 2a | विविक्तकर D = b² - 4ac\n• यदि D > 0: दो भिन्न वास्तविक मूल | D = 0: दो बराबर वास्तविक मूल | D < 0: कोई वास्तविक मूल नहीं।\n• समांतर श्रेणी का nवाँ पद: aₙ = a + (n - 1)d | n पदों का योग: Sₙ = (n/2)[2a + (n - 1)d]" },
+          { title: "3. त्रिकोणमिति (Trigonometry) व निर्देशांक ज्यामिति", body: "• sin²θ + cos²θ = 1 | 1 + tan²θ = sec²θ | 1 + cot²θ = cosec²θ\n• मान: sin 0°=0, sin 30°=1/2, sin 45°=1/√2, sin 60°=√3/2, sin 90°=1\n• दो बिंदुओं के बीच की दूरी = √[(x₂ - x₁)² + (y₂ - y₁)²]" }
         ],
         flashcards: [
-          { front: "UP Board Class 10th OMR Marks?", back: "20 Marks (20 MCQ Questions)" },
-          { front: "Quadratic Formula (Shridharacharya)?", back: "x = [-b ± √(b² - 4ac)] / 2a" },
-          { front: "sin²θ + cos²θ = ?", back: "1" },
-          { front: "nth term of an AP?", back: "aₙ = a + (n - 1)d" }
+          { front: "UP Board कक्षा 10 में OMR शीट पर कितने MCQ आते हैं?", back: "20 प्रश्न (20 अंक)" },
+          { front: "श्रीधराचार्य (द्विघात) सूत्र क्या है?", back: "x = [-b ± √(b² - 4ac)] / 2a" },
+          { front: "sin²θ + cos²θ का मान?", back: "1" },
+          { front: "समांतर श्रेणी (AP) का nवाँ पद?", back: "aₙ = a + (n - 1)d" }
         ],
         quiz: [
-          { q: "UP Board Class 10th mein OMR sheet par kitne MCQ aate hain?", options: ["10", "20", "30", "50"], ans: 1, exp: "Section A mein 20 MCQ sawal OMR sheet par karne hote hain." },
-          { q: "If sin A = 3/5, what is cos A?", options: ["4/5", "3/4", "5/3", "1/5"], ans: 0, exp: "sin²A + cos²A = 1 => cos A = 4/5." },
-          { q: "If Discriminant D = 0 in ax² + bx + c = 0, then roots are:", options: ["Unequal", "Real and Equal", "Imaginary", "Zero"], ans: 1, exp: "When D = 0, both roots are real and equal (-b/2a)." }
+          { q: "UP Board कक्षा 10वीं में OMR शीट पर कितने बहुविकल्पीय प्रश्न (MCQ) आते हैं?", options: ["10", "20", "30", "50"], ans: 1, exp: "खंड 'अ' में 20 MCQ सवाल OMR शीट पर हल करने होते हैं।" },
+          { q: "यदि sin A = 3/5 है, तो cos A का मान क्या होगा?", options: ["4/5", "3/4", "5/3", "1/5"], ans: 0, exp: "sin²A + cos²A = 1 => cos A = 4/5।" },
+          { q: "यदि द्विघात समीकरण में विविक्तकर D = 0 हो, तो मूल कैसे होंगे?", options: ["असमान", "वास्तविक और बराबर", "काल्पनिक", "शून्य"], ans: 1, exp: "D = 0 होने पर दोनों मूल वास्तविक व बराबर (-b/2a) होते हैं।" }
         ]
       },
       science_10: {
-        topic: "Physics, Chemistry & Biology Important Topics (Class 9–10)",
+        topic: "Physics, Chemistry & Biology Important Topics",
+        topicHi: "भौतिक, रसायन व जीव विज्ञान के महत्वपूर्ण सूत्र व तथ्य (कक्षा 9–10)",
         notes: [
-          { title: "1. Chemistry: Chemical Reactions, Acids, Bases & Salts", body: "• Oxidation: Gain of Oxygen / Loss of Hydrogen | Reduction: Loss of Oxygen / Gain of Hydrogen.\n• pH Scale (0–14): pH < 7 Acidic (HCl, H₂SO₄) | pH = 7 Neutral (Pure Water) | pH > 7 Basic (NaOH).\n• Baking Soda: NaHCO₃ | Washing Soda: Na₂CO₃·10H₂O | Plaster of Paris (POP): CaSO₄·½H₂O" },
-          { title: "2. Physics: Light & Electricity Formulas", body: "• Mirror Formula: 1/f = 1/v + 1/u | Lens Formula: 1/f = 1/v - 1/u\n• Power of Lens: P = 1 / f (in meters), SI Unit: Dioptre (D).\n• Ohm's Law: V = I × R | Series: R = R₁ + R₂ | Parallel: 1/R = 1/R₁ + 1/R₂\n• Electric Power: P = V × I = I²R = V²/R" },
-          { title: "3. Biology: Life Processes & Heredity", body: "• Xylem transports water & minerals; Phloem transports food in plants.\n• Mendel is the Father of Genetics (worked on Garden Pea — Pisum sativum)." }
+          { title: "1. रसायन विज्ञान: अम्ल, क्षार, लवण व महत्वपूर्ण सूत्र", body: "• उपचयन (Oxidation): ऑक्सीजन की वृद्धि या हाइड्रोजन का ह्रास | अपचयन (Reduction): ऑक्सीजन का ह्रास या हाइड्रोजन की वृद्धि।\n• pH पैमाना (0–14): pH < 7 अम्लीय (HCl, H₂SO₄) | pH = 7 उदासीन (शुद्ध जल) | pH > 7 क्षारीय (NaOH)।\n• बेकिंग सोडा: NaHCO₃ | धावन सोडा: Na₂CO₃·10H₂O | प्लास्टर ऑफ पेरिस (POP): CaSO₄·½H₂O" },
+          { title: "2. भौतिक विज्ञान: प्रकाश (दर्पण/लेंस) व विद्युत के सूत्र", body: "• दर्पण सूत्र: 1/f = 1/v + 1/u | लेंस सूत्र: 1/f = 1/v - 1/u\n• लेंस की क्षमता: P = 1 / f (मीटर में), SI मात्रक: डायोप्टर (D)।\n• ओम का नियम: V = I × R | श्रेणीक्रम: R = R₁ + R₂ | समांतर क्रम: 1/R = 1/R₁ + 1/R₂\n• विद्युत सामर्थ्य (Power): P = V × I = I²R = V²/R" },
+          { title: "3. जीव विज्ञान: जैव प्रक्रम व आनुवंशिकता", body: "• जाइलम (Xylem) जल एवं खनिज का संवहन करता है; फ्लोएम (Phloem) भोजन का संवहन करता है।\n• ग्रेगर जॉन मेंडल को 'आनुवंशिकता का जनक' कहते हैं (मटर के पौधे पर प्रयोग किया)।" }
         ],
         flashcards: [
-          { front: "Chemical Formula of Plaster of Paris?", back: "CaSO₄·½H₂O" },
-          { front: "Mirror Formula?", back: "1/f = 1/v + 1/u" },
-          { front: "SI Unit of Electric Resistance?", back: "Ohm (Ω)" }
+          { front: "प्लास्टर ऑफ पेरिस (POP) का रासायनिक सूत्र?", back: "CaSO₄·½H₂O" },
+          { front: "दर्पण सूत्र (Mirror Formula) क्या है?", back: "1/f = 1/v + 1/u" },
+          { front: "विद्युत प्रतिरोध (Resistance) का SI मात्रक?", back: "ओम (Ohm / Ω)" }
         ],
         quiz: [
-          { q: "What is the pH value of pure neutral water?", options: ["0", "5", "7", "14"], ans: 2, exp: "Pure water is neutral with pH = 7." },
-          { q: "Which tissue transports water in plants?", options: ["Phloem", "Xylem", "Cortex", "Epidermis"], ans: 1, exp: "Xylem transports water from roots to leaves." }
+          { q: "शुद्ध उदासीन जल का pH मान कितना होता है?", options: ["0", "5", "7", "14"], ans: 2, exp: "शुद्ध जल उदासीन होता है और इसका pH मान 7 होता है।" },
+          { q: "पौधों में जल का परिवहन किस ऊतक द्वारा होता है?", options: ["फ्लोएम", "जाइलम (Xylem)", "कॉर्टेक्स", "एपिडर्मिस"], ans: 1, exp: "जाइलम जड़ों से पत्तियों तक जल पहुँचाता है।" }
         ]
       },
       sst_10: {
-        topic: "Nationalism in India, Resources & Democracy (Class 9–10)",
+        topic: "Nationalism in India, Resources & Democracy",
+        topicHi: "भारत में राष्ट्रवाद, संसाधन एवं लोकतंत्र (कक्षा 9–10)",
         notes: [
-          { title: "1. Important Dates of Indian National Movement", body: "• 1915: Mahatma Gandhi returned to India from South Africa.\n• 1917: Champaran Satyagraha (Bihar) | 1919: Jallianwala Bagh Massacre (13 April).\n• 1920–22: Non-Cooperation Movement | 1930: Dandi March & Civil Disobedience.\n• 1942: Quit India Movement ('Do or Die')." },
-          { title: "2. Geography & Economics Key Terms", body: "• Alluvial Soil (जलोढ़ मिट्टी) is the most fertile and widespread soil in Northern India.\n• GDP (Gross Domestic Product): Total value of all final goods and services produced in a country in one year." }
-        ],
-        flashcards: [
-          { front: "When did Jallianwala Bagh Massacre happen?", back: "13 April 1919 (Amritsar)" },
-          { front: "Most fertile soil in India?", back: "Alluvial Soil (जलोढ़ मिट्टी)" }
-        ],
-        quiz: [
-          { q: "In which year did Mahatma Gandhi launch the Quit India Movement?", options: ["1920", "1930", "1942", "1947"], ans: 2, exp: "Quit India Movement was launched in August 1942." }
-        ]
-      },
-      english_10: {
-        topic: "Grammar, Unseen Passage & Letter Writing (Class 9–10)",
-        notes: [
-          { title: "1. Direct & Indirect Speech Rules", body: "• Direct: He said, \"I am busy.\"\n• Indirect: He said that he was busy.\n• 'Today' changes to 'that day', 'Tomorrow' to 'the next day', 'Yesterday' to 'the previous day'." }
-        ],
-        flashcards: [
-          { front: "In Indirect Speech, 'Tomorrow' changes to?", back: "The next day / the following day" }
-        ],
-        quiz: [
-          { q: "Choose correct Indirect form: Ram said, \"I play football.\"", options: ["Ram said that he played football.", "Ram said that he plays football.", "Ram said he play football.", "None"], ans: 0, exp: "Simple present changes to simple past in reported speech." }
-        ]
-      },
-
-      /* ================= CLASS 11 & 12 STREAMS (UP BOARD) ================= */
-      physics: {
-        topic: "Class 12 UP Board Physics (70 Theory + 30 Practical)",
-        notes: [
-          { title: "1. Electrostatics & Current Electricity", body: "• Coulomb's Law: F = (1 / 4πε₀) · (q₁q₂ / r²), where 1/4πε₀ = 9 × 10⁹ N·m²/C²\n• Electric Dipole Moment: p = q × 2l | Gauss's Theorem: Φ = q / ε₀\n• Drift Velocity: v_d = (eE / m)τ | Kirchhoff's Laws: KCL (Charge conservation) & KVL (Energy conservation)." },
-          { title: "2. Magnetism, Optics & Modern Physics", body: "• Biot-Savart Law: dB = (μ₀ / 4π) · (I dl sinθ / r²)\n• Lens Maker's Formula: 1/f = (n - 1)(1/R₁ - 1/R₂)\n• Einstein's Photoelectric Equation: K_max = hν - Φ₀\n• De-Broglie Wavelength: λ = h / p = h / mv" }
-        ],
-        flashcards: [
-          { front: "Value of 1 / (4πε₀)?", back: "9 × 10⁹ N·m²/C²" },
-          { front: "De-Broglie Wavelength Formula?", back: "λ = h / mv" },
-          { front: "Kirchhoff's First Law (KCL) is based on?", back: "Conservation of Electric Charge" }
-        ],
-        quiz: [
-          { q: "SI Unit of Electric Flux (Φ) is:", options: ["N·m²/C", "N/C", "Joule/Coulomb", "Farad"], ans: 0, exp: "Φ = E·A, so unit is (N/C)·m² = N·m²/C." },
-          { q: "Which phenomenon proves the particle nature of light?", options: ["Interference", "Diffraction", "Photoelectric Effect", "Polarization"], ans: 2, exp: "Photoelectric effect proves quantum/particle nature of light." }
-        ]
-      },
-      chemistry: {
-        topic: "Class 12 UP Board Chemistry (Physical, Inorganic & Organic)",
-        notes: [
-          { title: "1. Physical Chemistry Formulas", body: "• Molarity (M) = Moles of solute / Volume of solution in Liters\n• Raoult's Law: P_total = P°_A·X_A + P°_B·X_B\n• Nernst Equation: E_cell = E°_cell - (0.0591 / n) log Q\n• First Order Reaction: k = (2.303 / t) log([R]₀ / [R]) | Half-life t₁/₂ = 0.693 / k" },
-          { title: "2. Important Named Organic Reactions (UP Board Most Expected)", body: "• Aldol Condensation: Aldehydes/ketones having α-hydrogen react with dilute NaOH to form β-hydroxy aldehyde (aldol).\n• Cannizzaro Reaction: Aldehydes without α-hydrogen (HCHO, C₆H₅CHO) react with conc. NaOH to give alcohol + carboxylic acid salt.\n• Rosenmund Reduction: R-COCl + H₂ (Pd/BaSO₄) → R-CHO\n• Hoffmann Bromamide Reaction: R-CONH₂ + Br₂ + 4KOH → R-NH₂ + K₂CO₃ + 2KBr + 2H₂O" }
-        ],
-        flashcards: [
-          { front: "Half-life (t₁/₂) of a First Order Reaction?", back: "t₁/₂ = 0.693 / k" },
-          { front: "Reagent in Rosenmund Reduction?", back: "H₂ in presence of Pd / BaSO₄" }
-        ],
-        quiz: [
-          { q: "Which compound gives Cannizzaro reaction?", options: ["CH₃CHO", "HCHO (Formaldehyde)", "CH₃COCH₃", "CH₃CH₂CHO"], ans: 1, exp: "HCHO has no α-hydrogen, so it undergoes Cannizzaro reaction." }
-        ]
-      },
-      maths_12: {
-        topic: "Class 12 UP Board Mathematics (100 Marks Paper)",
-        notes: [
-          { title: "1. Calculus: Differentiation & Integration Formulas", body: "• d/dx (xⁿ) = n·xⁿ⁻¹ | d/dx (sin x) = cos x | d/dx (cos x) = -sin x | d/dx (eˣ) = eˣ | d/dx (log x) = 1/x\n• ∫ xⁿ dx = xⁿ⁺¹ / (n + 1) + C | ∫ (1/x) dx = log|x| + C | ∫ eˣ dx = eˣ + C" },
-          { title: "2. Matrices, Determinants & Vectors", body: "• Inverse of Matrix A: A⁻¹ = adj(A) / |A| (exists only if |A| ≠ 0).\n• Dot Product: a·b = |a||b|cosθ | Cross Product: |a×b| = |a||b|sinθ\n• Conditional Probability: P(A|B) = P(A ∩ B) / P(B)" }
-        ],
-        flashcards: [
-          { front: "Formula for Inverse of Matrix A?", back: "A⁻¹ = adj(A) / |A|" },
-          { front: "∫ (1/x) dx = ?", back: "log|x| + C" }
-        ],
-        quiz: [
-          { q: "What is the derivative of sin(2x) with respect to x?", options: ["cos(2x)", "2 cos(2x)", "-2 cos(2x)", "2 sin(2x)"], ans: 1, exp: "By chain rule, d/dx[sin(2x)] = 2 cos(2x)." }
-        ]
-      },
-      biology: {
-        topic: "Class 12 UP Board Biology (70 Theory + 30 Practical)",
-        notes: [
-          { title: "1. Reproduction & Genetics", body: "• Double Fertilization is a unique feature of Angiosperms (Syngamy + Triple Fusion).\n• DNA Double Helix Model was proposed by Watson and Crick (1953); A pairs with T (2 H-bonds), G pairs with C (3 H-bonds)." },
-          { title: "2. Biotechnology & Ecology", body: "• Restriction Endonucleases are called 'Molecular Scissors' (e.g., EcoRI).\n• PCR (Polymerase Chain Reaction) is used to amplify DNA copies.\n• 10% Energy Law in Food Chain was given by Lindeman." }
-        ],
-        flashcards: [
-          { front: "Which enzymes are called 'Molecular Scissors'?", back: "Restriction Endonucleases" },
-          { front: "Who proposed the DNA Double Helix model?", back: "Watson and Crick (1953)" }
-        ],
-        quiz: [
-          { q: "In DNA, Adenine (A) pairs with which nitrogenous base?", options: ["Guanine", "Cytosine", "Thymine", "Uracil"], ans: 2, exp: "In DNA, Adenine pairs with Thymine (A=T)." }
-        ]
-      },
-      accountancy: {
-        topic: "Class 11–12 Accountancy (80 Theory + 20 Project)",
-        notes: [
-          { title: "1. Golden Rules of Accounting & Partnership", body: "• Personal Account: Debit the receiver, Credit the giver.\n• Real Account: Debit what comes in, Credit what goes out.\n• Nominal Account: Debit all expenses/losses, Credit all incomes/gains.\n• Accounting Equation: Assets = Liabilities + Capital." }
-        ],
-        flashcards: [
-          { front: "Basic Accounting Equation?", back: "Assets = Liabilities + Capital" }
-        ],
-        quiz: [
-          { q: "According to Real Account rule, what do we Debit?", options: ["What goes out", "What comes in", "All incomes", "The giver"], ans: 1, exp: "Real Account: Debit what comes in, Credit what goes out." }
-        ]
-      },
-      economics: {
-        topic: "Class 11–12 Micro & Macro Economics",
-        notes: [
-          { title: "1. National Income & Money Banking", body: "• NNP at Factor Cost (NNP_FC) = National Income.\n• Repo Rate: Rate at which RBI lends short-term funds to commercial banks.\n• Law of Demand: Other things remaining constant, quantity demanded falls when price rises." }
-        ],
-        flashcards: [
-          { front: "Which bank is the Central Bank of India?", back: "Reserve Bank of India (RBI)" }
-        ],
-        quiz: [
-          { q: "What happens to demand when price increases (ceteris paribus)?", options: ["Increases", "Decreases", "Remains constant", "Doubles"], ans: 1, exp: "Law of Demand states an inverse relationship between price and demand." }
-        ]
-      },
-      bst: {
-        topic: "Class 11–12 Business Studies & Management",
-        notes: [
-          { title: "1. Functions of Management (POSDC)", body: "• 5 Core Functions: Planning, Organising, Staffing, Directing, Controlling.\n• Henry Fayol gave 14 Principles of Management; F.W. Taylor gave Scientific Management." }
-        ],
-        flashcards: [
-          { front: "Who gave 14 Principles of Management?", back: "Henry Fayol" }
-        ],
-        quiz: [
-          { q: "Which is the first function of Management?", options: ["Controlling", "Planning", "Directing", "Staffing"], ans: 1, exp: "Planning is the primary/first function of management." }
-        ]
-      },
-      maths_com: {
-        topic: "Class 11–12 Applied Mathematics",
-        notes: [
-          { title: "1. Financial Mathematics & Statistics", body: "• Compound Interest: A = P(1 + R/100)ⁿ\n• Mean = Sum of observations / Number of observations | Standard Deviation measures dispersion." }
-        ],
-        flashcards: [
-          { front: "Compound Interest Amount Formula?", back: "A = P(1 + R/100)ⁿ" }
-        ],
-        quiz: [
-          { q: "What is the median of 2, 5, 8, 10, 12?", options: ["5", "8", "10", "7.4"], ans: 1, exp: "The middle value in sorted order is 8." }
-        ]
-      },
-      history: {
-        topic: "Class 11–12 Indian & World History",
-        notes: [
-          { title: "1. Harappan Civilization & Mauryan Empire", body: "• Harappan Civilization (Indus Valley) is famous for town planning and Great Bath (Mohenjo-daro).\n• Ashoka fought the Kalinga War in 261 BCE and adopted Dhamma." }
-        ],
-        flashcards: [
-          { front: "Where was the Great Bath found?", back: "Mohenjo-daro" }
-        ],
-        quiz: [
-          { q: "In which year was the Kalinga War fought?", options: ["326 BCE", "261 BCE", "185 BCE", "78 CE"], ans: 1, exp: "Emperor Ashoka fought the Kalinga War in 261 BCE." }
-        ]
-      },
-      polsci: {
-        topic: "Class 11–12 Political Science & International Relations",
-        notes: [
-          { title: "1. Parliament, President & UN", body: "• Indian Parliament consists of President, Lok Sabha (Lower House), and Rajya Sabha (Upper House).\n• United Nations (UN) was founded on 24 October 1945; HQ in New York." }
-        ],
-        flashcards: [
-          { front: "When is United Nations Day celebrated?", back: "24 October (Founded in 1945)" }
-        ],
-        quiz: [
-          { q: "Minimum age to become a member of Lok Sabha is:", options: ["18 years", "21 years", "25 years", "30 years"], ans: 2, exp: "Minimum age for Lok Sabha MP is 25 years." }
-        ]
-      },
-      geography: {
-        topic: "Class 11–12 Physical & Human Geography",
-        notes: [
-          { title: "1. Earth Structure, Climate & Agriculture", body: "• Layers of Earth: Crust, Mantle, Core.\n• Kharif Crops (Monsoon): Rice, Maize, Cotton | Rabi Crops (Winter): Wheat, Mustard, Gram." }
-        ],
-        flashcards: [
-          { front: "Wheat is which type of crop?", back: "Rabi Crop (Winter)" }
-        ],
-        quiz: [
-          { q: "Which of the following is a Kharif crop?", options: ["Wheat", "Mustard", "Rice (Paddy)", "Gram"], ans: 2, exp: "Rice is sown in monsoon and is a Kharif crop." }
-        ]
-      },
-      psychology: {
-        topic: "Class 11–12 Psychology Basics",
-        notes: [
-          { title: "1. Intelligence, Memory & Personality", body: "• IQ Formula = (Mental Age / Chronological Age) × 100.\n• Stages of Memory: Encoding → Storage → Retrieval." }
-        ],
-        flashcards: [
-          { front: "Formula for Intelligence Quotient (IQ)?", back: "(Mental Age / Chronological Age) × 100" }
-        ],
-        quiz: [
-          { q: "If Mental Age equals Chronological Age, what is the IQ?", options: ["50", "80", "100", "120"], ans: 2, exp: "IQ = (MA/CA) × 100 = 100." }
-        ]
-      }
-    };
-
-    let state = {
-      lang: 'en', stage: 'pre', grade: 'Nursery', stream: 'Science',
-      subject: null, module: 'notes', fcIdx: 0, fcFlipped: false,
-      qIdx: 0, qScore: 0, qAns: null, kidsStars: 0,
-      uploadedFiles: JSON.parse(localStorage.getItem('vidyasetu_files')) || [],
-      stats: JSON.parse(localStorage.getItem('vidyasetu_stats')) || { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 50 }
-    };
-
-    function init() {
-      renderStages();
-      renderGrades();
-      selectDefaultSubject();
-      updateStatsUI();
-    }
-
-    function toggleDrawer(open) {
-      document.getElementById('sideDrawer').classList.toggle('hidden', !open);
-      document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
-    }
-
-    function openAdminPanel() {
-      const pin = prompt("🔐 Enter Admin PIN to Upload PDF / Photo:");
-      if (pin === ADMIN_PIN) {
-        switchView('admin');
-        renderAdminFiles();
-      } else if (pin !== null) {
-        alert("❌ Wrong Admin PIN!");
-      }
-    }
-
-    function handleAdminUpload() {
-      const grade = document.getElementById('adminGrade').value;
-      const title = document.getElementById('adminTitle').value.trim();
-      const fileInput = document.getElementById('adminFile');
-      const file = fileInput.files[0];
-
-      if (!title || !file) {
-        alert("Please enter a Title and select a PDF or Image file!");
-        return;
-      }
-      if (file.size > 3 * 1024 * 1024) {
-        alert("File size is too large! Please select a file under 3 MB.");
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const newFile = {
-          id: Date.now(),
-          grade: grade,
-          title: title,
-          fileName: file.name,
-          fileType: file.type,
-          dataUrl: e.target.result,
-          date: new Date().toLocaleDateString()
-        };
-        state.uploadedFiles.unshift(newFile);
-        localStorage.setItem('vidyasetu_files', JSON.stringify(state.uploadedFiles));
-        document.getElementById('adminTitle').value = '';
-        fileInput.value = '';
-        document.getElementById('adminMsg').textContent = "✅ Uploaded! Students can now view & download it in 'PDF & Photos' tab.";
-        renderAdminFiles();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function deleteAdminFile(id) {
-      state.uploadedFiles = state.uploadedFiles.filter(f => f.id !== id);
-      localStorage.setItem('vidyasetu_files', JSON.stringify(state.uploadedFiles));
-      renderAdminFiles();
-    }
-
-    function renderAdminFiles() {
-      const box = document.getElementById('adminUploadedList');
-      if (!state.uploadedFiles.length) {
-        box.innerHTML = `<div class="section-sub">No files uploaded yet.</div>`;
-        return;
-      }
-      box.innerHTML = state.uploadedFiles.map(f => `
-        <div class="note-box" style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div>
-            <div class="section-sub">Class: <b>${f.grade}</b> • ${f.fileName} (${f.date})</div>
-          </div>
-          <button class="btn" style="color:#ef4444;" onclick="deleteAdminFile(${f.id})">🗑️ Delete</button>
-        </div>
-      `).join('');
-    }
-
-    function shareApp() {
-      const shareText = "🎓 VidyaSetu - KG to 12th Smart Learning App (CEO: Kanhaiya Tiwari)!\nStudy Notes, PDFs, Flashcards & MCQ Quiz:\nhttps://vidyasetu2026.github.io/Vidyasetu2026/\nWebsite: https://vidyasetu2026.tiiny.site";
-      if (navigator.share) {
-        navigator.share({ title: "VidyaSetu Smart School", text: shareText, url: "https://vidyasetu2026.github.io/Vidyasetu2026/" }).catch(() => {});
-      } else {
-        window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank");
-      }
-    }
-
-    function toggleLanguage() {
-      state.lang = state.lang === 'en' ? 'hi' : 'en';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (i18n[state.lang][k]) el.textContent = i18n[state.lang][k];
-      });
-    }
-
-    function switchView(v) {
-      document.getElementById('viewLearn').classList.toggle('hidden', v !== 'learn');
-      document.getElementById('viewProgress').classList.toggle('hidden', v !== 'progress');
-      document.getElementById('viewAdmin').classList.toggle('hidden', v !== 'admin');
-      document.getElementById('navLearn').classList.toggle('active', v === 'learn');
-      document.getElementById('navProgress').classList.toggle('active', v === 'progress');
-      if (v === 'progress') updateStatsUI();
-      if (v === 'learn') switchModule(state.module);
-    }
-
-    function renderStages() {
-      document.getElementById('stageTabs').innerHTML = stages.map(st => `
-        <button class="stage-btn ${state.stage === st.id ? 'active' : ''}" onclick="selectStage('${st.id}')">
-          <div class="stage-name">${st.name}</div>
-          <div class="stage-sub">${st.sub}</div>
-        </button>
-      `).join('');
-    }
-
-    function selectStage(id) {
-      state.stage = id;
-      state.grade = stages.find(s => s.id === id).grades[0];
-      renderStages();
-      renderGrades();
-      selectDefaultSubject();
-    }
-
-    function renderGrades() {
-      const st = stages.find(s => s.id === state.stage);
-      document.getElementById('gradePills').innerHTML = st.grades.map(g => `
-        <button class="grade-pill ${state.grade === g ? 'active' : ''}" onclick="selectGrade('${g}')">${g}</button>
-      `).join('');
-
-      const is11_12 = state.grade === 'Class 11' || state.grade === 'Class 12';
-      document.getElementById('streamContainer').classList.toggle('hidden', !is11_12);
-      if (is11_12) {
-        document.getElementById('streamPills').innerHTML = ['Science', 'Commerce', 'Arts'].map(s => `
-          <button class="stream-btn ${state.stream === s ? 'active' : ''}" onclick="selectStream('${s}')">${s}</button>
-        `).join('');
-      }
-      document.getElementById('activeClassDisplay').textContent = is11_12 ? `${state.grade} (${state.stream})` : state.grade;
-    }
-
-    function selectGrade(g) { state.grade = g; renderGrades(); selectDefaultSubject(); }
-    function selectStream(s) { state.stream = s; renderGrades(); selectDefaultSubject(); }
-
-    function getSubjects() {
-      if (state.stage === 'pre') return subjectsByStage.pre;
-      if (state.stage === 'primary') return subjectsByStage.primary;
-      if (state.stage === 'middle') return subjectsByStage.middle;
-      if (state.grade === 'Class 9' || state.grade === 'Class 10') return subjectsByStage.senior_9_10;
-      return subjectsByStage.streams[state.stream];
-    }
-
-    function selectDefaultSubject() {
-      const list = getSubjects();
-      renderSubjects(list);
-      selectSubject(list[0]);
-    }
-
-    function renderSubjects(list) {
-      document.getElementById('subjectGrid').innerHTML = list.map(sub => `
-        <button class="sub-card ${sub.color} ${state.subject && state.subject.id === sub.id ? 'active' : ''}" onclick='selectSubject(${JSON.stringify(sub)})'>
-          <div class="sub-icon">${sub.icon}</div>
-          <div>
-            <div class="sub-name">${sub.name}</div>
-            <div class="sub-grade">${state.grade}</div>
-          </div>
-        </button>
-      `).join('');
-    }
-
-    function selectSubject(sub) {
-      state.subject = sub;
-      state.fcIdx = 0; state.fcFlipped = false;
-      state.qIdx = 0; state.qScore = 0; state.qAns = null;
-      renderSubjects(getSubjects());
-
-      document.getElementById('wsGradeLabel').textContent = state.grade;
-      document.getElementById('wsSubjectTitle').textContent = `${sub.icon} ${sub.name}`;
-      const data = getData(sub);
-      document.getElementById('wsTopicTag').textContent = data.topic;
-
-      const isKid = state.stage === 'pre' || state.grade === 'Class 1' || state.grade === 'Class 2';
-      document.getElementById('tabKids').classList.toggle('hidden', !isKid);
-      if (!isKid && state.module === 'kids') state.module = 'notes';
-      switchModule(state.module);
-    }
-
-    function getData(sub) {
-      if (contentDB[sub.id]) return contentDB[sub.id];
-      return {
-        topic: `${state.grade} • Core Concepts`,
-        notes: [
-          { title: `Chapter 1: Fundamentals of ${sub.name}`, body: `Welcome to ${state.grade} ${sub.name}! Focus on core definitions, NCERT examples, and key formulas.` }
-        ],
-        flashcards: [
-          { front: `Key Goal in ${sub.name}?`, back: "Strong conceptual clarity and regular practice." }
-        ],
-        quiz: [
-          { q: `Which habit gives the best result in ${sub.name}?`, options: ["Cramming", "Concept clarity & MCQ practice", "Skipping chapters", "None"], ans: 1, exp: "Regular practice builds long-term memory." }
-        ]
-      };
-    }
-
-    function switchModule(mod) {
-      state.module = mod;
-      ['notes', 'files', 'flashcards', 'quiz', 'kids'].forEach(m => {
-        const el = document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1));
-        if (el) el.classList.toggle('active', m === mod);
-      });
-      const box = document.getElementById('moduleContent');
-      const data = getData(state.subject);
-
-      if (mod === 'notes') {
-        box.innerHTML = data.notes.map(n => `
-          <div class="note-box">
-            <div class="note-top">
-              <div class="note-title">${n.title}</div>
-              <button class="copy-btn" onclick="navigator.clipboard.writeText(\`${n.title}: ${n.body.replace(/`/g, '')}\`)">📋 Copy</button>
-            </div>
-            <div class="note-text">${n.body}</div>
-          </div>
-        `).join('');
-      } else if (mod === 'files') {
-        const matching = state.uploadedFiles.filter(f => f.grade === state.grade || f.grade === 'ALL');
-        if (!matching.length) {
-          box.innerHTML = `<div style="text-align:center;padding:24px;">
-            <div style="font-size:32px;margin-bottom:8px;">📂</div>
-            <div style="font-weight:800;">Abhi ${state.grade} ke liye koi PDF ya Photo upload nahi hui hai.</div>
-            <div class="section-sub" style="margin-top:4px;">Admin menu (☰ → Admin Upload) se PDF notes ya charts upload kar sakte hain.</div>
-          </div>`;
-          return;
-        }
-        box.innerHTML = matching.map(f => `
-          <div class="note-box">
-            <div class="note-top">
-              <div>
-                <div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div>
-                <div class="section-sub">${f.fileName} • Uploaded on ${f.date}</div>
-              </div>
-              <a href="${f.dataUrl}" download="${f.fileName}" class="copy-btn">⬇️ Download</a>
-            </div>
-            ${f.fileType.startsWith('image/') ? `<img src="${f.dataUrl}" class="file-preview-img" alt="${f.title}" />` : `<div style="margin-top:8px;"><a href="${f.dataUrl}" target="_blank" class="btn btn-primary">📖 Open PDF</a></div>`}
-          </div>
-        `).join('');
-      } else if (mod === 'flashcards') {
-        const c = data.flashcards[state.fcIdx];
-        box.innerHTML = `
-          <div class="fc-wrap">
-            <div class="section-sub">Card ${state.fcIdx + 1} of ${data.flashcards.length} (Tap card to flip)</div>
-            <div class="fc-card ${state.fcFlipped ? 'flipped' : ''}" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')">
-              <div class="fc-tag">${state.fcFlipped ? 'Answer' : 'Question'}</div>
-              <div class="fc-text">${state.fcFlipped ? c.back : c.front}</div>
-            </div>
-            <div class="btn-row">
-              <button class="btn" onclick="state.fcIdx=(state.fcIdx-1+${data.flashcards.length})%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">← Prev</button>
-              <button class="btn btn-primary" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')">Flip</button>
-              <button class="btn" onclick="state.fcIdx=(state.fcIdx+1)%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">Next →</button>
-            </div>
-          </div>
-        `;
-      } else if (mod === 'quiz') {
-        if (state.qIdx >= data.quiz.length) {
-          box.innerHTML = `<div style="text-align:center;padding:20px;"><h3>🎉 Quiz Completed!</h3><p style="margin:10px 0;">Score: <b>${state.qScore}/${data.quiz.length}</b></p><button class="btn btn-primary" onclick="state.qIdx=0;state.qScore=0;state.qAns=null;switchModule('quiz')">Restart Quiz</button></div>`;
-          return;
-        }
-        const q = data.quiz[state.qIdx];
-        box.innerHTML = `
-          <div class="quiz-wrap">
-            <div class="section-sub">Question ${state.qIdx + 1} of ${data.quiz.length} • Score: ${state.qScore}</div>
-            <div class="q-text">${q.q}</div>
-            ${q.options.map((o, i) => {
-              let cls = 'opt-btn';
-              if (state.qAns !== null) {
-                if (i === q.ans) cls += ' correct';
-                else if (i === state.qAns) cls += ' wrong';
-              }
-              return `<button class="${cls}" onclick="ansQuiz(${i})"><span>${o}</span><span>${state.qAns !== null && i === q.ans ? '✅' : ''}</span></button>`;
-            }).join('')}
-            ${state.qAns !== null ? `<div class="exp-box">💡 ${q.exp}</div><div style="text-align:right;margin-top:12px;"><button class="btn btn-primary" onclick="nextQ()">Next →</button></div>` : ''}
-          </div>
-        `;
-      } else if (mod === 'kids') {
-        if (state.subject && state.subject.id === 'numbers') {
-          const nums = [
-            { l: '1', w: 'One', e: '1️⃣' }, { l: '2', w: 'Two', e: '2️⃣' }, { l: '3', w: 'Three', e: '3️⃣' },
-            { l: '4', w: 'Four', e: '4️⃣' }, { l: '5', w: 'Five', e: '5️⃣' }, { l: '6', w: 'Six', e: '6️⃣' },
-            { l: '7', w: 'Seven', e: '7️⃣' }, { l: '8', w: 'Eight', e: '8️⃣' }, { l: '9', w: 'Nine', e: '9️⃣' },
-            { l: '10', w: 'Ten', e: '🔟' }, { l: '11', w: 'Eleven', e: '🔢' }, { l: '12', w: 'Twelve', e: '🔢' },
-            { l: '13', w: 'Thirteen', e: '🔢' }, { l: '14', w: 'Fourteen', e: '🔢' }, { l: '15', w: 'Fifteen', e: '🔢' },
-            { l: '16', w: 'Sixteen', e: '🔢' }, { l: '17', w: 'Seventeen', e: '🔢' }, { l: '18', w: 'Eighteen', e: '🔢' },
-            { l: '19', w: 'Nineteen', e: '🔢' }, { l: '20', w: 'Twenty', e: '🎯' }
-          ];
-          box.innerHTML = `
-            <div>
-              <div style="font-weight:800;">🔊 Tap any Number 1–20 to Hear! (Stars: ⭐ ${state.kidsStars})</div>
-              <div class="kids-grid">
-                ${nums.map(p => `<button class="phonic-btn" onclick="speakNum('${p.l}','${p.w}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}
-              </div>
-            </div>
-          `;
-        } else {
-          const items = [
-            { l: 'A', w: 'Apple', e: '🍎' }, { l: 'B', w: 'Ball', e: '⚽' }, { l: 'C', w: 'Cat', e: '🐱' },
-            { l: 'D', w: 'Dog', e: '🐶' }, { l: 'E', w: 'Elephant', e: '🐘' }, { l: 'F', w: 'Fish', e: '🐠' },
-            { l: 'G', w: 'Grapes', e: '🍇' }, { l: 'H', w: 'House', e: '🏠' }, { l: 'I', w: 'Ice Cream', e: '🍦' },
-            { l: 'J', w: 'Joker', e: '🃏' }, { l: 'K', w: 'Kite', e: '🪁' }, { l: 'L', w: 'Lion', e: '🦁' },
-            { l: 'M', w: 'Monkey', e: '🐒' }, { l: 'N', w: 'Nest', e: '🪺' }, { l: 'O', w: 'Orange', e: '🍊' },
-            { l: 'P', w: 'Peacock', e: '🦚' }, { l: 'Q', w: 'Queen', e: '👑' }, { l: 'R', w: 'Rabbit', e: '🐇' },
-            { l: 'S', w: 'Sun', e: '☀️' }, { l: 'T', w: 'Tiger', e: '🐅' }, { l: 'U', w: 'Umbrella', e: '☂️' },
-            { l: 'V', w: 'Van', e: '🚐' }, { l: 'W', w: 'Watch', e: '⌚' }, { l: 'X', w: 'Xmas Tree', e: '🎄' },
-            { l: 'Y', w: 'Yak', e: '🐃' }, { l: 'Z', w: 'Zebra', e: '🦓' }
-          ];
-          box.innerHTML = `
-            <div>
-              <div style="font-weight:800;">🔊 Tap any Letter A–Z to Hear! (Stars: ⭐ ${state.kidsStars})</div>
-              <div class="kids-grid">
-                ${items.map(p => `<button class="phonic-btn" onclick="speak('${p.l}','${p.w}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}
-              </div>
-            </div>
-          `;
-        }
-      }
-    }
-
-    function ansQuiz(i) {
-      if (state.qAns !== null) return;
-      state.qAns = i;
-      const q = getData(state.subject).quiz[state.qIdx];
-      state.stats.totalQ++;
-      if (i === q.ans) { state.qScore++; state.stats.correctQ++; state.stats.points += 20; }
-      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
-      switchModule('quiz');
-    }
-
-    function nextQ() {
-      state.qIdx++; state.qAns = null;
-      if (state.qIdx >= getData(state.subject).quiz.length) {
-        state.stats.quizzes++;
-        localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
-      }
-      switchModule('quiz');
-    }
-
-    function speak(l, w) {
-      state.kidsStars++; state.stats.points += 5;
-      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
-      if ('speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${l} for ${w}`));
-      switchModule('kids');
-    }
-
-    function speakNum(n, w) {
-      state.kidsStars++; state.stats.points += 5;
-      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
-      if ('speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(`${n}, ${w}`));
-      switchModule('kids');
-    }
-
-    function resetProgress() {
-      state.stats = { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 0 };
-      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
-      updateStatsUI();
-    }
-
-    function updateStatsUI() {
-      document.getElementById('statStreak').textContent = `${state.stats.streak} Day`;
-      document.getElementById('statQuizzes').textContent = state.stats.quizzes;
-      const acc = state.stats.totalQ ? Math.round((state.stats.correctQ / state.stats.totalQ) * 100) : 0;
-      document.getElementById('statAccuracy').textContent = `${acc}%`;
-      document.getElementById('statPoints').textContent = `${state.stats.points} XP`;
-    }
-
-    init();
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
-    }
-  </script>
-</body>
-</html>
+          { title: "1. भारतीय राष्ट्रीय आंदोलन की प्रमुख तिथियाँ", body: "• 1915: महात्मा गांधी दक्षिण अफ्रीका से भारत लौटे।\n• 1917: चंपारण सत्याग्रह (बिहार) | 1919: जलियाँवाला बाग हत्याकांड (13 अप्रैल, अमृतसर)।\n• 1920–22: असहयोग आंदोलन | 1930: दांडी मार्च एवं सविनय अवज्ञा आंदोलन।\n• 1942: भारत छोड़ो आंदोलन ('करो या मरो' का नारा)।" },
+          { title: "2. भूगोल व अर्थशास्त्र के मुख्य बिंदु", body: "• जलोढ़ मिट्टी (Alluvial Soil) भारत के उत्तरी मैदानों में पाई जाने वाली सबसे उपजाऊ मिट्टी है।\n• GDP (
