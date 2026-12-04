@@ -519,28 +519,6 @@
       const box = document.getElementById('moduleContent');
       const data = getData(state.subject);
       if (mod === 'notes') {
-        const copyTxt = state.lang === 'hi' ? '📋 कॉपी करें' : '📋 Copy';
-     const poemsBlock = (state.subject && state.subject.id === 'rhymes') ? renderPoemsHTML() : '';
-     const notesHTML = data.notes.map(n => `<div class="note-box"><div class="note-top"><div class="note-title">${n.title}</div><button class="copy-btn" onclick="navigator.clipboard.writeText(\`${n.title}: ${n.body.replace(/`/g, '')}\`)">${copyTxt}</button></div><div class="note-text">${n.body}</div></div>`).join('');
-
-     const pyqList = (typeof pyq5YearsDB !== 'undefined' && state.subject && pyq5YearsDB[state.subject.id]) ? pyq5YearsDB[state.subject.id] : [];
-     const pyqHTML = pyqList.length ? `
-       <div style="margin-top:20px;padding-top:16px;border-top:2px dashed #cbd5e1;">
-         <div class="section-title" style="color:#4f46e5;margin-bottom:12px;">📜 UP Board Last 5 Years Solved Papers (2022 – 2026)</div>
-         ${pyqList.map(p => `
-           <div class="note-box" style="background:#eef2ff;border-color:#c7d2fe;">
-             <div class="note-top">
-               <div class="note-title" style="color:#3730a3;">📝 ${p.year}</div>
-               <button class="copy-btn" onclick="navigator.clipboard.writeText(\`${p.year}\\n${p.q.replace(/`/g, '')}\\n${p.ans.replace(/`/g, '')}\`)">${copyTxt}</button>
-             </div>
-             <div class="note-text" style="font-weight:700;color:#0f172a;margin-bottom:8px;">${p.q}</div>
-             <div class="note-text" style="background:#fff;padding:10px 12px;border-radius:8px;border:1px solid #e2e8f0;color:#065f46;">${p.ans}</div>
-           </div>
-         `).join('')}
-       </div>
-     ` : '';
-
-     box.innerHTML = poemsBlock + notesHTML + pyqHTML;
    }
         const copyTxt = state.lang === 'hi' ? '📋 कॉपी करें' : '📋 Copy';
         const poemsBlock = (state.subject && state.subject.id === 'rhymes') ? renderPoemsHTML() : '';
