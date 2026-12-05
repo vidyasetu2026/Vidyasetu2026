@@ -133,7 +133,7 @@
       <b style="color:#0f172a;font-size:13px;">VidyaSetu Smart School</b><br/>
       👑 <b>Founder & CEO:</b> Kanhaiya Tiwari<br/>
       📚 KG to 12th Smart Learning App<br/>
-      🌐 vidyasetu2026.tiiny.site
+      🌐 https://vidyasetu2026.tiiny.site
     </div>
   </aside>
 
@@ -439,6 +439,8 @@
     let currentAudio = null;
     let synth = window.speechSynthesis || null;
     let availableVoices = [];
+    let speechQueueTimer = null;
+    let isPlayingPoem = false;
 
     if (synth) {
       const loadVoices = () => { availableVoices = synth.getVoices(); };
@@ -455,12 +457,12 @@
         const gain = ctx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.35, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.36);
+        osc.stop(ctx.currentTime + 0.26);
       } catch (e) {}
     }
 
@@ -470,12 +472,14 @@
       if (banner) {
         banner.style.background = '#d1fae5';
         banner.style.color = '#065f46';
-        banner.innerHTML = '✅ Audio Active! Ab kisi bhi Poem ya Letter par click karein';
+        banner.innerHTML = '✅ Audio Active! Ab kisi bhi Poem par "Listen Poem / कविता सुनें" dabayein';
       }
-      playVoice("Welcome to VidyaSetu Smart School", "en");
+      playSingleLine("Welcome to VidyaSetu Smart School", "en", () => {});
     }
 
     function stopSpeech() {
+      isPlayingPoem = false;
+      if (speechQueueTimer) clearTimeout(speechQueueTimer);
       if (currentAudio) {
         currentAudio.pause();
         currentAudio.src = "";
@@ -484,42 +488,66 @@
       if (synth) synth.cancel();
     }
 
-    function playVoice(text, langCode) {
-      stopSpeech();
-      playChime(523.25);
-      const cleanText = text.replace(/\n/g, ' ').replace(/[^\w\s\u0900-\u097F.,!?]/g, '').trim();
+    function playSingleLine(lineText, langCode, onDone) {
+      const text = lineText.trim();
+      if (!text) { if (onDone) onDone(); return; }
       const isHi = langCode === 'hi';
+      const tl = isHi ? 'hi' : 'en';
 
-      if (synth) {
-        const u = new SpeechSynthesisUtterance(cleanText);
-        u.lang = isHi ? 'hi-IN' : 'en-US';
-        u.rate = 0.88;
-        u.volume = 1.0;
-        const matchVoice = availableVoices.find(v => v.lang.toLowerCase().includes(isHi ? 'hi' : 'en'));
-        if (matchVoice) u.voice = matchVoice;
+      const audioEl = document.createElement('audio');
+      audioEl.setAttribute('playsinline', '');
+      audioEl.referrerPolicy = 'no-referrer';
+      audioEl.src = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${tl}&q=${encodeURIComponent(text)}`;
+      currentAudio = audioEl;
 
-        let speechStarted = false;
-        u.onstart = () => { speechStarted = true; };
-        u.onerror = () => { playOnlineMP3(cleanText, isHi); };
-        synth.speak(u);
+      let finished = false;
+      const finishOnce = () => {
+        if (finished) return;
+        finished = true;
+        if (onDone) onDone();
+      };
 
-        setTimeout(() => {
-          if (!speechStarted && !synth.speaking) {
-            playOnlineMP3(cleanText, isHi);
-          }
-        }, 600);
-      } else {
-        playOnlineMP3(cleanText, isHi);
+      audioEl.onended = finishOnce;
+      audioEl.onerror = () => {
+        if (synth) {
+          synth.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = isHi ? 'hi-IN' : 'en-US';
+          u.rate = 0.88;
+          const v = availableVoices.find(voice => voice.lang.toLowerCase().includes(tl));
+          if (v) u.voice = v;
+          u.onend = finishOnce;
+          u.onerror = finishOnce;
+          synth.speak(u);
+          speechQueueTimer = setTimeout(finishOnce, Math.max(2500, text.length * 90));
+        } else {
+          finishOnce();
+        }
+      };
+
+      const playPromise = audioEl.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => audioEl.onerror());
       }
     }
 
-    function playOnlineMP3(cleanText, isHi) {
-      const voiceName = isHi ? 'Aditi' : 'Joanna';
-      const url = `https://api.streamelements.com/kappa/v2/speech?voice=${voiceName}&text=${encodeURIComponent(cleanText.slice(0, 220))}`;
-      currentAudio = new Audio();
-      currentAudio.referrerPolicy = "no-referrer";
-      currentAudio.src = url;
-      currentAudio.play().catch(() => {});
+    function playVoice(fullText, langCode) {
+      stopSpeech();
+      playChime(523.25);
+      const lines = fullText.split('\n').map(l => l.trim()).filter(Boolean);
+      isPlayingPoem = true;
+      let idx = 0;
+
+      function nextLine() {
+        if (!isPlayingPoem || idx >= lines.length) {
+          isPlayingPoem = false;
+          return;
+        }
+        playSingleLine(lines[idx++], langCode, () => {
+          speechQueueTimer = setTimeout(nextLine, 250);
+        });
+      }
+      nextLine();
     }
 
     function init() { renderStages(); renderGrades(); selectDefaultSubject(); updateStatsUI(); }
