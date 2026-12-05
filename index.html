@@ -491,44 +491,51 @@
     function playSingleLine(lineText, langCode, onDone) {
       const text = lineText.trim();
       if (!text) { if (onDone) onDone(); return; }
-      const isHi = langCode === 'hi';
-      const tl = isHi ? 'hi' : 'en';
 
-      const audioEl = document.createElement('audio');
-      audioEl.setAttribute('playsinline', '');
-      audioEl.referrerPolicy = 'no-referrer';
-      audioEl.src = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${tl}&q=${encodeURIComponent(text)}`;
-      currentAudio = audioEl;
+      if (!synth) {
+        if (onDone) onDone();
+        return;
+      }
 
-      let finished = false;
+      synth.cancel();
+      const voices = synth.getVoices();
+      const u = new SpeechSynthesisUtterance(text);
+
+      // Hindi ya English ke liye best available voice chunein (agar hi-IN na ho to default voice chalegi)
+      const targetPrefix = langCode === 'hi' ? 'hi' : 'en';
+      const matchedVoice =
+        voices.find(v => v.lang.toLowerCase().startsWith(targetPrefix)) ||
+        voices.find(v => v.lang.toLowerCase().includes('in')) ||
+        voices[0];
+
+      if (matchedVoice) {
+        u.voice = matchedVoice;
+        u.lang = matchedVoice.lang;
+      } else {
+        u.lang = langCode === 'hi' ? 'hi-IN' : 'en-US';
+      }
+
+      u.rate = 0.88;
+      u.pitch = 1.05;
+      u.volume = 1.0;
+
+      let doneCalled = false;
       const finishOnce = () => {
-        if (finished) return;
-        finished = true;
+        if (doneCalled) return;
+        doneCalled = true;
+        clearTimeout(safetyTimer);
         if (onDone) onDone();
       };
 
-      audioEl.onended = finishOnce;
-      audioEl.onerror = () => {
-        if (synth) {
-          synth.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = isHi ? 'hi-IN' : 'en-US';
-          u.rate = 0.88;
-          const v = availableVoices.find(voice => voice.lang.toLowerCase().includes(tl));
-          if (v) u.voice = v;
-          u.onend = finishOnce;
-          u.onerror = finishOnce;
-          synth.speak(u);
-          speechQueueTimer = setTimeout(finishOnce, Math.max(2500, text.length * 90));
-        } else {
-          finishOnce();
-        }
-      };
+      u.onend = finishOnce;
+      u.onerror = finishOnce;
 
-      const playPromise = audioEl.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => audioEl.onerror());
-      }
+      // Chrome mein kabhi-kabhi onend fire nahi hota, isliye safety timer
+      const safetyTimer = setTimeout(finishOnce, Math.max(2200, text.length * 95));
+
+      // Chrome speech bug fix: pause/resume trigger
+      synth.speak(u);
+      if (synth.paused) synth.resume();
     }
 
     function playVoice(fullText, langCode) {
@@ -544,7 +551,7 @@
           return;
         }
         playSingleLine(lines[idx++], langCode, () => {
-          speechQueueTimer = setTimeout(nextLine, 250);
+          speechQueueTimer = setTimeout(nextLine, 200);
         });
       }
       nextLine();
