@@ -74,8 +74,8 @@
     .note-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .note-title { font-weight: 800; font-size: 15px; color: #1e1b4b; }
     .copy-btn { background: var(--primary-light); color: var(--primary); border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; }
-    .speak-pill { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: transform 0.1s; }
-    .speak-pill:active { transform: scale(0.95); }
+    .speak-pill { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .speak-pill:active { transform: scale(0.96); }
     .note-text { font-size: 14px; color: #334155; white-space: pre-line; line-height: 1.75; }
     .poem-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
     @media(min-width: 640px) { .poem-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -103,16 +103,15 @@
     .exp-box { background: #fffbeb; border: 1px solid #fde68a; padding: 12px 16px; border-radius: 10px; font-size: 13px; color: #78350f; margin-top: 10px; }
     .kids-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     @media(min-width: 640px) { .kids-grid { grid-template-columns: repeat(6, 1fr); } }
-    .phonic-btn { padding: 14px 8px; border-radius: 14px; border: 2px solid #fde68a; background: #fffbeb; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; transition: transform 0.1s; }
-    .phonic-btn:active { transform: scale(0.92); }
+    .phonic-btn { padding: 14px 8px; border-radius: 14px; border: 2px solid #fde68a; background: #fffbeb; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+    .phonic-btn:active { transform: scale(0.94); }
     .phonic-emoji { font-size: 28px; }
     .phonic-let { font-size: 22px; font-weight: 900; color: #b45309; }
     .phonic-word { font-size: 11px; font-weight: 700; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media(min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-val { font-size: 24px; font-weight: 800; margin: 4px 0; }
-    .unlock-bar { background: #fef3c7; color: #78350f; padding: 10px 14px; border-radius: 12px; text-align: center; font-size: 13px; font-weight: 700; border: 1.5px solid #fcd34d; margin-bottom: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .unlock-bar:hover { background: #fde68a; }
+    .unlock-bar { background: #fef3c7; color: #78350f; padding: 10px 14px; border-radius: 12px; text-align: center; font-size: 13px; font-weight: 800; border: 1.5px solid #fcd34d; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -134,7 +133,7 @@
       <b style="color:#0f172a;font-size:13px;">VidyaSetu Smart School</b><br/>
       👑 <b>Founder & CEO:</b> Kanhaiya Tiwari<br/>
       📚 KG to 12th Smart Learning App<br/>
-      🌐 vidyasetu2026.github.io/Vidyasetu2026
+      🌐 vidyasetu2026.tiiny.site
     </div>
   </aside>
 
@@ -163,7 +162,7 @@
 
   <main id="viewLearn">
     <div id="audioUnlockBanner" class="unlock-bar" onclick="forceUnlockSpeech()">
-      🔔 <b>Tap Here once to allow Sound / आवाज़ शुरू करने के लिए यहाँ दबाएँ!</b>
+      🔊 आवाज़ चालू करने के लिए यहाँ टैप करें (Tap to Test & Enable Audio)
     </div>
 
     <section class="card">
@@ -209,7 +208,8 @@
 
     <footer style="text-align:center;font-size:12px;color:#64748b;padding:8px 0 16px;line-height:1.8;">
       🎓 <b>VidyaSetu Smart School</b> • Founder & CEO: <b>Kanhaiya Tiwari</b><br/>
-      <a href="https://vidyasetu2026.github.io/Vidyasetu2026/" target="_blank" style="color:#4f46e5;font-weight:700;text-decoration:none;">vidyasetu2026.github.io/Vidyasetu2026</a> •
+      <a href="https://vidyasetu2026.tiiny.site" target="_blank" style="color:#4f46e5;font-weight:700;text-decoration:none;">https://vidyasetu2026.tiiny.site</a> •
+      <a href="https://vidyasetu2026.github.io/Vidyasetu2026/" target="_blank" style="color:#4f46e5;font-weight:700;text-decoration:none;">GitHub App</a> •
       <button onclick="switchView('feedback')" style="background:none;border:none;color:#059669;font-weight:800;cursor:pointer;text-decoration:underline;">💬 Send Feedback / सुझाव दें</button>
     </footer>
   </main>
@@ -263,7 +263,7 @@
   </main>
 
   <script>
-    const APP_URL = "https://vidyasetu2026.github.io/Vidyasetu2026/";
+    const APP_URL = "https://vidyasetu2026.tiiny.site";
     const ADMIN_PIN = "2026";
     const i18n = {
       en: { tagline: "KG to 12th Smart School • CEO: Kanhaiya Tiwari", navLearn: "Study", navProgress: "Progress", selectClassTitle: "Select Your Stage & Class", selectClassSub: "Curriculum tailored from Pre-Primary to Senior Secondary", selectStream: "Select Stream:", subjectsHeading: "Available Subjects", tapSubject: "Tap any subject to start", modNotes: "Notes & PYQ", modFiles: "PDF & Photos", modFlashcards: "Flashcards", modQuiz: "MCQ Quiz", modKids: "Kids Zone", progressTitle: "Student Learning Dashboard", progressSub: "Track your daily streak, quiz accuracy, and points", stStreak: "Study Streak", stQuizzes: "Quizzes Done", stAcc: "Accuracy", stPts: "Points" },
@@ -436,73 +436,43 @@
       stats: JSON.parse(localStorage.getItem('vidyasetu_stats')) || { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 50 }
     };
 
-    // SPEECH AUDIO AUDIBLE SYSTEM (WEB SPEECH Fallbacks & Unlocks)
-    let userHasUnlockedSpeech = false;
+    // DUAL AUDIO ENGINE (Online TTS MP3 + Browser Speech Fallback)
+    let currentAudio = null;
     let synth = window.speechSynthesis || null;
 
     function forceUnlockSpeech() {
-      userHasUnlockedSpeech = true;
-      document.getElementById('audioUnlockBanner').classList.add('hidden');
-      if (synth) {
-        synth.cancel();
-        // Initial silent test to force iOS / Android browser back into interactive audio modes
-        let test = new SpeechSynthesisUtterance("Vidya setu");
-        test.volume = 0;
-        test.rate = 1.5;
-        synth.speak(test);
-      }
+      const banner = document.getElementById('audioUnlockBanner');
+      if (banner) banner.classList.add('hidden');
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+      } catch (e) {}
+      playVoice("VidyaSetu Audio चालू है", "hi");
     }
 
-    // Attempt interactive unlocks during normal app interactions if they missed the banner
-    document.addEventListener('click', function unlockOnFirstTouch() {
-      if (!userHasUnlockedSpeech) {
-        forceUnlockSpeech();
-        document.removeEventListener('click', unlockOnFirstTouch);
+    function stopSpeech() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
       }
-    }, { passive: true });
-
-    function testSpeech(text, lang = "en-US") {
-      if (!synth) {
-        console.warn("Speech synthesis not supported.");
-        return;
-      }
-      try {
-        synth.cancel();
-        let u = new SpeechSynthesisUtterance(text);
-        u.lang = lang;
-        u.rate = 0.9;
-        u.pitch = 1.0;
-        u.volume = 1.0;
-
-        // Custom sound fallback just in case browser audio threads are heavily restricted by OEMs
-        u.onerror = (e) => {
-          console.error("Speech Synthesis Error. Fallback triggered.", e);
-          fallbackWebAudioBeep();
-        };
-
-        synth.speak(u);
-      } catch (err) {
-        console.error("Speech system failed.", err);
-        fallbackWebAudioBeep();
-      }
+      if (synth) synth.cancel();
     }
 
-    function fallbackWebAudioBeep() {
-      try {
-        let actx = new (window.AudioContext || window.webkitAudioContext)();
-        let osc = actx.createOscillator();
-        let gain = actx.createGain();
-        osc.connect(gain);
-        gain.connect(actx.destination);
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(580, actx.currentTime); // Quick gentle confirm sound
-        gain.gain.setValueAtTime(0.2, actx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, actx.currentTime + 0.35);
-        osc.start();
-        osc.stop(actx.currentTime + 0.4);
-      } catch (e) {
-        console.error("No audio systems accessible.", e);
-      }
+    function playVoice(text, langCode) {
+      stopSpeech();
+      const cleanText = text.replace(/\n/g, ' ').trim();
+      const tl = langCode === 'hi' ? 'hi' : 'en';
+      const ttsUrl = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${tl}&q=${encodeURIComponent(cleanText)}`;
+      currentAudio = new Audio(ttsUrl);
+      currentAudio.playbackRate = 0.92;
+      currentAudio.play().catch(() => {
+        if (synth) {
+          const u = new SpeechSynthesisUtterance(cleanText);
+          u.lang = tl === 'hi' ? 'hi-IN' : 'en-US';
+          u.rate = 0.9;
+          synth.speak(u);
+        }
+      });
     }
 
     function init() { renderStages(); renderGrades(); selectDefaultSubject(); updateStatsUI(); }
@@ -588,7 +558,6 @@
       switchModule(state.module);
     }
     function getData(sub) { return contentDB[sub.id] || { topic: sub.name, notes: [{ title: sub.name, body: "Notes ready." }], flashcards: [{ front: sub.name, back: "Keep learning!" }], quiz: [{ q: "Ready?", options: ["Yes", "No"], ans: 0, exp: "Great!" }] }; }
-    
     function renderPoemsHTML() {
       return `
         <div style="margin-bottom:18px;">
@@ -599,10 +568,7 @@
           <div class="poem-grid">
             ${kgPoems.english.map((p, i) => `
               <div class="poem-card">
-                <div>
-                  <div class="note-title">${p.title}</div>
-                  <div class="poem-lines">${p.text}</div>
-                </div>
+                <div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div>
                 <button class="speak-pill" onclick="speakPoem('en', ${i})">🔊 Listen Poem</button>
               </div>
             `).join('')}
@@ -616,17 +582,13 @@
           <div class="poem-grid">
             ${kgPoems.hindi.map((p, i) => `
               <div class="poem-card hindi">
-                <div>
-                  <div class="note-title">${p.title}</div>
-                  <div class="poem-lines">${p.text}</div>
-                </div>
+                <div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div>
                 <button class="speak-pill" style="background:#d1fae5;color:#065f46;border-color:#6ee7b7;" onclick="speakPoem('hi', ${i})">🔊 कविता सुनें</button>
               </div>
             `).join('')}
           </div>
         </div>`;
     }
-
     function switchModule(mod) {
       state.module = mod;
       ['notes', 'files', 'flashcards', 'quiz', 'kids'].forEach(m => { const el = document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1)); if (el) el.classList.toggle('active', m === mod); });
@@ -658,33 +620,9 @@
     }
     function ansQuiz(i) { if (state.qAns !== null) return; state.qAns = i; const q = getData(state.subject).quiz[state.qIdx]; state.stats.totalQ++; if (i === q.ans) { state.qScore++; state.stats.correctQ++; state.stats.points += 20; } localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); switchModule('quiz'); }
     function nextQ() { state.qIdx++; state.qAns = null; if (state.qIdx >= getData(state.subject).quiz.length) { state.stats.quizzes++; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); } switchModule('quiz'); }
-    
-    function speak(l, w) { 
-      state.kidsStars++; 
-      state.stats.points += 5; 
-      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); 
-      testSpeech(`${l} for ${w}`, "en-US");
-      switchModule('kids'); 
-    }
-    
-    function speakNum(n, w) { 
-      state.kidsStars++; 
-      state.stats.points += 5; 
-      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); 
-      testSpeech(`${n}, ${w}`, "en-US");
-      switchModule('kids'); 
-    }
-    
-    function speakPoem(langType, idx) { 
-      const p = kgPoems[langType][idx]; 
-      state.kidsStars += 2; 
-      state.stats.points += 10; 
-      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); 
-      testSpeech(p.text, langType === 'hi' ? 'hi-IN' : 'en-US');
-      if (state.module === 'kids') switchModule('kids'); 
-    }
-    
-    function stopSpeech() { if (synth) synth.cancel(); }
+    function speak(l, w) { state.kidsStars++; state.stats.points += 5; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); playVoice(`${l} for ${w}`, 'en'); switchModule('kids'); }
+    function speakNum(n, w) { state.kidsStars++; state.stats.points += 5; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); playVoice(`${n}, ${w}`, 'en'); switchModule('kids'); }
+    function speakPoem(langType, idx) { const p = kgPoems[langType][idx]; state.kidsStars += 2; state.stats.points += 10; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); playVoice(p.text, langType); if (state.module === 'kids') switchModule('kids'); }
     function resetProgress() { state.stats = { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 0 }; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); updateStatsUI(); }
     function updateStatsUI() { document.getElementById('statStreak').textContent = `${state.stats.streak} Day`; document.getElementById('statQuizzes').textContent = state.stats.quizzes; document.getElementById('statAccuracy').textContent = `${state.stats.totalQ ? Math.round((state.stats.correctQ / state.stats.totalQ) * 100) : 0}%`; document.getElementById('statPoints').textContent = `${state.stats.points} XP`; }
     init();
