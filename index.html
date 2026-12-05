@@ -436,7 +436,6 @@
       stats: JSON.parse(localStorage.getItem('vidyasetu_stats')) || { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 50 }
     };
 
-    let currentAudio = null;
     let synth = window.speechSynthesis || null;
     let availableVoices = [];
     let speechQueueTimer = null;
@@ -480,15 +479,241 @@
     function stopSpeech() {
       isPlayingPoem = false;
       if (speechQueueTimer) clearTimeout(speechQueueTimer);
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.src = "";
-        currentAudio = null;
-      }
       if (synth) synth.cancel();
     }
 
-    function speakPoem
+    function playSingleLine(lineText, langCode, onDone) {
+      const text = lineText.trim();
+      if (!text) { if (onDone) onDone(); return; }
+      if (!synth) { if (onDone) onDone(); return; }
+
+      synth.cancel();
+      setTimeout(() => {
+        const voices = synth.getVoices();
+        const u = new SpeechSynthesisUtterance(text);
+        const targetPrefix = langCode === 'hi' ? 'hi' : 'en';
+        const matchedVoice =
+          voices.find(v => v.lang.toLowerCase().startsWith(targetPrefix)) ||
+          voices.find(v => v.lang.toLowerCase().includes('in')) ||
+          voices[0];
+
+        if (matchedVoice) {
+          u.voice = matchedVoice;
+          u.lang = matchedVoice.lang;
+        } else {
+          u.lang = langCode === 'hi' ? 'hi-IN' : 'en-US';
+        }
+
+        u.rate = 0.85;
+        u.pitch = 1.05;
+        u.volume = 1.0;
+
+        let doneCalled = false;
+        const finishOnce = () => {
+          if (doneCalled) return;
+          doneCalled = true;
+          clearTimeout(safetyTimer);
+          if (onDone) onDone();
+        };
+
+        u.onend = finishOnce;
+        u.onerror = finishOnce;
+        const safetyTimer = setTimeout(finishOnce, Math.max(2400, text.length * 100));
+
+        window._currentUtterance = u;
+        synth.speak(u);
+        if (synth.paused) synth.resume();
+      }, 60);
+    }
+
+    function playVoice(fullText, langCode) {
+      stopSpeech();
+      playChime(523.25);
+      const lines = fullText.split('\n').map(l => l.trim()).filter(Boolean);
+      isPlayingPoem = true;
+      let idx = 0;
+
+      function nextLine() {
+        if (!isPlayingPoem || idx >= lines.length) {
+          isPlayingPoem = false;
+          return;
+        }
+        playSingleLine(lines[idx++], langCode, () => {
+          speechQueueTimer = setTimeout(nextLine, 200);
+        });
+      }
+      nextLine();
+    }
+
+    function init() { renderStages(); renderGrades(); selectDefaultSubject(); updateStatsUI(); }
+    function toggleDrawer(open) { document.getElementById('sideDrawer').classList.toggle('hidden', !open); document.getElementById('drawerBackdrop').classList.toggle('hidden', !open); }
+    function openAdminPanel() { const pin = prompt("🔐 Enter Admin PIN:"); if (pin === ADMIN_PIN) { switchView('admin'); renderAdminFiles(); } else if (pin !== null) alert("❌ Wrong PIN!"); }
+    function handleAdminUpload() {
+      const grade = document.getElementById('adminGrade').value, title = document.getElementById('adminTitle').value.trim(), file = document.getElementById('adminFile').files[0];
+      if (!title || !file) return alert("Please enter Title and select file!");
+      if (file.size > 3 * 1024 * 1024) return alert("Max size 3 MB!");
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.uploadedFiles.unshift({ id: Date.now(), grade, title, fileName: file.name, fileType: file.type, dataUrl: e.target.result, date: new Date().toLocaleDateString() });
+        localStorage.setItem('vidyasetu_files', JSON.stringify(state.uploadedFiles));
+        document.getElementById('adminTitle').value = ''; document.getElementById('adminFile').value = '';
+        document.getElementById('adminMsg').textContent = "✅ Uploaded!"; renderAdminFiles();
+      };
+      reader.readAsDataURL(file);
+    }
+    function deleteAdminFile(id) { state.uploadedFiles = state.uploadedFiles.filter(f => f.id !== id); localStorage.setItem('vidyasetu_files', JSON.stringify(state.uploadedFiles)); renderAdminFiles(); }
+    function renderAdminFiles() {
+      const box = document.getElementById('adminUploadedList');
+      box.innerHTML = state.uploadedFiles.length ? state.uploadedFiles.map(f => `<div class="note-box" style="display:flex;justify-content:space-between;align-items:center;"><div><div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div><div class="section-sub">Class: <b>${f.grade}</b> • ${f.fileName}</div></div><button class="btn" style="color:#ef4444;" onclick="deleteAdminFile(${f.id})">🗑️ Delete</button></div>`).join('') : `<div class="section-sub">No files uploaded yet.</div>`;
+    }
+    function submitFeedback(sendWA) {
+      const name = document.getElementById('fbName').value.trim(), grade = document.getElementById('fbClass').value, rating = document.getElementById('fbRating').value, msg = document.getElementById('fbMessage').value.trim();
+      if (!name || !msg) return alert("कृपया नाम और सुझाव लिखें!");
+      state.feedbacks.unshift({ id: Date.now(), name, grade, rating, msg, date: new Date().toLocaleDateString() });
+      localStorage.setItem('vidyasetu_feedbacks', JSON.stringify(state.feedbacks));
+      document.getElementById('fbName').value = ''; document.getElementById('fbMessage').value = '';
+      document.getElementById('fbStatusMsg').textContent = "✅ धन्यवाद! आपका Feedback सेव हो गया है।"; renderFeedbackList();
+      if (sendWA) window.open("https://wa.me/?text=" + encodeURIComponent(`🎓 *VidyaSetu Feedback*\n👤 ${name} (${grade})\n⭐ ${rating}\n💬 ${msg}\n🌐 ${APP_URL}`), "_blank");
+    }
+    function renderFeedbackList() {
+      const box = document.getElementById('feedbackListContainer');
+      if (box) box.innerHTML = state.feedbacks.map(f => `<div class="note-box"><div class="note-top"><div class="note-title">👤 ${f.name} (${f.grade})</div><span style="font-size:12px;font-weight:700;color:#d97706;">${f.rating}</span></div><div class="note-text">${f.msg}</div></div>`).join('');
+    }
+    function shareApp() {
+      const t = `🎓 VidyaSetu - KG to 12th Smart School (CEO: Kanhaiya Tiwari)\n${APP_URL}`;
+      if (navigator.share) navigator.share({ title: "VidyaSetu", text: t, url: APP_URL }).catch(() => {});
+      else window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank");
+    }
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'hi' : 'en';
+      const btn = document.getElementById('langToggleBtn'); btn.classList.toggle('hi-active', state.lang === 'hi'); btn.textContent = state.lang === 'hi' ? '🌐 English' : '🌐 हिंदी / EN';
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[state.lang][k]) el.textContent = i18n[state.lang][k]; });
+      renderStages(); renderGrades(); const list = getSubjects(); renderSubjects(list); if (state.subject) selectSubject(list.find(s => s.id === state.subject.id) || list[0]);
+    }
+    function switchView(v) {
+      ['Learn', 'Progress', 'Feedback', 'Admin'].forEach(n => document.getElementById('view' + n).classList.toggle('hidden', v !== n.toLowerCase()));
+      document.getElementById('navLearn').classList.toggle('active', v === 'learn'); document.getElementById('navProgress').classList.toggle('active', v === 'progress');
+      if (v === 'progress') updateStatsUI(); if (v === 'feedback') renderFeedbackList(); if (v === 'learn') switchModule(state.module);
+    }
+    function renderStages() { document.getElementById('stageTabs').innerHTML = stages.map(st => `<button class="stage-btn ${state.stage === st.id ? 'active' : ''}" onclick="selectStage('${st.id}')"><div class="stage-name">${state.lang === 'hi' ? st.nameHi : st.name}</div><div class="stage-sub">${state.lang === 'hi' ? st.subHi : st.sub}</div></button>`).join(''); }
+    function selectStage(id) { state.stage = id; state.grade = stages.find(s => s.id === id).grades[0]; renderStages(); renderGrades(); selectDefaultSubject(); }
+    function formatGrade(g) { return state.lang === 'hi' ? (gradeHiMap[g] || g) : g; }
+    function renderGrades() {
+      const st = stages.find(s => s.id === state.stage);
+      document.getElementById('gradePills').innerHTML = st.grades.map(g => `<button class="grade-pill ${state.grade === g ? 'active' : ''}" onclick="selectGrade('${g}')">${formatGrade(g)}</button>`).join('');
+      const is11_12 = state.grade === 'Class 11' || state.grade === 'Class 12';
+      document.getElementById('streamContainer').classList.toggle('hidden', !is11_12);
+      if (is11_12) document.getElementById('streamPills').innerHTML = ['Science', 'Commerce', 'Arts'].map(s => `<button class="stream-btn ${state.stream === s ? 'active' : ''}" onclick="selectStream('${s}')">${state.lang === 'hi' ? streamHiMap[s] : s}</button>`).join('');
+      document.getElementById('activeClassDisplay').textContent = is11_12 ? `${formatGrade(state.grade)} (${state.lang === 'hi' ? streamHiMap[state.stream] : state.stream})` : formatGrade(state.grade);
+    }
+    function selectGrade(g) { state.grade = g; renderGrades(); selectDefaultSubject(); }
+    function selectStream(s) { state.stream = s; renderGrades(); selectDefaultSubject(); }
+    function getSubjects() {
+      if (state.stage === 'pre') return subjectsByStage.pre;
+      if (state.stage === 'primary') return subjectsByStage.primary;
+      if (state.stage === 'middle') return subjectsByStage.middle;
+      if (state.grade === 'Class 9' || state.grade === 'Class 10') return subjectsByStage.senior_9_10;
+      return subjectsByStage.streams[state.stream];
+    }
+    function selectDefaultSubject() { const list = getSubjects(); renderSubjects(list); selectSubject(list[0]); }
+    function renderSubjects(list) { document.getElementById('subjectGrid').innerHTML = list.map(sub => `<button class="sub-card ${sub.color} ${state.subject && state.subject.id === sub.id ? 'active' : ''}" onclick='selectSubject(${JSON.stringify(sub)})'><div class="sub-icon">${sub.icon}</div><div><div class="sub-name">${state.lang === 'hi' && sub.nameHi ? sub.nameHi : sub.name}</div><div class="sub-grade">${formatGrade(state.grade)}</div></div></button>`).join(''); }
+    function selectSubject(sub) {
+      state.subject = sub; state.fcIdx = 0; state.fcFlipped = false; state.qIdx = 0; state.qScore = 0; state.qAns = null; renderSubjects(getSubjects());
+      document.getElementById('wsGradeLabel').textContent = formatGrade(state.grade);
+      document.getElementById('wsSubjectTitle').textContent = `${sub.icon} ${state.lang === 'hi' && sub.nameHi ? sub.nameHi : sub.name}`;
+      const data = getData(sub); document.getElementById('wsTopicTag').textContent = (state.lang === 'hi' && data.topicHi) ? data.topicHi : data.topic;
+      const isKid = state.stage === 'pre' || state.grade === 'Class 1' || state.grade === 'Class 2';
+      document.getElementById('tabKids').classList.toggle('hidden', !isKid);
+      if (!isKid && state.module === 'kids') state.module = 'notes';
+      switchModule(state.module);
+    }
+    function getData(sub) { return contentDB[sub.id] || { topic: sub.name, notes: [{ title: sub.name, body: "Notes ready." }], flashcards: [{ front: sub.name, back: "Keep learning!" }], quiz: [{ q: "Ready?", options: ["Yes", "No"], ans: 0, exp: "Great!" }] }; }
+    function renderPoemsHTML() {
+      return `
+        <div style="margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div class="section-title">🎵 4 Talking English Poems</div>
+            <button class="btn" onclick="stopSpeech()">⏹️ Stop / रोकें</button>
+          </div>
+          <div class="poem-grid">
+            ${kgPoems.english.map((p, i) => `
+              <div class="poem-card">
+                <div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div>
+                <button class="speak-pill" onclick="speakPoem('en', ${i})">🔊 Listen Poem</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div class="section-title">🎶 4 बोलती हिंदी कविताएँ</div>
+            <button class="btn" onclick="stopSpeech()">⏹️ बंद करें</button>
+          </div>
+          <div class="poem-grid">
+            ${kgPoems.hindi.map((p, i) => `
+              <div class="poem-card hindi">
+                <div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div>
+                <button class="speak-pill" style="background:#d1fae5;color:#065f46;border-color:#6ee7b7;" onclick="speakPoem('hi', ${i})">🔊 कविता सुनें</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+    function switchModule(mod) {
+      state.module = mod;
+      ['notes', 'files', 'flashcards', 'quiz', 'kids'].forEach(m => { const el = document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1)); if (el) el.classList.toggle('active', m === mod); });
+      const box = document.getElementById('moduleContent'), data = getData(state.subject);
+      if (mod === 'notes') {
+        const copyTxt = state.lang === 'hi' ? '📋 कॉपी करें' : '📋 Copy';
+        const poemsBlock = (state.subject && state.subject.id === 'rhymes') ? renderPoemsHTML() : '';
+        box.innerHTML = poemsBlock + data.notes.map(n => `<div class="note-box"><div class="note-top"><div class="note-title">${n.title}</div><button class="copy-btn" onclick="navigator.clipboard.writeText(\`${n.title}: ${n.body.replace(/`/g, '')}\`)">${copyTxt}</button></div><div class="note-text">${n.body}</div></div>`).join('');
+      } else if (mod === 'files') {
+        const matching = state.uploadedFiles.filter(f => f.grade === state.grade || f.grade === 'ALL');
+        box.innerHTML = matching.length ? matching.map(f => `<div class="note-box"><div class="note-top"><div><div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div><div class="section-sub">${f.fileName} • ${f.date}</div></div><a href="${f.dataUrl}" download="${f.fileName}" class="copy-btn">⬇️ Download</a></div>${f.fileType.startsWith('image/') ? `<img src="${f.dataUrl}" class="file-preview-img" />` : `<a href="${f.dataUrl}" target="_blank" class="btn btn-primary">📖 Open PDF</a>`}</div>`).join('') : `<div style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:8px;">📂</div><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के लिए कोई PDF या फोटो अपलोड नहीं हुई है।</div></div>`;
+      } else if (mod === 'flashcards') {
+        const c = data.flashcards[state.fcIdx];
+        box.innerHTML = `<div class="fc-wrap"><div class="section-sub">Card ${state.fcIdx + 1} / ${data.flashcards.length}</div><div class="fc-card ${state.fcFlipped ? 'flipped' : ''}" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')"><div class="fc-tag">${state.fcFlipped ? 'Answer' : 'Question'}</div><div class="fc-text">${state.fcFlipped ? c.back : c.front}</div></div><div class="btn-row"><button class="btn" onclick="state.fcIdx=(state.fcIdx-1+${data.flashcards.length})%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">← Prev</button><button class="btn btn-primary" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')">Flip</button><button class="btn" onclick="state.fcIdx=(state.fcIdx+1)%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">Next →</button></div></div>`;
+      } else if (mod === 'quiz') {
+        if (state.qIdx >= data.quiz.length) { box.innerHTML = `<div style="text-align:center;padding:20px;"><h3>🎉 Quiz Completed!</h3><p style="margin:10px 0;">Score: <b>${state.qScore}/${data.quiz.length}</b></p><button class="btn btn-primary" onclick="state.qIdx=0;state.qScore=0;state.qAns=null;switchModule('quiz')">Restart</button></div>`; return; }
+        const q = data.quiz[state.qIdx];
+        box.innerHTML = `<div class="quiz-wrap"><div class="section-sub">Q ${state.qIdx + 1}/${data.quiz.length} • Score: ${state.qScore}</div><div class="q-text">${q.q}</div>${q.options.map((o, i) => `<button class="opt-btn ${state.qAns !== null ? (i === q.ans ? 'correct' : (i === state.qAns ? 'wrong' : '')) : ''}" onclick="ansQuiz(${i})"><span>${o}</span><span>${state.qAns !== null && i === q.ans ? '✅' : ''}</span></button>`).join('')}${state.qAns !== null ? `<div class="exp-box">💡 ${q.exp}</div><div style="text-align:right;margin-top:12px;"><button class="btn btn-primary" onclick="nextQ()">Next →</button></div>` : ''}</div>`;
+      } else if (mod === 'kids') {
+        if (state.subject && state.subject.id === 'rhymes') { box.innerHTML = `<div><div style="font-weight:800;margin-bottom:12px;">🎵 Tap "Listen Poem" to Hear! (Stars: ⭐ ${state.kidsStars})</div>${renderPoemsHTML()}</div>`; }
+        else if (state.subject && state.subject.id === 'numbers') {
+          const nums = [{ l: '1', w: 'One (एक)', e: '1️⃣' }, { l: '2', w: 'Two (दो)', e: '2️⃣' }, { l: '3', w: 'Three (तीन)', e: '3️⃣' }, { l: '4', w: 'Four (चार)', e: '4️⃣' }, { l: '5', w: 'Five (पाँच)', e: '5️⃣' }, { l: '6', w: 'Six (छह)', e: '6️⃣' }, { l: '7', w: 'Seven (सात)', e: '7️⃣' }, { l: '8', w: 'Eight (आठ)', e: '8️⃣' }, { l: '9', w: 'Nine (नौ)', e: '9️⃣' }, { l: '10', w: 'Ten (दस)', e: '🔟' }, { l: '11', w: 'Eleven', e: '🔢' }, { l: '12', w: 'Twelve', e: '🔢' }, { l: '13', w: 'Thirteen', e: '🔢' }, { l: '14', w: 'Fourteen', e: '🔢' }, { l: '15', w: 'Fifteen', e: '🔢' }, { l: '16', w: 'Sixteen', e: '🔢' }, { l: '17', w: 'Seventeen', e: '🔢' }, { l: '18', w: 'Eighteen', e: '🔢' }, { l: '19', w: 'Nineteen', e: '🔢' }, { l: '20', w: 'Twenty', e: '🎯' }];
+          box.innerHTML = `<div><div style="font-weight:800;">🔊 Tap any Number 1–20! (Stars: ⭐ ${state.kidsStars})</div><div class="kids-grid">${nums.map(p => `<button class="phonic-btn" onclick="speakNum('${p.l}','${p.w.split(' ')[0]}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}</div></div>`;
+        } else {
+          const items = [{ l: 'A', w: 'Apple (सेब)', e: '🍎' }, { l: 'B', w: 'Ball (गेंद)', e: '⚽' }, { l: 'C', w: 'Cat (बिल्ली)', e: '🐱' }, { l: 'D', w: 'Dog (कुत्ता)', e: '🐶' }, { l: 'E', w: 'Elephant (हाथी)', e: '🐘' }, { l: 'F', w: 'Fish (मछली)', e: '🐠' }, { l: 'G', w: 'Grapes (अंगूर)', e: '🍇' }, { l: 'H', w: 'House (घर)', e: '🏠' }, { l: 'I', w: 'Ice Cream', e: '🍦' }, { l: 'J', w: 'Joker (जोकर)', e: '🃏' }, { l: 'K', w: 'Kite (पतंग)', e: '🪁' }, { l: 'L', w: 'Lion (शेर)', e: '🦁' }, { l: 'M', w: 'Monkey (बंदर)', e: '🐒' }, { l: 'N', w: 'Nest (घोंसला)', e: '🪺' }, { l: 'O', w: 'Orange (संतरा)', e: '🍊' }, { l: 'P', w: 'Peacock (मोर)', e: '🦚' }, { l: 'Q', w: 'Queen (रानी)', e: '👑' }, { l: 'R', w: 'Rabbit (खरगोश)', e: '🐇' }, { l: 'S', w: 'Sun (सूरज)', e: '☀️' }, { l: 'T', w: 'Tiger (बाघ)', e: '🐅' }, { l: 'U', w: 'Umbrella (छाता)', e: '☂️' }, { l: 'V', w: 'Van (वैन)', e: '🚐' }, { l: 'W', w: 'Watch (घड़ी)', e: '⌚' }, { l: 'X', w: 'Xmas Tree', e: '🎄' }, { l: 'Y', w: 'Yak (याक)', e: '🐃' }, { l: 'Z', w: 'Zebra (ज़ेबरा)', e: '🦓' }];
+          box.innerHTML = `<div><div style="font-weight:800;">🔊 Tap any Letter A–Z! (Stars: ⭐ ${state.kidsStars})</div><div class="kids-grid">${items.map(p => `<button class="phonic-btn" onclick="speak('${p.l}','${p.w.split(' ')[0]}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}</div></div>`;
+        }
+      }
+    }
+    function ansQuiz(i) { if (state.qAns !== null) return; state.qAns = i; const q = getData(state.subject).quiz[state.qIdx]; state.stats.totalQ++; if (i === q.ans) { state.qScore++; state.stats.correctQ++; state.stats.points += 20; } localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); switchModule('quiz'); }
+    function nextQ() { state.qIdx++; state.qAns = null; if (state.qIdx >= getData(state.subject).quiz.length) { state.stats.quizzes++; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); } switchModule('quiz'); }
+    function speak(l, w) { state.kidsStars++; state.stats.points += 5; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); playVoice(`${l} for ${w}`, 'en'); switchModule('kids'); }
+    function speakNum(n, w) { state.kidsStars++; state.stats.points += 5; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); playVoice(`${n}, ${w}`, 'en'); switchModule('kids'); }
+    function speakPoem(langType, idx) {
+      const p = kgPoems[langType][idx];
+      state.kidsStars += 2;
+      state.stats.points += 10;
+      localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
+      const voices = synth ? synth.getVoices() : [];
+      const hasHindiVoice = voices.some(v => v.lang.toLowerCase().startsWith('hi'));
+      if (langType === 'hi' && !hasHindiVoice && p.phonetic) {
+        playVoice(p.phonetic, 'en');
+      } else {
+        playVoice(p.text, langType);
+      }
+      if (state.module === 'kids') switchModule('kids');
+    }
+    function resetProgress() { state.stats = { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 0 }; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); updateStatsUI(); }
+    function updateStatsUI() { document.getElementById('statStreak').textContent = `${state.stats.streak} Day`; document.getElementById('statQuizzes').textContent = state.stats.quizzes; document.getElementById('statAccuracy').textContent = `${state.stats.totalQ ? Math.round((state.stats.correctQ / state.stats.totalQ) * 100) : 0}%`; document.getElementById('statPoints').textContent = `${state.stats.points} XP`; }
+
+    init();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
   </script>
 </body>
 </html>
