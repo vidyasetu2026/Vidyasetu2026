@@ -704,10 +704,8 @@
     init();
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(regs => {
-        for (let r of regs) r.unregister();
-      });
-    }
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
   </script>
 </body>
 </html>
