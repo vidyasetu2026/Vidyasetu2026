@@ -437,8 +437,6 @@
 
     let synth = window.speechSynthesis || null;
     let availableVoices = [];
-    let speechQueueTimer = null;
-    let isPlayingPoem = false;
 
     if (synth) {
       const loadVoices = () => { availableVoices = synth.getVoices(); };
@@ -472,18 +470,16 @@
         banner.style.color = '#065f46';
         banner.innerHTML = '✅ Audio Active! Ab kisi bhi Poem par "Listen Poem / कविता सुनें" dabayein';
       }
-      playSingleLine("Welcome to VidyaSetu Smart School", "en", () => {});
+      playSingleLine("Welcome to VidyaSetu Smart School", "en");
     }
 
     function stopSpeech() {
-      isPlayingPoem = false;
-      if (speechQueueTimer) clearTimeout(speechQueueTimer);
       if (synth) synth.cancel();
     }
 
-    function playSingleLine(lineText, langCode, onDone) {
+    function playSingleLine(lineText, langCode) {
       const text = lineText.trim();
-      if (!text || !synth) { if (onDone) onDone(); return; }
+      if (!text || !synth) return;
 
       const voices = synth.getVoices();
       const u = new SpeechSynthesisUtterance(text);
@@ -504,18 +500,6 @@
       u.pitch = 1.05;
       u.volume = 1.0;
 
-      let doneCalled = false;
-      const finishOnce = () => {
-        if (doneCalled) return;
-        doneCalled = true;
-        clearTimeout(safetyTimer);
-        if (onDone) onDone();
-      };
-
-      u.onend = finishOnce;
-      u.onerror = finishOnce;
-      const safetyTimer = setTimeout(finishOnce, Math.max(2500, text.length * 100));
-
       window._currentUtterance = u;
       synth.speak(u);
       if (synth.paused) synth.resume();
@@ -524,20 +508,8 @@
     function playVoice(fullText, langCode) {
       stopSpeech();
       playChime(523.25);
-      const lines = fullText.split('\n').map(l => l.trim()).filter(Boolean);
-      isPlayingPoem = true;
-      let idx = 0;
-
-      function nextLine() {
-        if (!isPlayingPoem || idx >= lines.length) {
-          isPlayingPoem = false;
-          return;
-        }
-        playSingleLine(lines[idx++], langCode, () => {
-          speechQueueTimer = setTimeout(nextLine, 150);
-        });
-      }
-      nextLine();
+      const singleParagraph = fullText.replace(/\n+/g, ', ').trim();
+      playSingleLine(singleParagraph, langCode);
     }
 
     function init() { renderStages(); renderGrades(); selectDefaultSubject(); updateStatsUI(); }
@@ -692,8 +664,10 @@
       state.kidsStars += 2;
       state.stats.points += 10;
       localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats));
+
       const voices = synth ? synth.getVoices() : [];
       const hasHindiVoice = voices.some(v => v.lang.toLowerCase().startsWith('hi'));
+
       if (langType === 'hi' && !hasHindiVoice && p.phonetic) {
         playVoice(p.phonetic, 'en');
       } else {
