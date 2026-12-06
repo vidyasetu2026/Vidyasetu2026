@@ -71,9 +71,9 @@
     .mod-btn.kids { background: #fbbf24; color: #0f172a; }
     .ws-body { padding: 20px; }
     .note-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
-    .note-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .note-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
     .note-title { font-weight: 800; font-size: 15px; color: #1e1b4b; }
-    .copy-btn { background: var(--primary-light); color: var(--primary); border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .copy-btn { background: var(--primary-light); color: var(--primary); border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
     .speak-pill { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .speak-pill:active { transform: scale(0.96); }
     .note-text { font-size: 14px; color: #334155; white-space: pre-line; line-height: 1.75; }
@@ -85,7 +85,6 @@
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .form-label { font-size: 13px; font-weight: 700; color: #334155; }
     .form-input { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; background: #f8fafc; width: 100%; font-family: inherit; }
-    .file-preview-img { max-width: 100%; max-height: 280px; border-radius: 10px; margin-top: 10px; border: 1px solid var(--border); }
     .fc-wrap { max-width: 480px; margin: 0 auto; text-align: center; }
     .fc-card { min-height: 200px; border-radius: 16px; padding: 24px; margin: 14px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #c7d2fe; background: #eef2ff; }
     .fc-card.flipped { border-color: #a7f3d0; background: #ecfdf5; }
@@ -93,7 +92,7 @@
     .fc-card.flipped .fc-tag { color: #059669; }
     .fc-text { font-size: 18px; font-weight: 800; }
     .btn-row { display: flex; justify-content: space-between; gap: 10px; }
-    .btn { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
     .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .quiz-wrap { max-width: 600px; margin: 0 auto; }
     .q-text { font-size: 17px; font-weight: 800; margin: 12px 0 16px; }
@@ -127,12 +126,13 @@
     <button class="drawer-item" onclick="selectStage('senior');switchView('learn');toggleDrawer(false)">🎓 Secondary & Sr. (कक्षा 9 – 12)</button>
     <button class="drawer-item" onclick="switchView('progress');toggleDrawer(false)">🏆 Student Progress (प्रगति)</button>
     <button class="drawer-item" style="background:#fffbeb;color:#92400e;border-color:#fde68a;" onclick="switchView('feedback');toggleDrawer(false)">💬 Send Feedback (सुझाव दें)</button>
-    <button class="drawer-item" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="openAdminPanel();toggleDrawer(false)">🔐 Admin Upload (PDF / Photo)</button>
+    <button class="drawer-item" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="openAdminPanel();toggleDrawer(false)">🔐 Admin Drive PDF & Photo</button>
     <button class="drawer-item" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0;" onclick="shareApp();toggleDrawer(false)">📤 Share VidyaSetu App</button>
     <div style="margin-top:auto;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px;line-height:1.6;">
       <b style="color:#0f172a;font-size:13px;">VidyaSetu Smart School</b><br/>
       👑 <b>Founder & CEO:</b> Kanhaiya Tiwari<br/>
-      📚 KG to 12th Smart Learning App<br/>
+      📺 YouTube: @Vidyasetu2026-q8k<br/>
+      📸 Instagram: vidya_setu2026<br/>
       🌐 https://vidyasetu2026.github.io/Vidyasetu2026/
     </div>
   </aside>
@@ -209,6 +209,7 @@
     <footer style="text-align:center;font-size:12px;color:#64748b;padding:8px 0 16px;line-height:1.8;">
       🎓 <b>VidyaSetu Smart School</b> • Founder & CEO: <b>Kanhaiya Tiwari</b><br/>
       <a href="https://vidyasetu2026.github.io/Vidyasetu2026/" target="_blank" style="color:#4f46e5;font-weight:700;text-decoration:none;">https://vidyasetu2026.github.io/Vidyasetu2026/</a> •
+      <span>📺 @Vidyasetu2026-q8k</span> • <span>📸 vidya_setu2026</span><br/>
       <button onclick="switchView('feedback')" style="background:none;border:none;color:#059669;font-weight:800;cursor:pointer;text-decoration:underline;">💬 Send Feedback / सुझाव दें</button>
     </footer>
   </main>
@@ -247,18 +248,20 @@
 
   <main id="viewAdmin" class="hidden">
     <div class="card" style="background:linear-gradient(135deg,#0f172a,#312e81);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <div><div style="font-size:20px;font-weight:800;">🔐 Admin Study Material Uploader</div><div style="font-size:13px;opacity:0.9;">Welcome CEO Kanhaiya Tiwari • Upload PDF Notes or Diagrams</div></div>
+      <div><div style="font-size:20px;font-weight:800;">🔐 Google Drive PDF & Photo Manager</div><div style="font-size:13px;opacity:0.9;">Welcome CEO Kanhaiya Tiwari • Attach Drive PDFs & Photos Easily</div></div>
       <button onclick="switchView('learn')" class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:none;">← Back to Study</button>
     </div>
     <div class="card">
-      <div class="section-title" style="margin-bottom:14px;">📤 Upload New PDF or Image (Photo)</div>
+      <div class="section-title" style="margin-bottom:6px;">🔗 Attach Google Drive PDF or Photo</div>
+      <div class="section-sub" style="margin-bottom:14px;">Google Drive par file upload karke <b>Anyone with the link</b> karein aur link yahan paste karein.</div>
       <div class="form-group"><label class="form-label">1. Select Class / Stage</label><select id="adminGrade" class="form-input"><option value="ALL">All Classes</option><option value="Nursery">Nursery</option><option value="LKG">LKG</option><option value="UKG">UKG</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4">Class 4</option><option value="Class 5">Class 5</option><option value="Class 6">Class 6</option><option value="Class 7">Class 7</option><option value="Class 8">Class 8</option><option value="Class 9">Class 9</option><option value="Class 10">Class 10</option><option value="Class 11">Class 11</option><option value="Class 12">Class 12</option></select></div>
-      <div class="form-group"><label class="form-label">2. Title / Chapter Name</label><input type="text" id="adminTitle" class="form-input" placeholder="Enter title..." /></div>
-      <div class="form-group"><label class="form-label">3. Choose PDF or Image File (Max 3 MB)</label><input type="file" id="adminFile" class="form-input" accept=".pdf,image/*" /></div>
-      <button onclick="handleAdminUpload()" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px;">✅ Publish to VidyaSetu App</button>
+      <div class="form-group"><label class="form-label">2. File Type (PDF or Photo)</label><select id="adminMediaType" class="form-input"><option value="pdf">📕 PDF Notes / Paper</option><option value="photo">🖼️ Photo / Chart / Diagram</option></select></div>
+      <div class="form-group"><label class="form-label">3. Title / Topic Name</label><input type="text" id="adminTitle" class="form-input" placeholder="e.g., UP Board Class 10 Science Notes PDF" /></div>
+      <div class="form-group"><label class="form-label">4. Paste Google Drive Share Link</label><input type="url" id="adminDriveLink" class="form-input" placeholder="https://drive.google.com/file/d/..." /></div>
+      <button onclick="handleAdminDriveAdd()" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px;">✅ Attach to VidyaSetu App</button>
       <div id="adminMsg" style="margin-top:10px;font-size:13px;font-weight:700;color:#059669;"></div>
     </div>
-    <div class="card"><div class="section-title" style="margin-bottom:10px;">📚 Uploaded Files List</div><div id="adminUploadedList"></div></div>
+    <div class="card"><div class="section-title" style="margin-bottom:10px;">📚 Attached Google Drive PDFs & Photos</div><div id="adminUploadedList"></div></div>
   </main>
 
   <script>
@@ -430,7 +433,7 @@
 
     let state = {
       lang: 'en', stage: 'pre', grade: 'Nursery', stream: 'Science', subject: null, module: 'notes', fcIdx: 0, fcFlipped: false, qIdx: 0, qScore: 0, qAns: null, kidsStars: 0,
-      uploadedFiles: JSON.parse(localStorage.getItem('vidyasetu_files')) || [],
+      driveLinks: JSON.parse(localStorage.getItem('vidyasetu_drive_links')) || [],
       feedbacks: JSON.parse(localStorage.getItem('vidyasetu_feedbacks')) || [{ id: 1, name: "Aarav Sharma", grade: "Class 10", rating: "⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)", msg: "UP Board 10th के सूत्र और 5-Year Solved Papers बहुत उपयोगी हैं!", date: "2026" }],
       stats: JSON.parse(localStorage.getItem('vidyasetu_stats')) || { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 50 }
     };
@@ -512,26 +515,37 @@
       playSingleLine(singleParagraph, langCode);
     }
 
+    function normalizeDriveUrl(rawUrl) {
+      const trimmed = rawUrl.trim();
+      const idMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (idMatch && idMatch[1]) {
+        return `https://drive.google.com/file/d/${idMatch[1]}/view?usp=sharing`;
+      }
+      return trimmed;
+    }
+
     function init() { renderStages(); renderGrades(); selectDefaultSubject(); updateStatsUI(); }
     function toggleDrawer(open) { document.getElementById('sideDrawer').classList.toggle('hidden', !open); document.getElementById('drawerBackdrop').classList.toggle('hidden', !open); }
-    function openAdminPanel() { const pin = prompt("🔐 Enter Admin PIN:"); if (pin === ADMIN_PIN) { switchView('admin'); renderAdminFiles(); } else if (pin !== null) alert("❌ Wrong PIN!"); }
-    function handleAdminUpload() {
-      const grade = document.getElementById('adminGrade').value, title = document.getElementById('adminTitle').value.trim(), file = document.getElementById('adminFile').files[0];
-      if (!title || !file) return alert("Please enter Title and select file!");
-      if (file.size > 3 * 1024 * 1024) return alert("Max size 3 MB!");
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        state.uploadedFiles.unshift({ id: Date.now(), grade, title, fileName: file.name, fileType: file.type, dataUrl: e.target.result, date: new Date().toLocaleDateString() });
-        localStorage.setItem('vidyasetu_files', JSON.stringify(state.uploadedFiles));
-        document.getElementById('adminTitle').value = ''; document.getElementById('adminFile').value = '';
-        document.getElementById('adminMsg').textContent = "✅ Uploaded!"; renderAdminFiles();
-      };
-      reader.readAsDataURL(file);
+    function openAdminPanel() { const pin = prompt("🔐 Enter Admin PIN:"); if (pin === ADMIN_PIN) { switchView('admin'); renderAdminLinks(); } else if (pin !== null) alert("❌ Wrong PIN!"); }
+    function handleAdminDriveAdd() {
+      const grade = document.getElementById('adminGrade').value;
+      const mediaType = document.getElementById('adminMediaType').value;
+      const title = document.getElementById('adminTitle').value.trim();
+      const rawUrl = document.getElementById('adminDriveLink').value.trim();
+      if (!title || !rawUrl) return alert("Please enter Title and Google Drive Link!");
+      if (!rawUrl.startsWith('http')) return alert("Please enter a valid link starting with https://");
+      const url = normalizeDriveUrl(rawUrl);
+      state.driveLinks.unshift({ id: Date.now(), grade, mediaType, title, url, date: new Date().toLocaleDateString() });
+      localStorage.setItem('vidyasetu_drive_links', JSON.stringify(state.driveLinks));
+      document.getElementById('adminTitle').value = '';
+      document.getElementById('adminDriveLink').value = '';
+      document.getElementById('adminMsg').textContent = "✅ Attached to VidyaSetu App!";
+      renderAdminLinks();
     }
-    function deleteAdminFile(id) { state.uploadedFiles = state.uploadedFiles.filter(f => f.id !== id); localStorage.setItem('vidyasetu_files', JSON.stringify(state.uploadedFiles)); renderAdminFiles(); }
-    function renderAdminFiles() {
+    function deleteAdminLink(id) { state.driveLinks = state.driveLinks.filter(f => f.id !== id); localStorage.setItem('vidyasetu_drive_links', JSON.stringify(state.driveLinks)); renderAdminLinks(); }
+    function renderAdminLinks() {
       const box = document.getElementById('adminUploadedList');
-      box.innerHTML = state.uploadedFiles.length ? state.uploadedFiles.map(f => `<div class="note-box" style="display:flex;justify-content:space-between;align-items:center;"><div><div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div><div class="section-sub">Class: <b>${f.grade}</b> • ${f.fileName}</div></div><button class="btn" style="color:#ef4444;" onclick="deleteAdminFile(${f.id})">🗑️ Delete</button></div>`).join('') : `<div class="section-sub">No files uploaded yet.</div>`;
+      box.innerHTML = state.driveLinks.length ? state.driveLinks.map(f => `<div class="note-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div class="note-title">${f.mediaType === 'photo' ? '🖼️' : '📕'} ${f.title}</div><div class="section-sub">Class: <b>${f.grade}</b> • ${f.mediaType === 'photo' ? 'Photo' : 'PDF'} • ${f.date}</div></div><div style="display:flex;gap:6px;"><a href="${f.url}" target="_blank" class="btn">🔗 Open</a><button class="btn" style="color:#ef4444;" onclick="deleteAdminLink(${f.id})">🗑️ Delete</button></div></div>`).join('') : `<div class="section-sub">No Google Drive PDFs or photos attached yet.</div>`;
     }
     function submitFeedback(sendWA) {
       const name = document.getElementById('fbName').value.trim(), grade = document.getElementById('fbClass').value, rating = document.getElementById('fbRating').value, msg = document.getElementById('fbMessage').value.trim();
@@ -635,8 +649,11 @@
         const poemsBlock = (state.subject && state.subject.id === 'rhymes') ? renderPoemsHTML() : '';
         box.innerHTML = poemsBlock + data.notes.map(n => `<div class="note-box"><div class="note-top"><div class="note-title">${n.title}</div><button class="copy-btn" onclick="navigator.clipboard.writeText(\`${n.title}: ${n.body.replace(/`/g, '')}\`)">${copyTxt}</button></div><div class="note-text">${n.body}</div></div>`).join('');
       } else if (mod === 'files') {
-        const matching = state.uploadedFiles.filter(f => f.grade === state.grade || f.grade === 'ALL');
-        box.innerHTML = matching.length ? matching.map(f => `<div class="note-box"><div class="note-top"><div><div class="note-title">${f.fileType.includes('pdf') ? '📕' : '🖼️'} ${f.title}</div><div class="section-sub">${f.fileName} • ${f.date}</div></div><a href="${f.dataUrl}" download="${f.fileName}" class="copy-btn">⬇️ Download</a></div>${f.fileType.startsWith('image/') ? `<img src="${f.dataUrl}" class="file-preview-img" />` : `<a href="${f.dataUrl}" target="_blank" class="btn btn-primary">📖 Open PDF</a>`}</div>`).join('') : `<div style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:8px;">📂</div><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के लिए कोई PDF या फोटो अपलोड नहीं हुई है।</div></div>`;
+        const matching = state.driveLinks.filter(f => f.grade === state.grade || f.grade === 'ALL');
+        box.innerHTML = matching.length ? matching.map(f => {
+          const isPhoto = f.mediaType === 'photo';
+          return `<div class="note-box"><div class="note-top"><div><div class="note-title">${isPhoto ? '🖼️' : '📕'} ${f.title}</div><div class="section-sub">Google Drive ${isPhoto ? 'Photo' : 'PDF'} • ${f.date}</div></div><a href="${f.url}" target="_blank" class="btn btn-primary">${isPhoto ? '🖼️ Open Photo' : '📖 Open PDF'}</a></div></div>`;
+        }).join('') : `<div style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:8px;">📂</div><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के लिए कोई Google Drive PDF या Photo नहीं जोड़ी गई है।</div><div class="section-sub" style="margin-top:6px;">Admin Menu (☰) से Google Drive PDF या Photo लिंक जोड़ें।</div></div>`;
       } else if (mod === 'flashcards') {
         const c = data.flashcards[state.fcIdx];
         box.innerHTML = `<div class="fc-wrap"><div class="section-sub">Card ${state.fcIdx + 1} / ${data.flashcards.length}</div><div class="fc-card ${state.fcFlipped ? 'flipped' : ''}" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')"><div class="fc-tag">${state.fcFlipped ? 'Answer' : 'Question'}</div><div class="fc-text">${state.fcFlipped ? c.back : c.front}</div></div><div class="btn-row"><button class="btn" onclick="state.fcIdx=(state.fcIdx-1+${data.flashcards.length})%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">← Prev</button><button class="btn btn-primary" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')">Flip</button><button class="btn" onclick="state.fcIdx=(state.fcIdx+1)%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">Next →</button></div></div>`;
