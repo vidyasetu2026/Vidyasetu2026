@@ -431,9 +431,31 @@
       psychology: { topic: "Class 11–12 Psychology", topicHi: "कक्षा 11–12 मनोविज्ञान", notes: [{ title: "बुद्धिलब्धि (IQ)", body: "• IQ = (मानसिक आयु / वास्तविक आयु) × 100" }], flashcards: [{ front: "IQ का सूत्र?", back: "(MA / CA) × 100" }], quiz: [{ q: "MA = CA होने पर IQ कितना होगा?", options: ["50", "100", "120"], ans: 1, exp: "100" }] }
     };
 
+    const DEFAULT_DRIVE_LINKS = [
+      { id: 101, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 1: वैद्युत आवेश तथा क्षेत्र (Notes)", url: "https://drive.google.com/file/d/1-3x6WOnOL-atjW7D5_qifBzbiMtQxehv/view?usp=sharing", date: "06/12/2026" },
+      { id: 102, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 2: स्थिरवैद्युत विभव तथा धारिता (Notes)", url: "https://drive.google.com/file/d/1YEu6LwEhHwqQ0lBbDmliJIA8AzoUCOto/view?usp=sharing", date: "06/12/2026" },
+      { id: 103, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 3: वैद्युत धारा (Notes)", url: "https://drive.google.com/file/d/1bw9T9tcTPBd0sNVRRMTF3PQhVMfdT2Xs/view?usp=sharing", date: "06/12/2026" },
+      { id: 104, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 4: गतिमान आवेश और चुम्बकत्व (Notes)", url: "https://drive.google.com/file/d/12p8DEuzYMk4F-1i_8AcSCcp6RBAYjCwS/view?usp=sharing", date: "06/12/2026" },
+      { id: 105, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 5: चुम्बकत्व एवं द्रव्य (Notes)", url: "https://drive.google.com/file/d/1SDogtjN4TS9pKnUzRdjy5i3m2SA678It/view?usp=sharing", date: "06/12/2026" },
+      { id: 106, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 6: वैद्युतचुम्बकीय प्रेरण (Notes)", url: "https://drive.google.com/file/d/1Cf71gKJjxM85kbOyiorc40piEGdK7T-c/view?usp=sharing", date: "06/12/2026" },
+      { id: 107, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 7: प्रत्यावर्ती धारा (Notes)", url: "https://drive.google.com/file/d/1fvbyqxFhSr5CvffiYKKUl1TpLBNISHvV/view?usp=sharing", date: "06/12/2026" },
+      { id: 108, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 8 Notes (Hindi)", url: "https://drive.google.com/file/d/1R4a29NMp2sqxcndrQW7e7jwqXewjV7oD/view?usp=sharing", date: "06/12/2026" }
+    ];
+
+    function loadDriveLinks() {
+      const saved = JSON.parse(localStorage.getItem('vidyasetu_drive_links'));
+      if (!Array.isArray(saved) || saved.length === 0) return [...DEFAULT_DRIVE_LINKS];
+      const existingUrls = new Set(saved.map(item => item.url));
+      const merged = [...saved];
+      DEFAULT_DRIVE_LINKS.forEach(item => {
+        if (!existingUrls.has(item.url)) merged.push(item);
+      });
+      return merged;
+    }
+
     let state = {
       lang: 'en', stage: 'pre', grade: 'Nursery', stream: 'Science', subject: null, module: 'notes', fcIdx: 0, fcFlipped: false, qIdx: 0, qScore: 0, qAns: null, kidsStars: 0,
-      driveLinks: JSON.parse(localStorage.getItem('vidyasetu_drive_links')) || [],
+      driveLinks: loadDriveLinks(),
       feedbacks: JSON.parse(localStorage.getItem('vidyasetu_feedbacks')) || [{ id: 1, name: "Aarav Sharma", grade: "Class 10", rating: "⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)", msg: "UP Board 10th के सूत्र और 5-Year Solved Papers बहुत उपयोगी हैं!", date: "2026" }],
       stats: JSON.parse(localStorage.getItem('vidyasetu_stats')) || { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 50 }
     };
