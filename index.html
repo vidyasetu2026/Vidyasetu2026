@@ -255,9 +255,10 @@
       <div class="section-title" style="margin-bottom:6px;">🔗 Attach Google Drive PDF or Photo</div>
       <div class="section-sub" style="margin-bottom:14px;">Google Drive par file upload karke <b>Anyone with the link</b> karein aur link yahan paste karein.</div>
       <div class="form-group"><label class="form-label">1. Select Class / Stage</label><select id="adminGrade" class="form-input"><option value="ALL">All Classes</option><option value="Nursery">Nursery</option><option value="LKG">LKG</option><option value="UKG">UKG</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4">Class 4</option><option value="Class 5">Class 5</option><option value="Class 6">Class 6</option><option value="Class 7">Class 7</option><option value="Class 8">Class 8</option><option value="Class 9">Class 9</option><option value="Class 10">Class 10</option><option value="Class 11">Class 11</option><option value="Class 12">Class 12</option></select></div>
-      <div class="form-group"><label class="form-label">2. File Type (PDF or Photo)</label><select id="adminMediaType" class="form-input"><option value="pdf">📕 PDF Notes / Paper</option><option value="photo">🖼️ Photo / Chart / Diagram</option></select></div>
-      <div class="form-group"><label class="form-label">3. Title / Topic Name</label><input type="text" id="adminTitle" class="form-input" placeholder="e.g., UP Board Class 10 Science Notes PDF" /></div>
-      <div class="form-group"><label class="form-label">4. Paste Google Drive Share Link</label><input type="url" id="adminDriveLink" class="form-input" placeholder="https://drive.google.com/file/d/..." /></div>
+      <div class="form-group"><label class="form-label">2. Subject (Optional)</label><select id="adminSubject" class="form-input"><option value="ALL">All Subjects of Selected Class</option><option value="physics">Class 12 Physics</option><option value="chemistry">Class 12 Chemistry</option><option value="maths_12">Class 12 Mathematics</option><option value="biology">Class 12 Biology</option></select></div>
+      <div class="form-group"><label class="form-label">3. File Type (PDF or Photo)</label><select id="adminMediaType" class="form-input"><option value="pdf">📕 PDF Notes / Paper</option><option value="photo">🖼️ Photo / Chart / Diagram</option></select></div>
+      <div class="form-group"><label class="form-label">4. Title / Topic Name</label><input type="text" id="adminTitle" class="form-input" placeholder="e.g., UP Board Class 12 Chemistry Notes PDF" /></div>
+      <div class="form-group"><label class="form-label">5. Paste Google Drive Share Link</label><input type="url" id="adminDriveLink" class="form-input" placeholder="https://drive.google.com/file/d/..." /></div>
       <button onclick="handleAdminDriveAdd()" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px;">✅ Attach to VidyaSetu App</button>
       <div id="adminMsg" style="margin-top:10px;font-size:13px;font-weight:700;color:#059669;"></div>
     </div>
@@ -385,27 +386,46 @@
         quiz: [{ q: "Ram said, \"I play football.\"", options: ["Ram said that he played football.", "Ram said he play."], ans: 0, exp: "Simple Past" }]
       },
 
-      /* ================= CLASS 12 + 5-YEAR PYQ (2022–2026) ================= */
+      /* ================= CLASS 12 + ALL CHAPTERS ================= */
       physics: {
-        topic: "Class 12 Physics + 5-Year Solved Papers (2022–2026)",
-        topicHi: "कक्षा 12 भौतिक विज्ञान + 5 साल के हल प्रश्न-पत्र",
+        topic: "Class 12 Physics (Chapters 1–8) + 5-Year Solved Papers",
+        topicHi: "कक्षा 12 भौतिक विज्ञान (अध्याय 1–8) + 5 साल के हल प्रश्न-पत्र",
         notes: [
-          { title: "1. प्रमुख सूत्र (70 लिखित + 30 प्रयोगात्मक)", body: "• कूलॉम बल: F = (1/4πε₀)(q₁q₂/r²) | गॉस प्रमेय: Φ = q/ε₀ | डी-ब्रोग्ली: λ = h/mv" },
+          { title: "1. प्रमुख सूत्र (70 लिखित + 30 प्रयोगात्मक)", body: "• कूलॉम बल: F = (1/4πε₀)(q₁q₂/r²) | गॉस प्रमेय: Φ = q/ε₀ | डी-ब्रोग्ली: λ = h/mv\n• ओम का नियम: V = IR | बायो-सेवर्ट: dB = (μ₀/4π)(I dl sinθ / r²) | अनुनाद आवृत्ति: fr = 1 / [2π√(LC)]" },
           { title: "📜 2026 & 2025 Solved Paper (UP Board Class 12 Physics)", body: "• Q (2026): अनंत विस्तार की समतल आवेशित चादर के निकट वैद्युत क्षेत्र की तीव्रता?\n  हल: गॉस प्रमेय से E = σ / (2ε₀)।\n• Q (2025): व्हीटस्टोन सेतु के संतुलन की शर्त व ट्रांसफॉर्मर का सिद्धांत लिखिए।\n  हल: संतुलन शर्त P/Q = R/S; ट्रांसफॉर्मर अन्योन्य प्रेरण (Mutual Induction) पर कार्य करता है।" },
           { title: "📜 2024, 2023 & 2022 Solved Papers (UP Board Physics)", body: "• Q (2024/2023): धारावाही वृत्ताकार कुंडली के केंद्र पर चुंबकीय क्षेत्र: B = μ₀NI / (2r)।\n• बोर की स्थायी कक्षा में इलेक्ट्रॉन का कोणीय संवेग: mvr = nh / (2π)।" }
         ],
-        flashcards: [{ front: "डी-ब्रोग्ली तरंगदैर्ध्य सूत्र?", back: "λ = h / mv" }],
-        quiz: [{ q: "वैद्युत फ्लक्स (Φ) का SI मात्रक?", options: ["N·m²/C", "N/C", "फैरड"], ans: 0, exp: "N·m²/C" }]
+        flashcards: [{ front: "डी-ब्रोग्ली तरंगदैर्ध्य सूत्र?", back: "λ = h / mv" }, { front: "व्हीटस्टोन सेतु संतुलन शर्त?", back: "P / Q = R / S" }],
+        quiz: [{ q: "वैद्युत फ्लक्स (Φ) का SI मात्रक?", options: ["N·m²/C", "N/C", "फैरड"], ans: 0, exp: "N·m²/C" }, { q: "ट्रांसफॉर्मर किस सिद्धांत पर कार्य करता है?", options: ["स्वप्रेरण", "अन्योन्य प्रेरण", "प्रकाश वैद्युत प्रभाव"], ans: 1, exp: "अन्योन्य प्रेरण (Mutual Induction)" }]
       },
       chemistry: {
-        topic: "Class 12 Chemistry + 5-Year Solved Papers (2022–2026)",
-        topicHi: "कक्षा 12 रसायन विज्ञान + 5 साल के हल प्रश्न-पत्र",
+        topic: "UP Board Class 12 Chemistry — All Chapters (1 to 10) Notes",
+        topicHi: "UP Board कक्षा 12 रसायन विज्ञान — अध्याय 1 से 10 संपूर्ण नोट्स",
         notes: [
-          { title: "📜 2026 & 2025 Solved Paper (UP Board Chemistry)", body: "• Q (2026): राउल्ट नियम से अवाष्पशील विलेय का अणुभार सूत्र?\n  हल: M = (1000 × K_b × w) / (ΔT_b × W)।\n• Q (2025): प्रथम कोटि अभिक्रिया की अर्द्ध-आयु का सूत्र?\n  हल: t₁/₂ = 0.693 / k (प्रारंभिक सांद्रता पर निर्भर नहीं करती)।" },
-          { title: "📜 2024, 2023 & 2022 Important Reactions", body: "• कैनिजारो अभिक्रिया: α-हाइड्रोजन रहित एल्डिहाइड (HCHO) सांद्र NaOH से क्रिया कर ऐल्कोहॉल व अम्ल का लवण बनाते हैं।\n• एल्डोल संघनन, रोजेनमुंड अपचयन, हॉफमैन ब्रोमेमाइड अभिक्रिया।" }
+          { title: "अध्याय 1: विलयन (Solutions) — सूत्र व मुख्य टॉपिक्स", body: "• मोलरता (M) = (wB × 1000) / (MB × VmL) | मोललता (m) = (wB × 1000) / (MB × wA)\n• हेनरी का नियम: p = KH · x (सोडा वाटर, गहरे समुद्र में गोताखोरी व एनोक्सिया में अनुप्रयोग)\n• राउल्ट का नियम: वाष्प दाब का आपेक्षिक अवनमन विलेय के मोल अंश के बराबर होता है। आदर्श व अनादर्श विलयन, स्थिरक्वाथी मिश्रण (Azeotropes)\n• अणुसंख्य गुणधर्म: (1) क्वथनांक उन्नयन ΔTb = i·Kb·m (2) हिमांक अवनमन ΔTf = i·Kf·m (3) परासरण दाब π = i·C·R·T (वांट हॉफ गुणांक i)" },
+          { title: "अध्याय 2: वैद्युतरसायन (Electrochemistry) — सूत्र व नियम", body: "• मानक सेल विभव: E°cell = E°cathode − E°anode | मानक गिब्स ऊर्जा: ΔG° = −n · F · E°cell (F = 96500 C/mol)\n• नर्नस्ट समीकरण (298 K पर): Ecell = E°cell − (0.0591 / n) log Q\n• मोलर चालकता: Λm = (κ × 1000) / M | कोलराउश का नियम: Λ°m = ν+λ°+ + ν−λ°− (दुर्बल वैद्युत-अपघट्य की वियोजन मात्रा α ज्ञात करने में)\n• फैराडे के वैद्युत-अपघटन नियम (w = Z·I·t), सीसा संचायक बैटरी, H₂–O₂ ईंधन सेल एवं संक्षारण" },
+          { title: "अध्याय 3: रासायनिक बलगतिकी (Chemical Kinetics)", body: "• शून्य कोटि अभिक्रिया: वेग नियम Rate = k, मात्रक mol L⁻¹ s⁻¹, k = ([R]₀ − [R]) / t, अर्द्ध-आयु t₁/₂ = [R]₀ / (2k)\n• प्रथम कोटि अभिक्रिया: Rate = k[R]¹, मात्रक s⁻¹ या min⁻¹, k = (2.303 / t) log([R]₀ / [R]), अर्द्ध-आयु t₁/₂ = 0.693 / k (सांद्रता से स्वतंत्र)\n• अभिक्रिया की कोटि व आण्विकता में अंतर, छद्म प्रथम कोटि अभिक्रिया, आर्नेहियस समीकरण व सक्रियण ऊर्जा (Ea)" },
+          { title: "अध्याय 4: d- एवं f-ब्लॉक के तत्व (d- and f-Block Elements)", body: "• Zn, Cd, Hg संक्रमण तत्व नहीं हैं क्योंकि इनकी सामान्य अवस्था में d-कक्षक पूर्णतः भरे (d¹⁰) होते हैं।\n• चुम्बकीय आघूर्ण: μ = √[n(n+2)] BM | अयुग्मित d-इलेक्ट्रॉन व d–d संक्रमण के कारण रंगीन आयन बनते हैं।\n• लैन्थेनॉयड आकुंचन: 4f-इलेक्ट्रॉन के दुर्बल परिरक्षण प्रभाव (Poor Shielding Effect) के कारण परमाण्वीय त्रिज्या में कमी।\n• पोटैशियम डाइक्रोमेट (K₂Cr₂O₇) व पोटैशियम परमैंगनेट (KMnO₄) का विरचन एवं ऑक्सीकारक गुण" },
+          { title: "अध्याय 5: उपसहसंयोजन यौगिक (Coordination Compounds)", body: "• वर्नर का सिद्धांत: प्राथमिक संयोजकता (आयननीय, ऑक्सीकरण संख्या) व द्वितीयक संयोजकता (अनायननीय, उपसहसंयोजन संख्या)\n• VBT संकरण व ज्यामिति: sp³ → चतुष्फलकीय ([NiCl₄]²⁻) | dsp² → वर्ग समतलीय ([Ni(CN)₄]²⁻) | d²sp³ / sp³d² → अष्टफलकीय ([Fe(CN)₆]⁴⁻, [CoF₆]³⁻)\n• समावयवता (आयनन, हाइड्रेट, बंधनी, ज्यामितीय व प्रकाशिक) एवं क्रिस्टल क्षेत्र सिद्धांत (CFT: Δo व Δt)" },
+          { title: "अध्याय 6: हैलोऐल्केन तथा हैलोऐरीन (Haloalkanes & Haloarenes)", body: "• SN1 व SN2 क्रियाविधि में अंतर (SN1: दो पद, कार्बधनायन मध्यवर्ती, रेसिमीकरण; SN2: एक पद, विन्यास का प्रतिलोमन)\n• सैंडमायर अभिक्रिया: बेन्जीन डाइऐजोनियम क्लोराइड + Cu₂X₂/HX → क्लोरो/ब्रोमोबेन्जीन\n• फिंकेल्स्टाइन अभिक्रिया: R–X + NaI (शुष्क ऐसीटोन) → R–I + NaX | स्वाट्स अभिक्रिया (फ्लुओरोऐल्केन निर्माण)\n• वुर्ट्ज़-फिटिग अभिक्रिया: ऐरिल हैलाइड + ऐल्किल हैलाइड + 2Na (शुष्क ईथर) → ऐल्किलबेन्जीन | सेटजेफ नियम (β-विलोपन)" },
+          { title: "अध्याय 7: ऐल्कोहॉल, फीनॉल एवं ईथर (Alcohols, Phenols & Ethers)", body: "• ल्यूकास परीक्षण (सांद्र HCl + निर्जल ZnCl₂) द्वारा 1°, 2° व 3° ऐल्कोहॉल की पहचान; सांद्र H₂SO₄ द्वारा एथनॉल का निर्जलीकरण\n• फीनॉल की अम्लीय प्रकृति (अनुनाद द्वारा फीनॉक्साइड आयन का स्थायित्व)\n• कोल्बे अभिक्रिया: सोडियम फीनॉक्साइड + CO₂ (400 K, 4–7 atm) → सैलिसिलिक अम्ल\n• रीमर-टीमन अभिक्रिया: फीनॉल + CHCl₃ + जलीय NaOH → सैलिसिलऐल्डिहाइड\n• विलियमसन संश्लेषण: R–X + R'–ONa → ईथर (R–O–R')" },
+          { title: "अध्याय 8: ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल", body: "• रोजेनमुंड अपचयन: ऐसिल क्लोराइड + H₂ (Pd-BaSO₄) → ऐल्डिहाइड | स्टीफन व इटार्ड अभिक्रिया\n• ऐल्डॉल संघनन: α-H युक्त ऐल्डिहाइड/कीटोन + तनु NaOH → β-हाइड्रॉक्सी ऐल्डिहाइड/कीटोन\n• कैनिजारो अभिक्रिया: α-H विहीन ऐल्डिहाइड (HCHO, C₆H₅CHO) + सांद्र NaOH → ऐल्कोहॉल + अम्ल का लवण\n• HVZ अभिक्रिया: α-H युक्त कार्बोक्सिलिक अम्ल + X₂ / लाल P → α-हैलोकार्बोक्सिलिक अम्ल | टॉलेन व फेहलिंग परीक्षण" },
+          { title: "अध्याय 9: ऐमीन (Amines) — नामित अभिक्रियाएँ व परीक्षण", body: "• हॉफमान ब्रोमेमाइड अभिक्रिया: ऐमाइड (R–CONH₂) + Br₂ + 4NaOH → एक कम कार्बन वाला 1° ऐमीन (R–NH₂)\n• गैब्रिएल थैलिमाइड संश्लेषण: केवल शुद्ध ऐलिफैटिक प्राथमिक ऐमीन (1°) का निर्माण\n• कार्बिलऐमीन परीक्षण: 1° ऐमीन + CHCl₃ + 3KOH → दुर्गन्धयुक्त आइसोसायनाइड (R–NC)\n• हिन्सबर्ग अभिकर्मक (बेन्जीनसल्फोनिल क्लोराइड) द्वारा 1°, 2° व 3° ऐमीन में विभेद; युग्मन अभिक्रिया (ऐजो रंजक)" },
+          { title: "अध्याय 10: जैव-अणु (Biomolecules)", body: "• ग्लूकोज की अभिक्रियाएँ (HI, Br₂ जल, सांद्र HNO₃, HCN, NH₂OH), सुक्रोज (प्रतीप शर्करा), स्टार्च व सेलुलोज\n• प्रोटीन: आवश्यक व अनावश्यक ऐमीनो अम्ल, ज्विटर आयन (Zwitter Ion), पेप्टाइड आबंध व प्रोटीन का विकृतीकरण (Denaturation)\n• विटामिन: जल में घुलनशील (B, C) व वसा में घुलनशील (A, D, E, K)\n• DNA vs RNA: DNA में β-D-2-डीऑक्सीराइबोज शर्करा व थायमीन (T) क्षारक (द्विकुंडलित); RNA में β-D-राइबोज व यूरेसिल (U) (एकल रज्जुक)" }
         ],
-        flashcards: [{ front: "प्रथम कोटि अभिक्रिया की अर्द्ध-आयु?", back: "t₁/₂ = 0.693 / k" }],
-        quiz: [{ q: "कौन-सा यौगिक कैनिजारो अभिक्रिया देता है?", options: ["CH₃CHO", "HCHO", "CH₃COCH₃"], ans: 1, exp: "HCHO में α-हाइड्रोजन नहीं होता।" }]
+        flashcards: [
+          { front: "प्रथम कोटि अभिक्रिया की अर्द्ध-आयु?", back: "t₁/₂ = 0.693 / k" },
+          { front: "[Ni(CN)₄]²⁻ में संकरण व ज्यामिति?", back: "dsp² (वर्ग समतलीय / Square Planar)" },
+          { front: "रीमर-टीमन अभिक्रिया का मुख्य उत्पाद?", back: "सैलिसिलऐल्डिहाइड (Salicylaldehyde)" },
+          { front: "हॉफमान ब्रोमेमाइड अभिक्रिया का उत्पाद?", back: "एक कम कार्बन वाला प्राथमिक ऐमीन (1° Amine)" },
+          { front: "DNA और RNA में क्षारक का मुख्य अंतर?", back: "DNA में थायमीन (T) व RNA में यूरेसिल (U)" }
+        ],
+        quiz: [
+          { q: "कौन-सा यौगिक कैनिजारो अभिक्रिया देता है?", options: ["CH₃CHO", "HCHO", "CH₃COCH₃", "CH₃CH₂CHO"], ans: 1, exp: "HCHO में α-हाइड्रोजन नहीं होता, इसलिए यह सांद्र NaOH से कैनिजारो अभिक्रिया देता है।" },
+          { q: "298 K पर नर्नस्ट समीकरण में 2.303 RT / F का मान कितना होता है?", options: ["0.0591", "0.591", "0.0295", "96500"], ans: 0, exp: "Ecell = E°cell − (0.0591 / n) log Q" },
+          { q: "लैन्थेनॉयड आकुंचन का मुख्य कारण क्या है?", options: ["4f-इलेक्ट्रॉन का दुर्बल परिरक्षण प्रभाव", "उच्च आयनन एन्थैल्पी", "d-कक्षक पूर्ण होना"], ans: 0, exp: "4f-कक्षकों के दुर्बल परिरक्षण प्रभाव के कारण परमाणु आकार घटता है।" },
+          { q: "निम्न में से कौन-सा विटामिन जल में घुलनशील है?", options: ["विटामिन A", "विटामिन D", "विटामिन C", "विटामिन K"], ans: 2, exp: "विटामिन B और C जल में घुलनशील हैं, जबकि A, D, E, K वसा में घुलनशील हैं।" }
+        ]
       },
       maths_12: {
         topic: "Class 12 Maths + 5-Year Solved Papers (2022–2026)",
@@ -432,14 +452,27 @@
     };
 
     const DEFAULT_DRIVE_LINKS = [
-      { id: 101, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 1: वैद्युत आवेश तथा क्षेत्र (Notes)", url: "https://drive.google.com/file/d/1-3x6WOnOL-atjW7D5_qifBzbiMtQxehv/view?usp=sharing", date: "06/12/2026" },
-      { id: 102, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 2: स्थिरवैद्युत विभव तथा धारिता (Notes)", url: "https://drive.google.com/file/d/1YEu6LwEhHwqQ0lBbDmliJIA8AzoUCOto/view?usp=sharing", date: "06/12/2026" },
-      { id: 103, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 3: वैद्युत धारा (Notes)", url: "https://drive.google.com/file/d/1bw9T9tcTPBd0sNVRRMTF3PQhVMfdT2Xs/view?usp=sharing", date: "06/12/2026" },
-      { id: 104, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 4: गतिमान आवेश और चुम्बकत्व (Notes)", url: "https://drive.google.com/file/d/12p8DEuzYMk4F-1i_8AcSCcp6RBAYjCwS/view?usp=sharing", date: "06/12/2026" },
-      { id: 105, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 5: चुम्बकत्व एवं द्रव्य (Notes)", url: "https://drive.google.com/file/d/1SDogtjN4TS9pKnUzRdjy5i3m2SA678It/view?usp=sharing", date: "06/12/2026" },
-      { id: 106, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 6: वैद्युतचुम्बकीय प्रेरण (Notes)", url: "https://drive.google.com/file/d/1Cf71gKJjxM85kbOyiorc40piEGdK7T-c/view?usp=sharing", date: "06/12/2026" },
-      { id: 107, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 7: प्रत्यावर्ती धारा (Notes)", url: "https://drive.google.com/file/d/1fvbyqxFhSr5CvffiYKKUl1TpLBNISHvV/view?usp=sharing", date: "06/12/2026" },
-      { id: 108, grade: "Class 12", mediaType: "pdf", title: "UP Board Class 12 Physics Chapter 8 Notes (Hindi)", url: "https://drive.google.com/file/d/1R4a29NMp2sqxcndrQW7e7jwqXewjV7oD/view?usp=sharing", date: "06/12/2026" }
+      /* Class 12 Physics (Chapters 1 to 8) */
+      { id: 101, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 1: वैद्युत आवेश तथा क्षेत्र (Notes)", url: "https://drive.google.com/file/d/1-3x6WOnOL-atjW7D5_qifBzbiMtQxehv/view?usp=sharing", date: "06/12/2026" },
+      { id: 102, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 2: स्थिरवैद्युत विभव तथा धारिता (Notes)", url: "https://drive.google.com/file/d/1YEu6LwEhHwqQ0lBbDmliJIA8AzoUCOto/view?usp=sharing", date: "06/12/2026" },
+      { id: 103, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 3: वैद्युत धारा (Notes)", url: "https://drive.google.com/file/d/1bw9T9tcTPBd0sNVRRMTF3PQhVMfdT2Xs/view?usp=sharing", date: "06/12/2026" },
+      { id: 104, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 4: गतिमान आवेश और चुम्बकत्व (Notes)", url: "https://drive.google.com/file/d/12p8DEuzYMk4F-1i_8AcSCcp6RBAYjCwS/view?usp=sharing", date: "06/12/2026" },
+      { id: 105, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 5: चुम्बकत्व एवं द्रव्य (Notes)", url: "https://drive.google.com/file/d/1SDogtjN4TS9pKnUzRdjy5i3m2SA678It/view?usp=sharing", date: "06/12/2026" },
+      { id: 106, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 6: वैद्युतचुम्बकीय प्रेरण (Notes)", url: "https://drive.google.com/file/d/1Cf71gKJjxM85kbOyiorc40piEGdK7T-c/view?usp=sharing", date: "06/12/2026" },
+      { id: 107, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 7: प्रत्यावर्ती धारा (Notes)", url: "https://drive.google.com/file/d/1fvbyqxFhSr5CvffiYKKUl1TpLBNISHvV/view?usp=sharing", date: "06/12/2026" },
+      { id: 108, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 8 Notes (Hindi)", url: "https://drive.google.com/file/d/1R4a29NMp2sqxcndrQW7e7jwqXewjV7oD/view?usp=sharing", date: "06/12/2026" },
+
+      /* Class 12 Chemistry (Chapters 1 to 10) */
+      { id: 201, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 1: विलयन (Solutions)", url: "https://drive.google.com/file/d/1ZEo1r-ZU0D7uF1U8IgjptRc4JqCLAuLj/view?usp=sharing", date: "06/12/2026" },
+      { id: 202, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 2: वैद्युतरसायन (Electrochemistry)", url: "https://drive.google.com/file/d/1UhthBMKAUTMNumQQ1t27MoFaCIFjL86e/view?usp=sharing", date: "06/12/2026" },
+      { id: 203, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 3: रासायनिक बलगतिकी (Chemical Kinetics)", url: "https://drive.google.com/file/d/1Tmw5LSbnkHICI38H0hbQFeJCV2zfIGjz/view?usp=sharing", date: "06/12/2026" },
+      { id: 204, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 4: d- एवं f-ब्लॉक के तत्व", url: "https://drive.google.com/file/d/1UPrMXG4Xd5Yszp0vjL8fsF6pQQzyylqt/view?usp=sharing", date: "06/12/2026" },
+      { id: 205, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 5: उपसहसंयोजन यौगिक (Coordination Compounds)", url: "https://drive.google.com/file/d/1KtWNPauyeSp_OSTPVMBkgOZ7R8ePcx7J/view?usp=sharing", date: "06/12/2026" },
+      { id: 206, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 6: हैलोऐल्केन तथा हैलोऐरीन", url: "https://drive.google.com/file/d/1Rzao4y9AOW92zRkagzhM_O3GBn93X87J/view?usp=sharing", date: "06/12/2026" },
+      { id: 207, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 7: ऐल्कोहॉल, फीनॉल एवं ईथर", url: "https://drive.google.com/file/d/1jEFS_IqOIz4EjiIcgctI3Cpe7Eez_ny_/view?usp=sharing", date: "06/12/2026" },
+      { id: 208, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 8: ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल", url: "https://drive.google.com/file/d/1T73OUUpUA3Lh21XOrSfcc5n3AgLh5-Ah/view?usp=sharing", date: "06/12/2026" },
+      { id: 209, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 9: ऐमीन (Amines)", url: "https://drive.google.com/file/d/1eroSKr9HoGksDvADPwpv3ujnBzwZ2JVK/view?usp=sharing", date: "06/12/2026" },
+      { id: 210, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 10: जैव-अणु (Biomolecules)", url: "https://drive.google.com/file/d/1JcZwOTvos00YlLOpI8vqCHU7_-ui6Jsd/view?usp=sharing", date: "06/12/2026" }
     ];
 
     function loadDriveLinks() {
@@ -551,13 +584,14 @@
     function openAdminPanel() { const pin = prompt("🔐 Enter Admin PIN:"); if (pin === ADMIN_PIN) { switchView('admin'); renderAdminLinks(); } else if (pin !== null) alert("❌ Wrong PIN!"); }
     function handleAdminDriveAdd() {
       const grade = document.getElementById('adminGrade').value;
+      const subjectId = document.getElementById('adminSubject').value;
       const mediaType = document.getElementById('adminMediaType').value;
       const title = document.getElementById('adminTitle').value.trim();
       const rawUrl = document.getElementById('adminDriveLink').value.trim();
       if (!title || !rawUrl) return alert("Please enter Title and Google Drive Link!");
       if (!rawUrl.startsWith('http')) return alert("Please enter a valid link starting with https://");
       const url = normalizeDriveUrl(rawUrl);
-      state.driveLinks.unshift({ id: Date.now(), grade, mediaType, title, url, date: new Date().toLocaleDateString() });
+      state.driveLinks.unshift({ id: Date.now(), grade, subjectId, mediaType, title, url, date: new Date().toLocaleDateString() });
       localStorage.setItem('vidyasetu_drive_links', JSON.stringify(state.driveLinks));
       document.getElementById('adminTitle').value = '';
       document.getElementById('adminDriveLink').value = '';
@@ -567,7 +601,7 @@
     function deleteAdminLink(id) { state.driveLinks = state.driveLinks.filter(f => f.id !== id); localStorage.setItem('vidyasetu_drive_links', JSON.stringify(state.driveLinks)); renderAdminLinks(); }
     function renderAdminLinks() {
       const box = document.getElementById('adminUploadedList');
-      box.innerHTML = state.driveLinks.length ? state.driveLinks.map(f => `<div class="note-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div class="note-title">${f.mediaType === 'photo' ? '🖼️' : '📕'} ${f.title}</div><div class="section-sub">Class: <b>${f.grade}</b> • ${f.mediaType === 'photo' ? 'Photo' : 'PDF'} • ${f.date}</div></div><div style="display:flex;gap:6px;"><a href="${f.url}" target="_blank" class="btn">🔗 Open</a><button class="btn" style="color:#ef4444;" onclick="deleteAdminLink(${f.id})">🗑️ Delete</button></div></div>`).join('') : `<div class="section-sub">No Google Drive PDFs or photos attached yet.</div>`;
+      box.innerHTML = state.driveLinks.length ? state.driveLinks.map(f => `<div class="note-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div class="note-title">${f.mediaType === 'photo' ? '🖼️' : '📕'} ${f.title}</div><div class="section-sub">Class: <b>${f.grade}</b> • Subject: <b>${f.subjectId || 'ALL'}</b> • ${f.mediaType === 'photo' ? 'Photo' : 'PDF'} • ${f.date}</div></div><div style="display:flex;gap:6px;"><a href="${f.url}" target="_blank" class="btn">🔗 Open</a><button class="btn" style="color:#ef4444;" onclick="deleteAdminLink(${f.id})">🗑️ Delete</button></div></div>`).join('') : `<div class="section-sub">No Google Drive PDFs or photos attached yet.</div>`;
     }
     function submitFeedback(sendWA) {
       const name = document.getElementById('fbName').value.trim(), grade = document.getElementById('fbClass').value, rating = document.getElementById('fbRating').value, msg = document.getElementById('fbMessage').value.trim();
@@ -671,11 +705,16 @@
         const poemsBlock = (state.subject && state.subject.id === 'rhymes') ? renderPoemsHTML() : '';
         box.innerHTML = poemsBlock + data.notes.map(n => `<div class="note-box"><div class="note-top"><div class="note-title">${n.title}</div><button class="copy-btn" onclick="navigator.clipboard.writeText(\`${n.title}: ${n.body.replace(/`/g, '')}\`)">${copyTxt}</button></div><div class="note-text">${n.body}</div></div>`).join('');
       } else if (mod === 'files') {
-        const matching = state.driveLinks.filter(f => f.grade === state.grade || f.grade === 'ALL');
+        const currentSubId = state.subject ? state.subject.id : null;
+        const matching = state.driveLinks.filter(f => {
+          const gradeMatch = f.grade === state.grade || f.grade === 'ALL';
+          const subMatch = !f.subjectId || f.subjectId === 'ALL' || f.subjectId === currentSubId;
+          return gradeMatch && subMatch;
+        });
         box.innerHTML = matching.length ? matching.map(f => {
           const isPhoto = f.mediaType === 'photo';
           return `<div class="note-box"><div class="note-top"><div><div class="note-title">${isPhoto ? '🖼️' : '📕'} ${f.title}</div><div class="section-sub">Google Drive ${isPhoto ? 'Photo' : 'PDF'} • ${f.date}</div></div><a href="${f.url}" target="_blank" class="btn btn-primary">${isPhoto ? '🖼️ Open Photo' : '📖 Open PDF'}</a></div></div>`;
-        }).join('') : `<div style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:8px;">📂</div><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के लिए कोई Google Drive PDF या Photo नहीं जोड़ी गई है।</div><div class="section-sub" style="margin-top:6px;">Admin Menu (☰) से Google Drive PDF या Photo लिंक जोड़ें।</div></div>`;
+        }).join('') : `<div style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:8px;">📂</div><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के इस विषय के लिए कोई Google Drive PDF या Photo नहीं जोड़ी गई है।</div><div class="section-sub" style="margin-top:6px;">Admin Menu (☰) से Google Drive PDF या Photo लिंक जोड़ें।</div></div>`;
       } else if (mod === 'flashcards') {
         const c = data.flashcards[state.fcIdx];
         box.innerHTML = `<div class="fc-wrap"><div class="section-sub">Card ${state.fcIdx + 1} / ${data.flashcards.length}</div><div class="fc-card ${state.fcFlipped ? 'flipped' : ''}" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')"><div class="fc-tag">${state.fcFlipped ? 'Answer' : 'Question'}</div><div class="fc-text">${state.fcFlipped ? c.back : c.front}</div></div><div class="btn-row"><button class="btn" onclick="state.fcIdx=(state.fcIdx-1+${data.flashcards.length})%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">← Prev</button><button class="btn btn-primary" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')">Flip</button><button class="btn" onclick="state.fcIdx=(state.fcIdx+1)%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">Next →</button></div></div>`;
