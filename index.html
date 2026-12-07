@@ -6,7 +6,7 @@
   <title>VidyaSetu - KG to 12th Smart Learning App</title>
   <meta name="theme-color" content="#4f46e5" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="logo (2).png?v=4" />
+  <link rel="icon" type="image/png" href="logo.png?v=4" />
 
   <style>
     :root { --primary: #4f46e5; --primary-light: #eef2ff; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
@@ -73,13 +73,22 @@
     .mod-btn.active { background: #fff; color: #0f172a; }
     .mod-btn.kids { background: #fbbf24; color: #0f172a; }
     .ws-body { padding: 20px; }
-    .note-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
-    .note-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .note-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    .note-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .note-title { font-weight: 800; font-size: 15px; color: #1e1b4b; }
     .copy-btn { background: var(--primary-light); color: var(--primary); border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
     .speak-pill { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .speak-pill:active { transform: scale(0.96); }
-    .note-text { font-size: 14px; color: #334155; white-space: pre-line; line-height: 1.75; }
+    .note-text { font-size: 14px; color: #334155; white-space: pre-line; line-height: 1.85; }
+    .az-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 12px; margin-top: 10px; }
+    @media (min-width: 640px) { .az-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .az-grid { grid-template-columns: repeat(3, 1fr); } }
+    .az-card { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 8px; }
+    .az-head { display: flex; align-items: center; gap: 10px; }
+    .az-badge { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #4f46e5, #6366f1); color: #ffffff; font-size: 19px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .az-main-word { font-size: 15px; font-weight: 800; color: #0f172a; }
+    .az-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .az-chip { background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; border: 1px solid #e2e8f0; }
     .poem-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
     @media(min-width: 640px) { .poem-grid { grid-template-columns: repeat(2, 1fr); } }
     .poem-card { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #fde68a; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
@@ -128,25 +137,25 @@
   <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
   <aside id="sideDrawer" class="side-drawer hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <div style="font-weight:800;font-size:18px;color:#4f46e5;">🎓 VidyaSetu Menu</div>
-      <button onclick="toggleDrawer(false)" class="btn" style="padding:4px 10px;">✕</button>
+      <div style="font-weight:800;font-size:18px;color:#4f46e5;">VidyaSetu Menu</div>
+      <button onclick="toggleDrawer(false)" class="btn" style="padding:4px 10px;">X</button>
     </div>
-    <button class="drawer-item" onclick="selectStage('pre');switchView('learn');toggleDrawer(false)">🧸 Pre-Primary (नर्सरी – UKG)</button>
-    <button class="drawer-item" onclick="selectStage('primary');switchView('learn');toggleDrawer(false)">🌱 Primary (कक्षा 1 – 5)</button>
-    <button class="drawer-item" onclick="selectStage('middle');switchView('learn');toggleDrawer(false)">📐 Middle (कक्षा 6 – 8)</button>
-    <button class="drawer-item" onclick="selectStage('senior');switchView('learn');toggleDrawer(false)">🎓 Secondary & Sr. (कक्षा 9 – 12)</button>
-    <button class="drawer-item" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="switchView('timetable');toggleDrawer(false)">📅 UP Board 2027 Time Table</button>
-    <button class="drawer-item" onclick="switchView('progress');toggleDrawer(false)">🏆 Student Progress (प्रगति)</button>
-    <button class="drawer-item" style="background:#0f172a;color:#fff;border-color:#0f172a;" onclick="triggerAppInstall();toggleDrawer(false)">📥 Download App / APK</button>
-    <button class="drawer-item" style="background:#fffbeb;color:#92400e;border-color:#fde68a;" onclick="switchView('feedback');toggleDrawer(false)">💬 Send Feedback (सुझाव दें)</button>
-    <button class="drawer-item" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="openAdminPanel();toggleDrawer(false)">🔐 Admin Drive PDF & Photo</button>
-    <button class="drawer-item" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0;" onclick="shareApp();toggleDrawer(false)">📤 Share VidyaSetu App</button>
+    <button class="drawer-item" onclick="selectStage('pre');switchView('learn');toggleDrawer(false)">Pre-Primary (नर्सरी – UKG)</button>
+    <button class="drawer-item" onclick="selectStage('primary');switchView('learn');toggleDrawer(false)">Primary (कक्षा 1 – 5)</button>
+    <button class="drawer-item" onclick="selectStage('middle');switchView('learn');toggleDrawer(false)">Middle (कक्षा 6 – 8)</button>
+    <button class="drawer-item" onclick="selectStage('senior');switchView('learn');toggleDrawer(false)">Secondary & Sr. (कक्षा 9 – 12)</button>
+    <button class="drawer-item" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="switchView('timetable');toggleDrawer(false)">UP Board 2027 Time Table</button>
+    <button class="drawer-item" onclick="switchView('progress');toggleDrawer(false)">Student Progress (प्रगति)</button>
+    <button class="drawer-item" style="background:#0f172a;color:#fff;border-color:#0f172a;" onclick="triggerAppInstall();toggleDrawer(false)">Download App / APK</button>
+    <button class="drawer-item" style="background:#fffbeb;color:#92400e;border-color:#fde68a;" onclick="switchView('feedback');toggleDrawer(false)">Send Feedback (सुझाव दें)</button>
+    <button class="drawer-item" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="openAdminPanel();toggleDrawer(false)">Admin Drive PDF & Photo</button>
+    <button class="drawer-item" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0;" onclick="shareApp();toggleDrawer(false)">Share VidyaSetu App</button>
     <div style="margin-top:auto;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px;line-height:1.6;">
       <b style="color:#0f172a;font-size:13px;">VidyaSetu Smart School</b><br/>
-      👑 <b>Founder & CEO:</b> Kanhaiya Tiwari<br/>
-      📺 YouTube: @Vidyasetu2026-q8k<br/>
-      📸 Instagram: vidya_setu2026<br/>
-      🌐 https://vidyasetu2026.github.io/Vidyasetu2026/
+      <b>Founder & CEO:</b> Kanhaiya Tiwari<br/>
+      YouTube: @Vidyasetu2026-q8k<br/>
+      Instagram: vidya_setu2026<br/>
+      https://vidyasetu2026.github.io/Vidyasetu2026/
     </div>
   </aside>
 
@@ -154,8 +163,8 @@
   <div id="apkModal" class="modal-backdrop hidden" onclick="if(event.target===this) toggleApkModal(false)">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div style="font-size:18px;font-weight:800;color:#0f172a;">📲 VidyaSetu App Download</div>
-        <button onclick="toggleApkModal(false)" class="btn" style="padding:4px 10px;">✕</button>
+        <div style="font-size:18px;font-weight:800;color:#0f172a;">VidyaSetu App Download</div>
+        <button onclick="toggleApkModal(false)" class="btn" style="padding:4px 10px;">X</button>
       </div>
       <div class="section-sub" style="margin-bottom:14px;line-height:1.6;">
         आप अपने फोन में <b>VidyaSetu</b> ऐप को सीधे ब्राउज़र से इंस्टॉल कर सकते हैं या Android APK डाउनलोड कर सकते हैं:
@@ -163,16 +172,16 @@
 
       <div style="display:flex;flex-direction:column;gap:10px;">
         <button id="pwaInstallActionBtn" onclick="runNativePwaInstall()" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px;text-align:center;">
-          ⚡ Install App Now (Direct Phone App)
+          Install App Now (Direct Phone App)
         </button>
 
-        <a id="directApkDownloadLink" href="vidyasetu.apk" download="VidyaSetu.apk" class="btn" style="width:100%;padding:12px;font-size:14px;text-align:center;background:#ecfdf5;color:#065f46;border-color:#a7f3d0;">
-          📥 Download Android APK (VidyaSetu.apk)
+        <a id="directApkDownloadLink" href="vidyasetu.apk.apk" download="VidyaSetu.apk" class="btn" style="width:100%;padding:12px;font-size:14px;text-align:center;background:#ecfdf5;color:#065f46;border-color:#a7f3d0;">
+          Download Android APK (VidyaSetu.apk)
         </a>
       </div>
 
       <div style="margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:12px;color:#334155;line-height:1.7;">
-        <b>📌 Chrome से Home Screen पर App लगाने के 3 स्टेप:</b><br/>
+        <b>Chrome से Home Screen पर App लगाने के 3 स्टेप:</b><br/>
         1. ऊपर दाएँ कोने में <b>तीन बिंदु (⋮)</b> पर टैप करें।<br/>
         2. <b>"Install app"</b> या <b>"Add to Home screen"</b> चुनें।<br/>
         3. <b>Install / Add</b> दबाते ही फोन में VidyaSetu ऐप आइकन बन जाएगा।
@@ -185,7 +194,7 @@
       <div class="left-head">
         <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
         <div class="brand" onclick="switchView('learn')">
-          <div class="logo-box"><img src="logo (2).png?v=4" alt="VidyaSetu"></div>
+          <div class="logo-box"><img src="logo.png?v=4" alt="VidyaSetu"></div>
           <div>
             <div class="brand-title">VidyaSetu</div>
             <div class="brand-sub" data-i18n="tagline">KG to 12th Smart School • CEO: Kanhaiya Tiwari</div>
@@ -193,13 +202,13 @@
         </div>
       </div>
       <div class="controls">
-        <button class="apk-btn" onclick="triggerAppInstall()">📥 Download App</button>
-        <button class="tt-top-btn" onclick="switchView('timetable')">📅 Time Table</button>
-        <button class="share-btn" onclick="shareApp()">📤 Share</button>
-        <button id="langToggleBtn" class="lang-btn" onclick="toggleLanguage()">🌐 हिंदी / EN</button>
+        <button class="apk-btn" onclick="triggerAppInstall()">Download App</button>
+        <button class="tt-top-btn" onclick="switchView('timetable')">Time Table</button>
+        <button class="share-btn" onclick="shareApp()">Share</button>
+        <button id="langToggleBtn" class="lang-btn" onclick="toggleLanguage()">हिंदी / EN</button>
         <div class="nav-group">
-          <button id="navLearn" class="nav-btn active" onclick="switchView('learn')">📚 <span data-i18n="navLearn">Study</span></button>
-          <button id="navProgress" class="nav-btn" onclick="switchView('progress')">🏆 <span data-i18n="navProgress">Progress</span></button>
+          <button id="navLearn" class="nav-btn active" onclick="switchView('learn')"><span data-i18n="navLearn">Study</span></button>
+          <button id="navProgress" class="nav-btn" onclick="switchView('progress')"><span data-i18n="navProgress">Progress</span></button>
         </div>
       </div>
     </div>
@@ -207,7 +216,7 @@
 
   <main id="viewLearn">
     <div id="audioUnlockBanner" class="unlock-bar" onclick="forceUnlockSpeech()">
-      🔊 आवाज़ चालू करने के लिए यहाँ टैप करें (Tap to Test & Enable Audio)
+      आवाज़ चालू करने के लिए यहाँ टैप करें (Tap to Test & Enable Audio)
     </div>
 
     <section class="card">
@@ -216,7 +225,7 @@
           <div class="section-title" data-i18n="selectClassTitle">Select Your Stage & Class</div>
           <div class="section-sub" data-i18n="selectClassSub">Curriculum tailored from Pre-Primary to Senior Secondary</div>
         </div>
-        <div class="badge-pill">🎓 <span id="activeClassDisplay">Nursery</span></div>
+        <div class="badge-pill"><span id="activeClassDisplay">Nursery</span></div>
       </div>
       <div id="stageTabs" class="stage-grid"></div>
       <div id="gradePills" class="grade-row"></div>
@@ -238,33 +247,33 @@
       <div class="ws-header">
         <div>
           <div class="ws-meta"><span id="wsGradeLabel">Nursery</span> • <span id="wsTopicTag">Core Module</span></div>
-          <div id="wsSubjectTitle" class="ws-title">🔤 Alphabets & Phonics</div>
+          <div id="wsSubjectTitle" class="ws-title">Alphabets & Phonics</div>
         </div>
         <div class="mod-tabs">
-          <button id="tabNotes" class="mod-btn active" onclick="switchModule('notes')">📖 <span data-i18n="modNotes">Notes & PYQ</span></button>
-          <button id="tabFiles" class="mod-btn" onclick="switchModule('files')">📄 <span data-i18n="modFiles">PDF & Photos</span></button>
-          <button id="tabFlashcards" class="mod-btn" onclick="switchModule('flashcards')">🗂️ <span data-i18n="modFlashcards">Flashcards</span></button>
-          <button id="tabQuiz" class="mod-btn" onclick="switchModule('quiz')">✍️ <span data-i18n="modQuiz">MCQ Quiz</span></button>
-          <button id="tabKids" class="mod-btn kids hidden" onclick="switchModule('kids')">🎨 <span data-i18n="modKids">Kids Zone</span></button>
+          <button id="tabNotes" class="mod-btn active" onclick="switchModule('notes')"><span data-i18n="modNotes">Notes & PYQ</span></button>
+          <button id="tabFiles" class="mod-btn" onclick="switchModule('files')"><span data-i18n="modFiles">PDF & Photos</span></button>
+          <button id="tabFlashcards" class="mod-btn" onclick="switchModule('flashcards')"><span data-i18n="modFlashcards">Flashcards</span></button>
+          <button id="tabQuiz" class="mod-btn" onclick="switchModule('quiz')"><span data-i18n="modQuiz">MCQ Quiz</span></button>
+          <button id="tabKids" class="mod-btn kids hidden" onclick="switchModule('kids')"><span data-i18n="modKids">Kids Zone</span></button>
         </div>
       </div>
       <div id="moduleContent" class="ws-body"></div>
     </section>
 
     <footer style="text-align:center;font-size:12px;color:#64748b;padding:8px 0 16px;line-height:1.8;">
-      🎓 <b>VidyaSetu Smart School</b> • Founder & CEO: <b>Kanhaiya Tiwari</b><br/>
+      <b>VidyaSetu Smart School</b> • Founder & CEO: <b>Kanhaiya Tiwari</b><br/>
       <a href="https://vidyasetu2026.github.io/Vidyasetu2026/" target="_blank" style="color:#4f46e5;font-weight:700;text-decoration:none;">https://vidyasetu2026.github.io/Vidyasetu2026/</a> •
-      <span>📺 @Vidyasetu2026-q8k</span> • <span>📸 vidya_setu2026</span><br/>
-      <button onclick="triggerAppInstall()" style="background:none;border:none;color:#0f172a;font-weight:800;cursor:pointer;text-decoration:underline;">📥 Download App / APK</button> •
-      <button onclick="switchView('timetable')" style="background:none;border:none;color:#4f46e5;font-weight:800;cursor:pointer;text-decoration:underline;">📅 UP Board 2027 Time Table</button> •
-      <button onclick="switchView('feedback')" style="background:none;border:none;color:#059669;font-weight:800;cursor:pointer;text-decoration:underline;">💬 Send Feedback / सुझाव दें</button>
+      <span>@Vidyasetu2026-q8k</span> • <span>vidya_setu2026</span><br/>
+      <button onclick="triggerAppInstall()" style="background:none;border:none;color:#0f172a;font-weight:800;cursor:pointer;text-decoration:underline;">Download App / APK</button> •
+      <button onclick="switchView('timetable')" style="background:none;border:none;color:#4f46e5;font-weight:800;cursor:pointer;text-decoration:underline;">UP Board 2027 Time Table</button> •
+      <button onclick="switchView('feedback')" style="background:none;border:none;color:#059669;font-weight:800;cursor:pointer;text-decoration:underline;">Send Feedback / सुझाव दें</button>
     </footer>
   </main>
 
   <main id="viewTimetable" class="hidden">
     <div class="card" style="background:linear-gradient(135deg,#1e1b4b,#4f46e5);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
       <div>
-        <div style="font-size:20px;font-weight:800;">📅 UP Board Exam 2027 Time Table (कक्षा 10 व 12)</div>
+        <div style="font-size:20px;font-weight:800;">UP Board Exam 2027 Time Table (कक्षा 10 व 12)</div>
         <div style="font-size:13px;opacity:0.92;">5 फरवरी 2027 से 24 फरवरी 2027 • प्रथम पाली: 8:30–11:45 AM | द्वितीय पाली: 2:00–5:15 PM</div>
       </div>
       <button onclick="switchView('learn')" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">← Back to Study</button>
@@ -272,8 +281,8 @@
 
     <div class="card">
       <div class="tt-switch-row">
-        <button id="ttBtn10" class="grade-pill active" onclick="renderTimetable('10')">📘 Class 10 (High School)</button>
-        <button id="ttBtn12" class="grade-pill" onclick="renderTimetable('12')">📗 Class 12 (Intermediate)</button>
+        <button id="ttBtn10" class="grade-pill active" onclick="renderTimetable('10')">Class 10 (High School)</button>
+        <button id="ttBtn12" class="grade-pill" onclick="renderTimetable('12')">Class 12 (Intermediate)</button>
       </div>
       <div id="timetableContent"></div>
       <div class="section-sub" style="margin-top:12px;">
@@ -285,42 +294,42 @@
   <main id="viewProgress" class="hidden">
     <div class="card" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
       <div><div style="font-size:20px;font-weight:800;" data-i18n="progressTitle">Student Learning Dashboard</div><div style="font-size:13px;opacity:0.9;" data-i18n="progressSub">Track your daily streak, quiz accuracy, and points</div></div>
-      <button onclick="resetProgress()" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">🔄 Reset</button>
+      <button onclick="resetProgress()" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">Reset</button>
     </div>
     <div class="stats-grid">
-      <div class="card"><div>🔥</div><div id="statStreak" class="stat-val">1 Day</div><div class="section-sub" data-i18n="stStreak">Study Streak</div></div>
-      <div class="card"><div>✅</div><div id="statQuizzes" class="stat-val">0</div><div class="section-sub" data-i18n="stQuizzes">Quizzes Done</div></div>
-      <div class="card"><div>🎯</div><div id="statAccuracy" class="stat-val" style="color:#10b981;">0%</div><div class="section-sub" data-i18n="stAcc">Accuracy</div></div>
-      <div class="card"><div>⭐</div><div id="statPoints" class="stat-val" style="color:#f59e0b;">50 XP</div><div class="section-sub" data-i18n="stPts">Points</div></div>
+      <div class="card"><div id="statStreak" class="stat-val">1 Day</div><div class="section-sub" data-i18n="stStreak">Study Streak</div></div>
+      <div class="card"><div id="statQuizzes" class="stat-val">0</div><div class="section-sub" data-i18n="stQuizzes">Quizzes Done</div></div>
+      <div class="card"><div id="statAccuracy" class="stat-val" style="color:#10b981;">0%</div><div class="section-sub" data-i18n="stAcc">Accuracy</div></div>
+      <div class="card"><div id="statPoints" class="stat-val" style="color:#f59e0b;">50 XP</div><div class="section-sub" data-i18n="stPts">Points</div></div>
     </div>
   </main>
 
   <main id="viewFeedback" class="hidden">
     <div class="card" style="background:linear-gradient(135deg,#059669,#047857);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <div><div style="font-size:20px;font-weight:800;">💬 Student & Parent Feedback (सुझाव व प्रतिक्रिया)</div><div style="font-size:13px;opacity:0.95;">VidyaSetu को और बेहतर बनाने के लिए अपना अनुभव या सुझाव साझा करें</div></div>
+      <div><div style="font-size:20px;font-weight:800;">Student & Parent Feedback (सुझाव व प्रतिक्रिया)</div><div style="font-size:13px;opacity:0.95;">VidyaSetu को और बेहतर बनाने के लिए अपना अनुभव या सुझाव साझा करें</div></div>
       <button onclick="switchView('learn')" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">← Back to Study</button>
     </div>
     <div class="card">
       <div class="form-group"><label class="form-label">1. आपका नाम</label><input type="text" id="fbName" class="form-input" placeholder="अपना नाम लिखें..." /></div>
       <div class="form-group"><label class="form-label">2. कक्षा (Class)</label><select id="fbClass" class="form-input"><option value="Pre-Primary (Nursery-UKG)">Pre-Primary (Nursery – UKG)</option><option value="Primary (Class 1-5)">Primary (Class 1 – 5)</option><option value="Middle (Class 6-8)">Middle (Class 6 – 8)</option><option value="Class 9-10">Class 9 – 10</option><option value="Class 11-12">Class 11 – 12</option><option value="Parent / Teacher">Parent / Teacher</option></select></div>
-      <div class="form-group"><label class="form-label">3. App Rating</label><select id="fbRating" class="form-input"><option value="⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)">⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)</option><option value="⭐⭐⭐⭐ (4/5 - अच्छा)">⭐⭐⭐⭐ (4/5 - अच्छा)</option><option value="⭐⭐⭐ (3/5 - ठीक है)">⭐⭐⭐ (3/5 - ठीक है)</option></select></div>
+      <div class="form-group"><label class="form-label">3. App Rating</label><select id="fbRating" class="form-input"><option value="5/5 - बहुत बढ़िया">5/5 - बहुत बढ़िया</option><option value="4/5 - अच्छा">4/5 - अच्छा</option><option value="3/5 - ठीक है">3/5 - ठीक है</option></select></div>
       <div class="form-group"><label class="form-label">4. आपका सुझाव या संदेश</label><textarea id="fbMessage" class="form-input" rows="4" placeholder="आपको VidyaSetu ऐप कैसा लगा?"></textarea></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <button onclick="submitFeedback(false)" class="btn btn-primary" style="flex:1;padding:12px;font-size:14px;">✅ Save Feedback in App</button>
-        <button onclick="submitFeedback(true)" class="btn" style="flex:1;padding:12px;font-size:14px;background:#ecfdf5;color:#065f46;border-color:#a7f3d0;">📲 Save & Send on WhatsApp</button>
+        <button onclick="submitFeedback(false)" class="btn btn-primary" style="flex:1;padding:12px;font-size:14px;">Save Feedback in App</button>
+        <button onclick="submitFeedback(true)" class="btn" style="flex:1;padding:12px;font-size:14px;background:#ecfdf5;color:#065f46;border-color:#a7f3d0;">Save & Send on WhatsApp</button>
       </div>
       <div id="fbStatusMsg" style="margin-top:12px;font-size:13px;font-weight:700;color:#059669;"></div>
     </div>
-    <div class="card"><div class="section-title" style="margin-bottom:10px;">🌟 Recent Reviews & Feedback</div><div id="feedbackListContainer"></div></div>
+    <div class="card"><div class="section-title" style="margin-bottom:10px;">Recent Reviews & Feedback</div><div id="feedbackListContainer"></div></div>
   </main>
 
   <main id="viewAdmin" class="hidden">
     <div class="card" style="background:linear-gradient(135deg,#0f172a,#312e81);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <div><div style="font-size:20px;font-weight:800;">🔐 Google Drive PDF & Photo Manager</div><div style="font-size:13px;opacity:0.9;">Welcome CEO Kanhaiya Tiwari • Attach Drive PDFs & Photos Easily</div></div>
+      <div><div style="font-size:20px;font-weight:800;">Google Drive PDF & Photo Manager</div><div style="font-size:13px;opacity:0.9;">Welcome CEO Kanhaiya Tiwari • Attach Drive PDFs & Photos Easily</div></div>
       <button onclick="switchView('learn')" class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:none;">← Back to Study</button>
     </div>
     <div class="card">
-      <div class="section-title" style="margin-bottom:6px;">🔗 Attach Google Drive PDF or Photo</div>
+      <div class="section-title" style="margin-bottom:6px;">Attach Google Drive PDF or Photo</div>
       <div class="section-sub" style="margin-bottom:14px;">Google Drive par file upload karke <b>Anyone with the link</b> karein aur link yahan paste karein.</div>
       <div class="form-group">
         <label class="form-label">1. Select Class / Stage</label>
@@ -347,18 +356,18 @@
         <label class="form-label">2. Subject (Optional)</label>
         <select id="adminSubject" class="form-input"></select>
       </div>
-      <div class="form-group"><label class="form-label">3. File Type (PDF or Photo)</label><select id="adminMediaType" class="form-input"><option value="pdf">📕 PDF Notes / Paper</option><option value="photo">🖼️ Photo / Chart / Diagram</option></select></div>
+      <div class="form-group"><label class="form-label">3. File Type (PDF or Photo)</label><select id="adminMediaType" class="form-input"><option value="pdf">PDF Notes / Paper</option><option value="photo">Photo / Chart / Diagram</option></select></div>
       <div class="form-group"><label class="form-label">4. Title / Topic Name</label><input type="text" id="adminTitle" class="form-input" placeholder="e.g., UP Board Class 12 Chemistry Notes PDF" /></div>
       <div class="form-group"><label class="form-label">5. Paste Google Drive Share Link</label><input type="url" id="adminDriveLink" class="form-input" placeholder="https://drive.google.com/file/d/..." /></div>
-      <button onclick="handleAdminDriveAdd()" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px;">✅ Attach to VidyaSetu App</button>
+      <button onclick="handleAdminDriveAdd()" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px;">Attach to VidyaSetu App</button>
       <div id="adminMsg" style="margin-top:10px;font-size:13px;font-weight:700;color:#059669;"></div>
     </div>
-    <div class="card"><div class="section-title" style="margin-bottom:10px;">📚 Attached Google Drive PDFs & Photos</div><div id="adminUploadedList"></div></div>
+    <div class="card"><div class="section-title" style="margin-bottom:10px;">Attached Google Drive PDFs & Photos</div><div id="adminUploadedList"></div></div>
   </main>
 
   <script>
     const APP_URL = "https://vidyasetu2026.github.io/Vidyasetu2026/";
-    const APK_DOWNLOAD_URL = "vidyasetu.apk.apk"; // Apni .apk file ka naam ya GitHub Release direct URL yahan rakhein
+    const APK_DOWNLOAD_URL = "vidyasetu.apk.apk";
     const ADMIN_PIN = "2026";
     let deferredInstallPrompt = null;
 
@@ -391,6 +400,58 @@
       }
     }
 
+    const azVocabList = [
+      { letter: "A", main: "Apple (सेब)", words: ["Ant (चींटी)", "Aeroplane (हवाई जहाज)", "Axe (कुल्हाड़ी)", "Alligator (मगरमच्छ)"] },
+      { letter: "B", main: "Ball (गेंद)", words: ["Bat (बल्ला)", "Boy (लड़का)", "Banana (केला)", "Butterfly (तितली)"] },
+      { letter: "C", main: "Cat (बिल्ली)", words: ["Car (कार)", "Cup (कप)", "Cow (गाय)", "Cake (केक)"] },
+      { letter: "D", main: "Dog (कुत्ता)", words: ["Duck (बत्तख)", "Drum (ढोल)", "Doll (गुड़िया)", "Door (दरवाजा)"] },
+      { letter: "E", main: "Elephant (हाथी)", words: ["Egg (अंडा)", "Engine (इंजन)", "Eye (आँख)", "Eagle (बाज)"] },
+      { letter: "F", main: "Fish (मछली)", words: ["Fan (पंखा)", "Frog (मेंढक)", "Flower (फूल)", "Flag (झंडा)"] },
+      { letter: "G", main: "Grapes (अंगूर)", words: ["Girl (लड़की)", "Goat (बकरी)", "Gun (बंदूक)", "Gift (उपहार)"] },
+      { letter: "H", main: "Hat (टोपी)", words: ["Hen (मुर्गी)", "House (घर)", "Horse (घोड़ा)", "Hand (हाथ)"] },
+      { letter: "I", main: "Ice Cream (आइसक्रीम)", words: ["Igloo (बर्फ का घर)", "Inkpot (दवात)", "Insect (कीड़ा)", "Iron (प्रेस)"] },
+      { letter: "J", main: "Jug (जग)", words: ["Joker (जोकर)", "Jam (जैम)", "Jeep (जीप)", "Jellyfish (जेलीफिश)"] },
+      { letter: "K", main: "Kite (पतंग)", words: ["King (राजा)", "Key (चाबी)", "Kangaroo (कंगारू)", "Kettle (केतली)"] },
+      { letter: "L", main: "Lion (शेर)", words: ["Leaf (पत्ता)", "Lamp (दीपक)", "Lock (ताला)", "Lemon (नींबू)"] },
+      { letter: "M", main: "Monkey (बंदर)", words: ["Mango (आम)", "Moon (चाँद)", "Mat (चटाई)", "Milk (दूध)"] },
+      { letter: "N", main: "Nest (घोंसला)", words: ["Net (जाल)", "Nose (नाक)", "Nurse (नर्स)", "Nut (अखरोट)"] },
+      { letter: "O", main: "Orange (संतरा)", words: ["Owl (उल्लू)", "Onion (प्याज)", "Ostrich (शुतुरमुर्ग)", "Octopus (ऑक्टोपस)"] },
+      { letter: "P", main: "Parrot (तोता)", words: ["Pen (कलम)", "Pig (सूअर)", "Peacock (मोर)", "Pencil (पेंसिल)"] },
+      { letter: "Q", main: "Queen (रानी)", words: ["Quilt (रजाई)", "Quill (पंख)", "Quail (बटेर)", "Queue (कतार)"] },
+      { letter: "R", main: "Rabbit (खरगोश)", words: ["Rose (गुलाब)", "Rat (चूहा)", "Ring (अंगूठी)", "Rainbow (इंद्रधनुष)"] },
+      { letter: "S", main: "Sun (सूरज)", words: ["Ship (जहाज)", "Star (तारा)", "Snake (साँप)", "Spoon (चम्मच)"] },
+      { letter: "T", main: "Tiger (बाघ)", words: ["Tree (पेड़)", "Top (लट्टू)", "Train (रेलगाड़ी)", "Table (मेज)"] },
+      { letter: "U", main: "Umbrella (छाता)", words: ["Urn (कलश)", "Uniform (वर्दी)", "Unicorn (यूनिकॉर्न)", "Uncle (चाचा)"] },
+      { letter: "V", main: "Van (वैन)", words: ["Violin (वायलिन)", "Vase (फूलदान)", "Vulture (गिद्ध)", "Vegetables (सब्जियाँ)"] },
+      { letter: "W", main: "Watch (घड़ी)", words: ["Water (पानी)", "Wheel (पहिया)", "Whale (व्हेल)", "Window (खिड़की)"] },
+      { letter: "X", main: "Xmas Tree (क्रिसमस ट्री)", words: ["Xylophone (ज़ाइलोफ़ोन)", "X-Ray (एक्स-रे)", "Fox (लोमड़ी)", "Box (डिब्बा)"] },
+      { letter: "Y", main: "Yak (याक)", words: ["Yo-Yo (यो-यो)", "Yacht (नाव)", "Yellow (पीला)", "Yam (रतालू)"] },
+      { letter: "Z", main: "Zebra (ज़ेबरा)", words: ["Zoo (चिड़ियाघर)", "Zip (ज़िप)", "Zero (शून्य)", "Zigzag (टेढ़ा-मेढ़ा)"] }
+    ];
+
+    function renderAzCardsHTML() {
+      return `
+        <div class="note-box">
+          <div class="note-top">
+            <div class="note-title">A to Z Vocabulary Cards (अंग्रेज़ी वर्णमाला व अर्थ)</div>
+            <button class="copy-btn" onclick="navigator.clipboard.writeText(azVocabList.map(x => x.letter + ': ' + x.main + ', ' + x.words.join(', ')).join('\\n'))">Copy All</button>
+          </div>
+          <div class="az-grid">
+            ${azVocabList.map(item => `
+              <div class="az-card">
+                <div class="az-head">
+                  <div class="az-badge">${item.letter}</div>
+                  <div class="az-main-word">${item.main}</div>
+                </div>
+                <div class="az-chips">
+                  ${item.words.map(w => `<span class="az-chip">${w}</span>`).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
     const i18n = {
       en: { tagline: "KG to 12th Smart School • CEO: Kanhaiya Tiwari", navLearn: "Study", navProgress: "Progress", selectClassTitle: "Select Your Stage & Class", selectClassSub: "Curriculum tailored from Pre-Primary to Senior Secondary", selectStream: "Select Stream:", subjectsHeading: "Available Subjects", tapSubject: "Tap any subject to start", modNotes: "Notes & PYQ", modFiles: "PDF & Photos", modFlashcards: "Flashcards", modQuiz: "MCQ Quiz", modKids: "Kids Zone", progressTitle: "Student Learning Dashboard", progressSub: "Track your daily streak, quiz accuracy, and points", stStreak: "Study Streak", stQuizzes: "Quizzes Done", stAcc: "Accuracy", stPts: "Points" },
       hi: { tagline: "KG से 12वीं स्मार्ट स्कूल • CEO: कन्हैया तिवारी", navLearn: "पढ़ाई करें", navProgress: "प्रगति", selectClassTitle: "अपनी कक्षा (Class) चुनें", selectClassSub: "नर्सरी से कक्षा 12वीं तक का संपूर्ण हिंदी व अंग्रेज़ी पाठ्यक्रम", selectStream: "स्ट्रीम चुनें:", subjectsHeading: "उपलब्ध विषय (Subjects)", tapSubject: "पढ़ाई शुरू करने के लिए विषय चुनें", modNotes: "नोट्स व पेपर", modFiles: "PDF और फोटो", modFlashcards: "फ्लैशकार्ड", modQuiz: "क्विज़ टेस्ट", modKids: "किड्स ज़ोन", progressTitle: "छात्र प्रगति डैशबोर्ड", progressSub: "अपनी दैनिक स्ट्रीक, क्विज़ स्कोर और पॉइंट्स देखें", stStreak: "दैनिक स्ट्रीक", stQuizzes: "पूर्ण क्विज़", stAcc: "सटीकता", stPts: "अंक (XP)" }
@@ -404,14 +465,14 @@
       { id: 'senior', name: 'Secondary & Sr.', sub: 'Class 9 – 12', nameHi: 'हाईस्कूल व इंटर', subHi: 'कक्षा 9 – 12', grades: ['Class 9', 'Class 10', 'Class 11', 'Class 12'] }
     ];
     const subjectsByStage = {
-      pre: [{ id: 'alphabets', name: 'Alphabets & Phonics', nameHi: 'वर्णमाला व शब्द (A–Z)', icon: '🔤', color: 'c-amber' }, { id: 'numbers', name: 'Numbers & Tables', nameHi: 'गिनती व पहाड़े (1–100)', icon: '🔢', color: 'c-blue' }, { id: 'shapes', name: 'Colors & Shapes', nameHi: 'रंग और आकृतियाँ', icon: '🎨', color: 'c-purple' }, { id: 'rhymes', name: 'Poems, Stories & GK', nameHi: 'बोलती कविताएँ (हिंदी/EN) व GK', icon: '🧸', color: 'c-green' }],
-      primary: [{ id: 'maths_pri', name: 'Mathematics', nameHi: 'गणित (Mathematics)', icon: '➕', color: 'c-blue' }, { id: 'evs', name: 'EVS (Our World)', nameHi: 'पर्यावरण अध्ययन (EVS)', icon: '🌱', color: 'c-green' }, { id: 'english_pri', name: 'English Grammar', nameHi: 'अंग्रेज़ी व्याकरण', icon: '📖', color: 'c-amber' }, { id: 'gk_pri', name: 'General Knowledge', nameHi: 'सामान्य ज्ञान (GK)', icon: '🌍', color: 'c-purple' }],
-      middle: [{ id: 'maths_mid', name: 'Mathematics', nameHi: 'गणित (Mathematics)', icon: '📐', color: 'c-blue' }, { id: 'science_mid', name: 'Science', nameHi: 'विज्ञान (Science)', icon: '🔬', color: 'c-green' }, { id: 'sst_mid', name: 'Social Science', nameHi: 'सामाजिक विज्ञान', icon: '🏛️', color: 'c-amber' }, { id: 'english_mid', name: 'English Literature', nameHi: 'अंग्रेज़ी साहित्य व व्याकरण', icon: '✍️', color: 'c-purple' }],
-      senior_9_10: [{ id: 'maths_10', name: 'Mathematics', nameHi: 'गणित (UP Board)', icon: '📊', color: 'c-blue' }, { id: 'science_10', name: 'Science (Phy/Chem/Bio)', nameHi: 'विज्ञान (भौतिक/रसायन/जीव)', icon: '⚛️', color: 'c-green' }, { id: 'sst_10', name: 'Social Studies', nameHi: 'सामाजिक विज्ञान', icon: '🗺️', color: 'c-amber' }, { id: 'english_10', name: 'English Communicative', nameHi: 'अंग्रेज़ी (English)', icon: '📚', color: 'c-purple' }],
+      pre: [{ id: 'alphabets', name: 'Alphabets & Phonics', nameHi: 'वर्णमाला व शब्द (A–Z)', icon: 'A-Z', color: 'c-amber' }, { id: 'numbers', name: 'Numbers & Tables', nameHi: 'गिनती व पहाड़े (1–100)', icon: '123', color: 'c-blue' }, { id: 'shapes', name: 'Colors & Shapes', nameHi: 'रंग और आकृतियाँ', icon: 'ART', color: 'c-purple' }, { id: 'rhymes', name: 'Poems, Stories & GK', nameHi: 'बोलती कविताएँ (हिंदी/EN) व GK', icon: 'GK', color: 'c-green' }],
+      primary: [{ id: 'maths_pri', name: 'Mathematics', nameHi: 'गणित (Mathematics)', icon: 'MATH', color: 'c-blue' }, { id: 'evs', name: 'EVS (Our World)', nameHi: 'पर्यावरण अध्ययन (EVS)', icon: 'EVS', color: 'c-green' }, { id: 'english_pri', name: 'English Grammar', nameHi: 'अंग्रेज़ी व्याकरण', icon: 'ENG', color: 'c-amber' }, { id: 'gk_pri', name: 'General Knowledge', nameHi: 'सामान्य ज्ञान (GK)', icon: 'GK', color: 'c-purple' }],
+      middle: [{ id: 'maths_mid', name: 'Mathematics', nameHi: 'गणित (Mathematics)', icon: 'MATH', color: 'c-blue' }, { id: 'science_mid', name: 'Science', nameHi: 'विज्ञान (Science)', icon: 'SCI', color: 'c-green' }, { id: 'sst_mid', name: 'Social Science', nameHi: 'सामाजिक विज्ञान', icon: 'SST', color: 'c-amber' }, { id: 'english_mid', name: 'English Literature', nameHi: 'अंग्रेज़ी साहित्य व व्याकरण', icon: 'ENG', color: 'c-purple' }],
+      senior_9_10: [{ id: 'maths_10', name: 'Mathematics', nameHi: 'गणित (UP Board)', icon: 'MATH', color: 'c-blue' }, { id: 'science_10', name: 'Science (Phy/Chem/Bio)', nameHi: 'विज्ञान (भौतिक/रसायन/जीव)', icon: 'SCI', color: 'c-green' }, { id: 'sst_10', name: 'Social Studies', nameHi: 'सामाजिक विज्ञान', icon: 'SST', color: 'c-amber' }, { id: 'english_10', name: 'English Communicative', nameHi: 'अंग्रेज़ी (English)', icon: 'ENG', color: 'c-purple' }],
       streams: {
-        Science: [{ id: 'physics', name: 'Physics', nameHi: 'भौतिक विज्ञान (Physics)', icon: '⚡', color: 'c-blue' }, { id: 'chemistry', name: 'Chemistry', nameHi: 'रसायन विज्ञान (Chemistry)', icon: '🧪', color: 'c-green' }, { id: 'maths_12', name: 'Mathematics', nameHi: 'गणित (Maths)', icon: '📐', color: 'c-purple' }, { id: 'biology', name: 'Biology', nameHi: 'जीव विज्ञान (Biology)', icon: '🧬', color: 'c-amber' }],
-        Commerce: [{ id: 'accountancy', name: 'Accountancy', nameHi: 'लेखाशास्त्र (Accountancy)', icon: '📒', color: 'c-green' }, { id: 'economics', name: 'Economics', nameHi: 'अर्थशास्त्र (Economics)', icon: '📈', color: 'c-blue' }, { id: 'bst', name: 'Business Studies', nameHi: 'व्यावसायिक अध्ययन', icon: '💼', color: 'c-amber' }, { id: 'maths_com', name: 'Applied Maths', nameHi: 'व्यावहारिक गणित', icon: '🧮', color: 'c-purple' }],
-        Arts: [{ id: 'history', name: 'History', nameHi: 'इतिहास (History)', icon: '🏺', color: 'c-amber' }, { id: 'polsci', name: 'Political Science', nameHi: 'राजनीति विज्ञान', icon: '⚖️', color: 'c-blue' }, { id: 'geography', name: 'Geography', nameHi: 'भूगोल (Geography)', icon: '🌐', color: 'c-green' }, { id: 'psychology', name: 'Psychology', nameHi: 'मनोविज्ञान (Psychology)', icon: '🧠', color: 'c-purple' }]
+        Science: [{ id: 'physics', name: 'Physics', nameHi: 'भौतिक विज्ञान (Physics)', icon: 'PHY', color: 'c-blue' }, { id: 'chemistry', name: 'Chemistry', nameHi: 'रसायन विज्ञान (Chemistry)', icon: 'CHEM', color: 'c-green' }, { id: 'maths_12', name: 'Mathematics', nameHi: 'गणित (Maths)', icon: 'MATH', color: 'c-purple' }, { id: 'biology', name: 'Biology', nameHi: 'जीव विज्ञान (Biology)', icon: 'BIO', color: 'c-amber' }],
+        Commerce: [{ id: 'accountancy', name: 'Accountancy', nameHi: 'लेखाशास्त्र (Accountancy)', icon: 'ACC', color: 'c-green' }, { id: 'economics', name: 'Economics', nameHi: 'अर्थशास्त्र (Economics)', icon: 'ECO', color: 'c-blue' }, { id: 'bst', name: 'Business Studies', nameHi: 'व्यावसायिक अध्ययन', icon: 'BST', color: 'c-amber' }, { id: 'maths_com', name: 'Applied Maths', nameHi: 'व्यावहारिक गणित', icon: 'MATH', color: 'c-purple' }],
+        Arts: [{ id: 'history', name: 'History', nameHi: 'इतिहास (History)', icon: 'HIS', color: 'c-amber' }, { id: 'polsci', name: 'Political Science', nameHi: 'राजनीति विज्ञान', icon: 'POL', color: 'c-blue' }, { id: 'geography', name: 'Geography', nameHi: 'भूगोल (Geography)', icon: 'GEO', color: 'c-green' }, { id: 'psychology', name: 'Psychology', nameHi: 'मनोविज्ञान (Psychology)', icon: 'PSY', color: 'c-purple' }]
       }
     };
 
@@ -452,16 +513,16 @@
 
     const kgPoems = {
       english: [
-        { title: "1. Twinkle, Twinkle, Little Star ⭐", text: "Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky." },
-        { title: "2. Johny, Johny, Yes Papa 🍬", text: "Johny, Johny, Yes Papa?\nEating sugar? No, Papa!\nTelling lies? No, Papa!\nOpen your mouth, Ha! Ha! Ha!" },
-        { title: "3. Baa, Baa, Black Sheep 🐑", text: "Baa, baa, black sheep, have you any wool?\nYes sir, yes sir, three bags full!\nOne for the master, one for the dame,\nAnd one for the little boy who lives down the lane." },
-        { title: "4. Humpty Dumpty 🥚", text: "Humpty Dumpty sat on a wall,\nHumpty Dumpty had a great fall.\nAll the king's horses and all the king's men,\nCouldn't put Humpty together again." }
+        { title: "1. Twinkle, Twinkle, Little Star", text: "Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky." },
+        { title: "2. Johny, Johny, Yes Papa", text: "Johny, Johny, Yes Papa?\nEating sugar? No, Papa!\nTelling lies? No, Papa!\nOpen your mouth, Ha! Ha! Ha!" },
+        { title: "3. Baa, Baa, Black Sheep", text: "Baa, baa, black sheep, have you any wool?\nYes sir, yes sir, three bags full!\nOne for the master, one for the dame,\nAnd one for the little boy who lives down the lane." },
+        { title: "4. Humpty Dumpty", text: "Humpty Dumpty sat on a wall,\nHumpty Dumpty had a great fall.\nAll the king's horses and all the king's men,\nCouldn't put Humpty together again." }
       ],
       hindi: [
-        { title: "1. मछली जल की रानी है 🐠", text: "मछली जल की रानी है,\nजीवन उसका पानी है।\nहाथ लगाओ तो डर जाएगी,\nबाहर निकालो तो मर जाएगी।", phonetic: "Machhli jal ki rani hai,\nJeevan uska paani hai.\nHaath lagao to dar jayegi,\nBahar nikalo to mar jayegi." },
-        { title: "2. चंदा मामा दूर के 🌙", text: "चंदा मामा दूर के,\nपुए पकाएं बूर के।\nआप खाएं थाली में,\nमुन्ने को दें प्याली में।", phonetic: "Chanda mama door ke,\nPuye pakayein boor ke.\nAap khayein thaali mein,\nMunne ko dein pyaali mein." },
-        { title: "3. आलू कचालू बेटा कहाँ गए थे 🥔", text: "आलू कचालू बेटा कहाँ गए थे,\nबैंगन की टोकरी में सो रहे थे।\nबैंगन ने लात मारी रो रहे थे,\nमम्मी ने प्यार किया हँस रहे थे।", phonetic: "Aaloo kachaloo beta kahan gaye the,\nBaingan ki tokri mein so rahe the.\nBaingan ne laat maari ro rahe the,\nMummy ne pyaar kiya hans rahe the." },
-        { title: "4. नानी तेरी मोरनी को मोर ले गए 🦚", text: "नानी तेरी मोरनी को मोर ले गए,\nबाकी जो बचा था काले चोर ले गए।\nखाके पीके मोटे होके चोर बैठे रेल में,\nचोरों वाला डिब्बा कट के पहुँचा सीधे जेल में।", phonetic: "Naani teri morni ko mor le gaye,\nBaaki jo bacha tha kaale chor le gaye.\nKhaake peeke mote hoke chor baithe rail mein,\nChoron wala dibba kat ke pahuncha seedhe jail mein." }
+        { title: "1. मछली जल की रानी है", text: "मछली जल की रानी है,\nजीवन उसका पानी है।\nहाथ लगाओ तो डर जाएगी,\nबाहर निकालो तो मर जाएगी।", phonetic: "Machhli jal ki rani hai,\nJeevan uska paani hai.\nHaath lagao to dar jayegi,\nBahar nikalo to mar jayegi." },
+        { title: "2. चंदा मामा दूर के", text: "चंदा मामा दूर के,\nपुए पकाएं बूर के।\nआप खाएं थाली में,\nमुन्ने को दें प्याली में।", phonetic: "Chanda mama door ke,\nPuye pakayein boor ke.\nAap khayein thaali mein,\nMunne ko dein pyaali mein." },
+        { title: "3. आलू कचालू बेटा कहाँ गए थे", text: "आलू कचालू बेटा कहाँ गए थे,\nबैंगन की टोकरी में सो रहे थे।\nबैंगन ने लात मारी रो रहे थे,\nमम्मी ने प्यार किया हँस रहे थे।", phonetic: "Aaloo kachaloo beta kahan gaye the,\nBaingan ki tokri mein so rahe the.\nBaingan ne laat maari ro rahe the,\nMummy ne pyaar kiya hans rahe the." },
+        { title: "4. नानी तेरी मोरनी को मोर ले गए", text: "नानी तेरी मोरनी को मोर ले गए,\nबाकी जो बचा था काले चोर ले गए।\nखाके पीके मोटे होके चोर बैठे रेल में,\nचोरों वाला डिब्बा कट के पहुँचा सीधे जेल में।", phonetic: "Naani teri morni ko mor le gaye,\nBaaki jo bacha tha kaale chor le gaye.\nKhaake peeke mote hoke chor baithe rail mein,\nChoron wala dibba kat ke pahuncha seedhe jail mein." }
       ]
     };
 
@@ -470,10 +531,10 @@
         topic: "Complete A–Z Alphabets, Hindi Varnamala & Phonics",
         topicHi: "संपूर्ण A–Z वर्णमाला, हिंदी व अंग्रेज़ी शब्द",
         notes: [
-          { title: "1. A to Z Complete Vocabulary (अंग्रेज़ी वर्णमाला व अर्थ)", body: "🍎 A: Apple (सेब), Ant (चींटी), Aeroplane (हवाई जहाज), Axe (कुल्हाड़ी), Alligator (मगरमच्छ)\n⚽ B: Ball (गेंद), Bat (बल्ला), Boy (लड़का), Banana (केला), Butterfly (तितली)\n🐱 C: Cat (बिल्ली), Car (कार), Cup (कप), Cow (गाय), Cake (केक)\n🐶 D: Dog (कुत्ता), Duck (बत्तख), Drum (ढोल), Doll (गुड़िया), Door (दरवाजा)\n🐘 E: Elephant (हाथी), Egg (अंडा), Engine (इंजन), Eye (आँख), Eagle (बाज)\n🐠 F: Fish (मछली), Fan (पंखा), Frog (मेंढक), Flower (फूल), Flag (झंडा)\n🍇 G: Grapes (अंगूर), Girl (लड़की), Goat (बकरी), Gun (बंदूक), Gift (उपहार)\n🏠 H: Hat (टोपी), Hen (मुर्गी), House (घर), Horse (घोड़ा), Hand (हाथ)\n🍦 I: Ice Cream (आइसक्रीम), Igloo (बर्फ का घर), Inkpot (दवात), Insect (कीड़ा), Iron (प्रेस)\n🃏 J: Jug (जग), Joker (जोकर), Jam (जैम), Jeep (जीप), Jellyfish (जेलीफिश)\n🪁 K: Kite (पतंग), King (राजा), Key (चाबी), Kangaroo (कंगारू), Kettle (केतली)\n🦁 L: Lion (शेर), Leaf (पत्ता), Lamp (दीपक), Lock (ताला), Lemon (नींबू)\n🐒 M: Monkey (बंदर), Mango (आम), Moon (चाँद), Mat (चटाई), Milk (दूध)\n🪺 N: Nest (घोंसला), Net (जाल), Nose (नाक), Nurse (नर्स), Nut (अखरोट)\n🍊 O: Orange (संतरा), Owl (उल्लू), Onion (प्याज), Ostrich (शुतुरमुर्ग), Octopus (ऑक्टोपस)\n🦚 P: Parrot (तोता), Pen (कलम), Pig (सूअर), Peacock (मोर), Pencil (पेंसिल)\n👑 Q: Queen (रानी), Quilt (रजाई), Quill (पंख), Quail (बटेर), Queue (कतार)\n🐇 R: Rabbit (खरगोश), Rose (गुलाब), Rat (चूहा), Ring (अंगूठी), Rainbow (इंद्रधनुष)\n☀️ S: Sun (सूरज), Ship (जहाज), Star (तारा), Snake (साँप), Spoon (चम्मच)\n🐅 T: Tiger (बाघ), Tree (पेड़), Top (लट्टू), Train (रेलगाड़ी), Table (मेज)\n☂️ U: Umbrella (छाता), Urn (कलश), Uniform (वर्दी), Unicorn (यूनिकॉर्न), Uncle (चाचा)\n🚐 V: Van (वैन), Violin (वायलिन), Vase (फूलदान), Vulture (गिद्ध), Vegetables (सब्जियाँ)\n⌚ W: Watch (घड़ी), Water (पानी), Wheel (पहिया), Whale (व्हेल), Window (खिड़की)\n🎄 X: Xmas Tree (क्रिसमस ट्री), Xylophone (ज़ाइलोफ़ोन), X-Ray (एक्स-रे), Fox (लोमड़ी), Box (डिब्बा)\n🐃 Y: Yak (याक), Yo-Yo (यो-यो), Yacht (नाव), Yellow (पीला), Yam (रतालू)\n🦓 Z: Zebra (ज़ेबरा), Zoo (चिड़ियाघर), Zip (ज़िप), Zero (शून्य), Zigzag (टेढ़ा-मेढ़ा)" },
+          { title: "1. A to Z Complete Vocabulary (अंग्रेज़ी वर्णमाला व अर्थ)", body: "" },
           { title: "2. Vowels, Consonants & Opposites", body: "• Vowels (5 स्वर): A, E, I, O, U | Consonants (21 व्यंजन): B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Y, Z\n• Opposites: Big × Small | Hot × Cold | Day × Night | Up × Down | Happy × Sad" }
         ],
-        flashcards: [{ front: "🍎 A is for...", back: "Apple (सेब), Ant (चींटी)" }, { front: "5 Vowels कौन-से हैं?", back: "A, E, I, O, U" }],
+        flashcards: [{ front: "A is for...", back: "Apple (सेब), Ant (चींटी)" }, { front: "5 Vowels कौन-से हैं?", back: "A, E, I, O, U" }],
         quiz: [{ q: "B के बाद कौन-सा अक्षर आता है?", options: ["A", "C", "D", "E"], ans: 1, exp: "A, B, C, D" }, { q: "इनमें से कौन-सा Vowel है?", options: ["B", "K", "O", "M"], ans: 2, exp: "A, E, I, O, U स्वर हैं।" }]
       },
       numbers: {
@@ -488,7 +549,7 @@
       },
       shapes: {
         topic: "Colors & Shapes", topicHi: "रंगों और आकृतियों के नाम",
-        notes: [{ title: "Colors & Shapes", body: "🔴 Red (लाल), 🔵 Blue (नीला), 🟡 Yellow (पीला), 🟢 Green (हरा), 🟠 Orange (नारंगी)\n⭕ Circle (गोला), 🟥 Square (वर्ग), ▭ Rectangle (आयत), 🔺 Triangle (त्रिभुज)" }],
+        notes: [{ title: "Colors & Shapes", body: "• Red (लाल), Blue (नीला), Yellow (पीला), Green (हरा), Orange (नारंगी)\n• Circle (गोला), Square (वर्ग), Rectangle (आयत), Triangle (त्रिभुज)" }],
         flashcards: [{ front: "3 भुजाओं वाली आकृति?", back: "Triangle (त्रिभुज)" }],
         quiz: [{ q: "Triangle में कितनी भुजाएँ होती हैं?", options: ["2", "3", "4", "5"], ans: 1, exp: "3 भुजाएँ" }]
       },
@@ -512,8 +573,8 @@
         topicHi: "यूपी बोर्ड कक्षा 10 गणित सूत्र + 5 साल के हल प्रश्न-पत्र",
         notes: [
           { title: "1. सूत्र व परीक्षा पैटर्न (70 + 30 अंक)", body: "• OMR पर 20 MCQ + 50 अंक वर्णनात्मक | श्रीधराचार्य सूत्र: x = [-b ± √(b² - 4ac)] / 2a | sin²θ + cos²θ = 1" },
-          { title: "📜 2026 & 2025 Solved Paper (UP Board Class 10)", body: "• Q (2026): यदि 3x² - 12x + k = 0 के मूल बराबर हैं, तो k ज्ञात करें।\n  हल: D = b² - 4ac = 0 => (-12)² - 4(3)(k) = 0 => 144 = 12k => k = 12.\n• Q (2025): 3.5 सेमी त्रिज्या व 12 सेमी ऊँचाई वाले शंकु की तिर्यक ऊँचाई (l) व आयतन ज्ञात करें।\n  हल: l = √(3.5² + 12²) = 12.5 सेमी | आयतन = (1/3)πr²h = 154 घन सेमी।" },
-          { title: "📜 2024, 2023 & 2022 Solved Papers (UP Board Class 10)", body: "• Q (2024): HCF = 23, LCM = 1449, एक संख्या = 161, दूसरी संख्या ज्ञात करें।\n  हल: (23 × 1449) / 161 = 207.\n• Q (2023/2022): समांतर श्रेणी 3, 8, 13, 18... का कौन-सा पद 78 है?\n  हल: 3 + (n - 1)×5 = 78 => n = 16वाँ पद।" }
+          { title: "2026 & 2025 Solved Paper (UP Board Class 10)", body: "• Q (2026): यदि 3x² - 12x + k = 0 के मूल बराबर हैं, तो k ज्ञात करें।\n  हल: D = b² - 4ac = 0 => (-12)² - 4(3)(k) = 0 => 144 = 12k => k = 12.\n• Q (2025): 3.5 सेमी त्रिज्या व 12 सेमी ऊँचाई वाले शंकु की तिर्यक ऊँचाई (l) व आयतन ज्ञात करें।\n  हल: l = √(3.5² + 12²) = 12.5 सेमी | आयतन = (1/3)πr²h = 154 घन सेमी।" },
+          { title: "2024, 2023 & 2022 Solved Papers (UP Board Class 10)", body: "• Q (2024): HCF = 23, LCM = 1449, एक संख्या = 161, दूसरी संख्या ज्ञात करें।\n  हल: (23 × 1449) / 161 = 207.\n• Q (2023/2022): समांतर श्रेणी 3, 8, 13, 18... का कौन-सा पद 78 है?\n  हल: 3 + (n - 1)×5 = 78 => n = 16वाँ पद।" }
         ],
         flashcards: [{ front: "UP Board 10th OMR MCQ?", back: "20 प्रश्न (20 अंक)" }, { front: "श्रीधराचार्य सूत्र?", back: "x = [-b ± √(b² - 4ac)] / 2a" }],
         quiz: [{ q: "UP Board 10th में OMR पर कितने MCQ आते हैं?", options: ["10", "20", "30", "50"], ans: 1, exp: "20 MCQ" }, { q: "यदि sin A = 3/5 है, तो cos A?", options: ["4/5", "3/4", "5/3"], ans: 0, exp: "4/5" }]
@@ -523,8 +584,8 @@
         topicHi: "यूपी बोर्ड कक्षा 10 विज्ञान + 5 साल के हल प्रश्न-पत्र",
         notes: [
           { title: "1. महत्वपूर्ण सूत्र व रासायनिक नाम", body: "• शुद्ध जल pH = 7 | POP: CaSO₄·½H₂O | दर्पण सूत्र: 1/f = 1/v + 1/u | ओम नियम: V = IR" },
-          { title: "📜 2026 & 2025 Solved Paper (UP Board Science)", body: "• Q (2026): निकट दृष्टि दोष (Myopia) का कारण व निवारण लिखिए।\n  हल: दूर की वस्तु स्पष्ट न दिखना; निवारण हेतु उचित फोकस दूरी का अवतल लेंस (Concave Lens) प्रयुक्त होता है।\n• Q (2025): बेकिंग सोडा बनाने की समीकरण लिखिए।\n  हल: Na₂CO₃ + H₂O + CO₂ → 2NaHCO₃ (सोडियम बाइकार्बोनेट)।" },
-          { title: "📜 2024, 2023 & 2022 Solved Papers (UP Board Science)", body: "• Q (2024/2022): 20 सेमी फोकस दूरी के उत्तल लेंस से 30 सेमी दूर रखी वस्तु का प्रतिबिंब कहाँ बनेगा?\n  हल: 1/v - 1/(-30) = 1/20 => 1/v = 1/60 => v = +60 सेमी (वास्तविक व उल्टा)।" }
+          { title: "2026 & 2025 Solved Paper (UP Board Science)", body: "• Q (2026): निकट दृष्टि दोष (Myopia) का कारण व निवारण लिखिए।\n  हल: दूर की वस्तु स्पष्ट न दिखना; निवारण हेतु उचित फोकस दूरी का अवतल लेंस (Concave Lens) प्रयुक्त होता है।\n• Q (2025): बेकिंग सोडा बनाने की समीकरण लिखिए।\n  हल: Na₂CO₃ + H₂O + CO₂ → 2NaHCO₃ (सोडियम बाइकार्बोनेट)।" },
+          { title: "2024, 2023 & 2022 Solved Papers (UP Board Science)", body: "• Q (2024/2022): 20 सेमी फोकस दूरी के उत्तल लेंस से 30 सेमी दूर रखी वस्तु का प्रतिबिंब कहाँ बनेगा?\n  हल: 1/v - 1/(-30) = 1/20 => 1/v = 1/60 => v = +60 सेमी (वास्तविक व उल्टा)।" }
         ],
         flashcards: [{ front: "प्लास्टर ऑफ पेरिस का सूत्र?", back: "CaSO₄·½H₂O" }],
         quiz: [{ q: "शुद्ध जल का pH मान?", options: ["0", "5", "7", "14"], ans: 2, exp: "7" }]
@@ -532,14 +593,14 @@
       sst_10: {
         topic: "Class 10 SST + 5-Year Solved Papers",
         topicHi: "कक्षा 10 सामाजिक विज्ञान + 5 साल के हल प्रश्न-पत्र",
-        notes: [{ title: "📜 2022–2026 Solved Questions (UP Board SST)", body: "• असहयोग आंदोलन (1920): 5 फरवरी 1922 को चौरी-चौरा कांड के कारण गांधीजी ने वापस लिया।\n• जलियाँवाला बाग हत्याकांड: 13 अप्रैल 1919 (अमृतसर) | भारत छोड़ो आंदोलन: अगस्त 1942 | सबसे उपजाऊ मिट्टी: जलोढ़ मिट्टी।" }],
+        notes: [{ title: "2022–2026 Solved Questions (UP Board SST)", body: "• असहयोग आंदोलन (1920): 5 फरवरी 1922 को चौरी-चौरा कांड के कारण गांधीजी ने वापस लिया।\n• जलियाँवाला बाग हत्याकांड: 13 अप्रैल 1919 (अमृतसर) | भारत छोड़ो आंदोलन: अगस्त 1942 | सबसे उपजाऊ मिट्टी: जलोढ़ मिट्टी।" }],
         flashcards: [{ front: "जलियाँवाला बाग हत्याकांड कब हुआ?", back: "13 अप्रैल 1919" }],
         quiz: [{ q: "भारत छोड़ो आंदोलन कब शुरू हुआ?", options: ["1920", "1930", "1942"], ans: 2, exp: "1942" }]
       },
       english_10: {
         topic: "Class 10 English + 5-Year Grammar Solutions",
         topicHi: "कक्षा 10 अंग्रेज़ी + 5 साल के हल प्रश्न",
-        notes: [{ title: "📜 2022–2026 Solved Grammar (UP Board English)", body: "• Direct (2026): The teacher said to the boys, \"Work hard.\"\n  Indirect: The teacher advised the boys to work hard.\n• Active (2025): Who taught you English?\n  Passive: By whom were you taught English?" }],
+        notes: [{ title: "2022–2026 Solved Grammar (UP Board English)", body: "• Direct (2026): The teacher said to the boys, \"Work hard.\"\n  Indirect: The teacher advised the boys to work hard.\n• Active (2025): Who taught you English?\n  Passive: By whom were you taught English?" }],
         flashcards: [{ front: "'Tomorrow' in Indirect Speech?", back: "The next day" }],
         quiz: [{ q: "Ram said, \"I play football.\"", options: ["Ram said that he played football.", "Ram said he play."], ans: 0, exp: "Simple Past" }]
       },
@@ -549,8 +610,8 @@
         topicHi: "कक्षा 12 भौतिक विज्ञान (अध्याय 1–8) + 5 साल के हल प्रश्न-पत्र",
         notes: [
           { title: "1. प्रमुख सूत्र (70 लिखित + 30 प्रयोगात्मक)", body: "• कूलॉम बल: F = (1/4πε₀)(q₁q₂/r²) | गॉस प्रमेय: Φ = q/ε₀ | डी-ब्रोग्ली: λ = h/mv\n• ओम का नियम: V = IR | बायो-सेवर्ट: dB = (μ₀/4π)(I dl sinθ / r²) | अनुनाद आवृत्ति: fr = 1 / [2π√(LC)]" },
-          { title: "📜 2026 & 2025 Solved Paper (UP Board Class 12 Physics)", body: "• Q (2026): अनंत विस्तार की समतल आवेशित चादर के निकट वैद्युत क्षेत्र की तीव्रता?\n  हल: गॉस प्रमेय से E = σ / (2ε₀)।\n• Q (2025): व्हीटस्टोन सेतु के संतुलन की शर्त व ट्रांसफॉर्मर का सिद्धांत लिखिए।\n  हल: संतुलन शर्त P/Q = R/S; ट्रांसफॉर्मर अन्योन्य प्रेरण (Mutual Induction) पर कार्य करता है।" },
-          { title: "📜 2024, 2023 & 2022 Solved Papers (UP Board Physics)", body: "• Q (2024/2023): धारावाही वृत्ताकार कुंडली के केंद्र पर चुंबकीय क्षेत्र: B = μ₀NI / (2r)।\n• बोर की स्थायी कक्षा में इलेक्ट्रॉन का कोणीय संवेग: mvr = nh / (2π)।" }
+          { title: "2026 & 2025 Solved Paper (UP Board Class 12 Physics)", body: "• Q (2026): अनंत विस्तार की समतल आवेशित चादर के निकट वैद्युत क्षेत्र की तीव्रता?\n  हल: गॉस प्रमेय से E = σ / (2ε₀)।\n• Q (2025): व्हीटस्टोन सेतु के संतुलन की शर्त व ट्रांसफॉर्मर का सिद्धांत लिखिए।\n  हल: संतुलन शर्त P/Q = R/S; ट्रांसफॉर्मर अन्योन्य प्रेरण (Mutual Induction) पर कार्य करता है।" },
+          { title: "2024, 2023 & 2022 Solved Papers (UP Board Physics)", body: "• Q (2024/2023): धारावाही वृत्ताकार कुंडली के केंद्र पर चुंबकीय क्षेत्र: B = μ₀NI / (2r)।\n• बोर की स्थायी कक्षा में इलेक्ट्रॉन का कोणीय संवेग: mvr = nh / (2π)।" }
         ],
         flashcards: [{ front: "डी-ब्रोग्ली तरंगदैर्ध्य सूत्र?", back: "λ = h / mv" }, { front: "व्हीटस्टोन सेतु संतुलन शर्त?", back: "P / Q = R / S" }],
         quiz: [{ q: "वैद्युत फ्लक्स (Φ) का SI मात्रक?", options: ["N·m²/C", "N/C", "फैरड"], ans: 0, exp: "N·m²/C" }, { q: "ट्रांसफॉर्मर किस सिद्धांत पर कार्य करता है?", options: ["स्वप्रेरण", "अन्योन्य प्रेरण", "प्रकाश वैद्युत प्रभाव"], ans: 1, exp: "अन्योन्य प्रेरण (Mutual Induction)" }]
@@ -587,14 +648,14 @@
       maths_12: {
         topic: "Class 12 Maths + 5-Year Solved Papers (2022–2026)",
         topicHi: "कक्षा 12 गणित + 5 साल के हल प्रश्न-पत्र",
-        notes: [{ title: "📜 2022–2026 Solved Questions (UP Board Maths 12)", body: "• सूत्र: d/dx(xⁿ) = n·xⁿ⁻¹ | ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C | A⁻¹ = adj(A)/|A|\n• Q (2025): समाकलन ∫₀^(π/2) [√sin x / (√sin x + √cos x)] dx का मान ज्ञात कीजिए।\n  हल: गुणधर्म ∫₀ᵃ f(x)dx = ∫₀ᵃ f(a-x)dx लगाने पर 2I = π/2 => I = π/4." }],
+        notes: [{ title: "2022–2026 Solved Questions (UP Board Maths 12)", body: "• सूत्र: d/dx(xⁿ) = n·xⁿ⁻¹ | ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C | A⁻¹ = adj(A)/|A|\n• Q (2025): समाकलन ∫₀^(π/2) [√sin x / (√sin x + √cos x)] dx का मान ज्ञात कीजिए।\n  हल: गुणधर्म ∫₀ᵃ f(x)dx = ∫₀ᵃ f(a-x)dx लगाने पर 2I = π/2 => I = π/4." }],
         flashcards: [{ front: "आव्यूह A के व्युत्क्रम का सूत्र?", back: "A⁻¹ = adj(A) / |A|" }],
         quiz: [{ q: "sin(2x) का अवकलन क्या होगा?", options: ["cos(2x)", "2 cos(2x)", "-2 cos(2x)"], ans: 1, exp: "2 cos(2x)" }]
       },
       biology: {
         topic: "Class 12 Biology + 5-Year Solved Papers (2022–2026)",
         topicHi: "कक्षा 12 जीव विज्ञान + 5 साल के हल प्रश्न-पत्र",
-        notes: [{ title: "📜 2022–2026 Solved Questions (UP Board Biology)", body: "• DNA का द्विकुंडलित मॉडल वॉटसन एवं क्रिक ने दिया; प्रतिबंधन एंडोन्यूक्लिएज को 'आणविक कैंची' कहते हैं।\n• Q (2025): द्विनिषेचन (Double Fertilization) क्या है? हल: सत्य निषेचन + त्रिसंलयन (आवृतबीजी पौधों में)।" }],
+        notes: [{ title: "2022–2026 Solved Questions (UP Board Biology)", body: "• DNA का द्विकुंडलित मॉडल वॉटसन एवं क्रिक ने दिया; प्रतिबंधन एंडोन्यूक्लिएज को 'आणविक कैंची' कहते हैं।\n• Q (2025): द्विनिषेचन (Double Fertilization) क्या है? हल: सत्य निषेचन + त्रिसंलयन (आवृतबीजी पौधों में)।" }],
         flashcards: [{ front: "'आणविक कैंची' किस एंजाइम को कहते हैं?", back: "प्रतिबंधन एंडोन्यूक्लिएज" }],
         quiz: [{ q: "DNA में एडेनीन (A) किससे जुड़ता है?", options: ["ग्वानीन", "साइटोसीन", "थायमीन (T)"], ans: 2, exp: "A=T" }]
       },
@@ -617,7 +678,6 @@
       { id: 106, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 6: वैद्युतचुम्बकीय प्रेरण (Notes)", url: "https://drive.google.com/file/d/1Cf71gKJjxM85kbOyiorc40piEGdK7T-c/view?usp=sharing", date: "06/12/2026" },
       { id: 107, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 7: प्रत्यावर्ती धारा (Notes)", url: "https://drive.google.com/file/d/1fvbyqxFhSr5CvffiYKKUl1TpLBNISHvV/view?usp=sharing", date: "06/12/2026" },
       { id: 108, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 8 Notes (Hindi)", url: "https://drive.google.com/file/d/1R4a29NMp2sqxcndrQW7e7jwqXewjV7oD/view?usp=sharing", date: "06/12/2026" },
-
       { id: 201, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 1: विलयन (Solutions)", url: "https://drive.google.com/file/d/1ZEo1r-ZU0D7uF1U8IgjptRc4JqCLAuLj/view?usp=sharing", date: "06/12/2026" },
       { id: 202, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 2: वैद्युतरसायन (Electrochemistry)", url: "https://drive.google.com/file/d/1UhthBMKAUTMNumQQ1t27MoFaCIFjL86e/view?usp=sharing", date: "06/12/2026" },
       { id: 203, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 3: रासायनिक बलगतिकी (Chemical Kinetics)", url: "https://drive.google.com/file/d/1Tmw5LSbnkHICI38H0hbQFeJCV2zfIGjz/view?usp=sharing", date: "06/12/2026" },
@@ -644,7 +704,7 @@
     let state = {
       lang: 'en', stage: 'pre', grade: 'Nursery', stream: 'Science', subject: null, module: 'notes', fcIdx: 0, fcFlipped: false, qIdx: 0, qScore: 0, qAns: null, kidsStars: 0, ttClass: '10',
       driveLinks: loadDriveLinks(),
-      feedbacks: JSON.parse(localStorage.getItem('vidyasetu_feedbacks')) || [{ id: 1, name: "Aarav Sharma", grade: "Class 10", rating: "⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)", msg: "UP Board 10th के सूत्र और 5-Year Solved Papers बहुत उपयोगी हैं!", date: "2026" }],
+      feedbacks: JSON.parse(localStorage.getItem('vidyasetu_feedbacks')) || [{ id: 1, name: "Aarav Sharma", grade: "Class 10", rating: "5/5 - बहुत बढ़िया", msg: "UP Board 10th के सूत्र और 5-Year Solved Papers बहुत उपयोगी हैं!", date: "2026" }],
       stats: JSON.parse(localStorage.getItem('vidyasetu_stats')) || { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 50 }
     };
 
@@ -681,7 +741,7 @@
       if (banner) {
         banner.style.background = '#d1fae5';
         banner.style.color = '#065f46';
-        banner.innerHTML = '✅ Audio Active! Ab kisi bhi Poem par "Listen Poem / कविता सुनें" dabayein';
+        banner.innerHTML = 'Audio Active! Ab kisi bhi Poem par "Listen Poem / कविता सुनें" dabayein';
       }
       playSingleLine("Welcome to VidyaSetu Smart School", "en");
     }
@@ -812,13 +872,13 @@
 
     function toggleDrawer(open) { document.getElementById('sideDrawer').classList.toggle('hidden', !open); document.getElementById('drawerBackdrop').classList.toggle('hidden', !open); }
     function openAdminPanel() {
-      const pin = prompt("🔐 Enter Admin PIN:");
+      const pin = prompt("Enter Admin PIN:");
       if (pin === ADMIN_PIN) {
         const gradeSelect = document.getElementById('adminGrade');
         populateAdminSubjects(gradeSelect ? gradeSelect.value : 'ALL');
         switchView('admin');
         renderAdminLinks();
-      } else if (pin !== null) alert("❌ Wrong PIN!");
+      } else if (pin !== null) alert("Wrong PIN!");
     }
     function handleAdminDriveAdd() {
       const grade = document.getElementById('adminGrade').value;
@@ -833,13 +893,13 @@
       localStorage.setItem('vidyasetu_drive_links', JSON.stringify(state.driveLinks));
       document.getElementById('adminTitle').value = '';
       document.getElementById('adminDriveLink').value = '';
-      document.getElementById('adminMsg').textContent = "✅ Attached to VidyaSetu App!";
+      document.getElementById('adminMsg').textContent = "Attached to VidyaSetu App!";
       renderAdminLinks();
     }
     function deleteAdminLink(id) { state.driveLinks = state.driveLinks.filter(f => f.id !== id); localStorage.setItem('vidyasetu_drive_links', JSON.stringify(state.driveLinks)); renderAdminLinks(); }
     function renderAdminLinks() {
       const box = document.getElementById('adminUploadedList');
-      box.innerHTML = state.driveLinks.length ? state.driveLinks.map(f => `<div class="note-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div class="note-title">${f.mediaType === 'photo' ? '🖼️' : '📕'} ${f.title}</div><div class="section-sub">Class: <b>${f.grade}</b> • Subject: <b>${f.subjectId || 'ALL'}</b> • ${f.mediaType === 'photo' ? 'Photo' : 'PDF'} • ${f.date}</div></div><div style="display:flex;gap:6px;"><a href="${f.url}" target="_blank" class="btn">🔗 Open</a><button class="btn" style="color:#ef4444;" onclick="deleteAdminLink(${f.id})">🗑️ Delete</button></div></div>`).join('') : `<div class="section-sub">No Google Drive PDFs or photos attached yet.</div>`;
+      box.innerHTML = state.driveLinks.length ? state.driveLinks.map(f => `<div class="note-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div class="note-title">${f.title}</div><div class="section-sub">Class: <b>${f.grade}</b> • Subject: <b>${f.subjectId || 'ALL'}</b> • ${f.mediaType === 'photo' ? 'Photo' : 'PDF'} • ${f.date}</div></div><div style="display:flex;gap:6px;"><a href="${f.url}" target="_blank" class="btn">Open</a><button class="btn" style="color:#ef4444;" onclick="deleteAdminLink(${f.id})">Delete</button></div></div>`).join('') : `<div class="section-sub">No Google Drive PDFs or photos attached yet.</div>`;
     }
     function submitFeedback(sendWA) {
       const name = document.getElementById('fbName').value.trim(), grade = document.getElementById('fbClass').value, rating = document.getElementById('fbRating').value, msg = document.getElementById('fbMessage').value.trim();
@@ -847,21 +907,21 @@
       state.feedbacks.unshift({ id: Date.now(), name, grade, rating, msg, date: new Date().toLocaleDateString() });
       localStorage.setItem('vidyasetu_feedbacks', JSON.stringify(state.feedbacks));
       document.getElementById('fbName').value = ''; document.getElementById('fbMessage').value = '';
-      document.getElementById('fbStatusMsg').textContent = "✅ धन्यवाद! आपका Feedback सेव हो गया है।"; renderFeedbackList();
-      if (sendWA) window.open("https://wa.me/?text=" + encodeURIComponent(`🎓 *VidyaSetu Feedback*\n👤 ${name} (${grade})\n⭐ ${rating}\n💬 ${msg}\n🌐 ${APP_URL}`), "_blank");
+      document.getElementById('fbStatusMsg').textContent = "धन्यवाद! आपका Feedback सेव हो गया है।"; renderFeedbackList();
+      if (sendWA) window.open("https://wa.me/?text=" + encodeURIComponent(`VidyaSetu Feedback\nName: ${name} (${grade})\nRating: ${rating}\nMessage: ${msg}\nURL: ${APP_URL}`), "_blank");
     }
     function renderFeedbackList() {
       const box = document.getElementById('feedbackListContainer');
-      if (box) box.innerHTML = state.feedbacks.map(f => `<div class="note-box"><div class="note-top"><div class="note-title">👤 ${f.name} (${f.grade})</div><span style="font-size:12px;font-weight:700;color:#d97706;">${f.rating}</span></div><div class="note-text">${f.msg}</div></div>`).join('');
+      if (box) box.innerHTML = state.feedbacks.map(f => `<div class="note-box"><div class="note-top"><div class="note-title">${f.name} (${f.grade})</div><span style="font-size:12px;font-weight:700;color:#d97706;">${f.rating}</span></div><div class="note-text">${f.msg}</div></div>`).join('');
     }
     function shareApp() {
-      const t = `🎓 VidyaSetu - KG to 12th Smart School (CEO: Kanhaiya Tiwari)\n${APP_URL}`;
+      const t = `VidyaSetu - KG to 12th Smart School (CEO: Kanhaiya Tiwari)\n${APP_URL}`;
       if (navigator.share) navigator.share({ title: "VidyaSetu", text: t, url: APP_URL }).catch(() => {});
       else window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank");
     }
     function toggleLanguage() {
       state.lang = state.lang === 'en' ? 'hi' : 'en';
-      const btn = document.getElementById('langToggleBtn'); btn.classList.toggle('hi-active', state.lang === 'hi'); btn.textContent = state.lang === 'hi' ? '🌐 English' : '🌐 हिंदी / EN';
+      const btn = document.getElementById('langToggleBtn'); btn.classList.toggle('hi-active', state.lang === 'hi'); btn.textContent = state.lang === 'hi' ? 'English' : 'हिंदी / EN';
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[state.lang][k]) el.textContent = i18n[state.lang][k]; });
       renderStages(); renderGrades(); const list = getSubjects(); renderSubjects(list); if (state.subject) selectSubject(list.find(s => s.id === state.subject.id) || list[0]);
     }
@@ -908,28 +968,28 @@
       return `
         <div style="margin-bottom:18px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <div class="section-title">🎵 4 Talking English Poems</div>
-            <button class="btn" onclick="stopSpeech()">⏹️ Stop / रोकें</button>
+            <div class="section-title">4 Talking English Poems</div>
+            <button class="btn" onclick="stopSpeech()">Stop / रोकें</button>
           </div>
           <div class="poem-grid">
             ${kgPoems.english.map((p, i) => `
               <div class="poem-card">
                 <div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div>
-                <button class="speak-pill" onclick="speakPoem('en', ${i})">🔊 Listen Poem</button>
+                <button class="speak-pill" onclick="speakPoem('en', ${i})">Listen Poem</button>
               </div>
             `).join('')}
           </div>
         </div>
         <div style="margin-bottom:18px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <div class="section-title">🎶 4 बोलती हिंदी कविताएँ</div>
-            <button class="btn" onclick="stopSpeech()">⏹️ बंद करें</button>
+            <div class="section-title">4 बोलती हिंदी कविताएँ</div>
+            <button class="btn" onclick="stopSpeech()">बंद करें</button>
           </div>
           <div class="poem-grid">
             ${kgPoems.hindi.map((p, i) => `
               <div class="poem-card hindi">
                 <div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div>
-                <button class="speak-pill" style="background:#d1fae5;color:#065f46;border-color:#6ee7b7;" onclick="speakPoem('hi', ${i})">🔊 कविता सुनें</button>
+                <button class="speak-pill" style="background:#d1fae5;color:#065f46;border-color:#6ee7b7;" onclick="speakPoem('hi', ${i})">कविता सुनें</button>
               </div>
             `).join('')}
           </div>
@@ -940,9 +1000,20 @@
       ['notes', 'files', 'flashcards', 'quiz', 'kids'].forEach(m => { const el = document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1)); if (el) el.classList.toggle('active', m === mod); });
       const box = document.getElementById('moduleContent'), data = getData(state.subject);
       if (mod === 'notes') {
-        const copyTxt = state.lang === 'hi' ? '📋 कॉपी करें' : '📋 Copy';
+        const copyTxt = state.lang === 'hi' ? 'कॉपी करें' : 'Copy';
         const poemsBlock = (state.subject && state.subject.id === 'rhymes') ? renderPoemsHTML() : '';
-        box.innerHTML = poemsBlock + data.notes.map(n => `<div class="note-box"><div class="note-top"><div class="note-title">${n.title}</div><button class="copy-btn" onclick="navigator.clipboard.writeText(\`${n.title}: ${n.body.replace(/`/g, '')}\`)">${copyTxt}</button></div><div class="note-text">${n.body}</div></div>`).join('');
+        const notesToRender = (state.subject && state.subject.id === 'alphabets') ? data.notes.slice(1) : data.notes;
+        const azBlock = (state.subject && state.subject.id === 'alphabets') ? renderAzCardsHTML() : '';
+
+        box.innerHTML = poemsBlock + azBlock + notesToRender.map(n => `
+          <div class="note-box">
+            <div class="note-top">
+              <div class="note-title">${n.title}</div>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText(\`${n.title}: ${n.body.replace(/`/g, '')}\`)">${copyTxt}</button>
+            </div>
+            <div class="note-text">${n.body}</div>
+          </div>
+        `).join('');
       } else if (mod === 'files') {
         const currentSubId = state.subject ? state.subject.id : null;
         const matching = state.driveLinks.filter(f => {
@@ -952,23 +1023,23 @@
         });
         box.innerHTML = matching.length ? matching.map(f => {
           const isPhoto = f.mediaType === 'photo';
-          return `<div class="note-box"><div class="note-top"><div><div class="note-title">${isPhoto ? '🖼️' : '📕'} ${f.title}</div><div class="section-sub">Google Drive ${isPhoto ? 'Photo' : 'PDF'} • ${f.date}</div></div><a href="${f.url}" target="_blank" class="btn btn-primary">${isPhoto ? '🖼️ Open Photo' : '📖 Open PDF'}</a></div></div>`;
-        }).join('') : `<div style="text-align:center;padding:24px;"><div style="font-size:32px;margin-bottom:8px;">📂</div><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के इस विषय के लिए कोई Google Drive PDF या Photo नहीं जोड़ी गई है।</div><div class="section-sub" style="margin-top:6px;">Admin Menu (☰) से Google Drive PDF या Photo लिंक जोड़ें।</div></div>`;
+          return `<div class="note-box"><div class="note-top"><div><div class="note-title">${f.title}</div><div class="section-sub">Google Drive ${isPhoto ? 'Photo' : 'PDF'} • ${f.date}</div></div><a href="${f.url}" target="_blank" class="btn btn-primary">${isPhoto ? 'Open Photo' : 'Open PDF'}</a></div></div>`;
+        }).join('') : `<div style="text-align:center;padding:24px;"><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के इस विषय के लिए कोई Google Drive PDF या Photo नहीं जोड़ी गई है।</div><div class="section-sub" style="margin-top:6px;">Admin Menu (☰) से Google Drive PDF या Photo लिंक जोड़ें।</div></div>`;
       } else if (mod === 'flashcards') {
         const c = data.flashcards[state.fcIdx];
         box.innerHTML = `<div class="fc-wrap"><div class="section-sub">Card ${state.fcIdx + 1} / ${data.flashcards.length}</div><div class="fc-card ${state.fcFlipped ? 'flipped' : ''}" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')"><div class="fc-tag">${state.fcFlipped ? 'Answer' : 'Question'}</div><div class="fc-text">${state.fcFlipped ? c.back : c.front}</div></div><div class="btn-row"><button class="btn" onclick="state.fcIdx=(state.fcIdx-1+${data.flashcards.length})%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">← Prev</button><button class="btn btn-primary" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')">Flip</button><button class="btn" onclick="state.fcIdx=(state.fcIdx+1)%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">Next →</button></div></div>`;
       } else if (mod === 'quiz') {
-        if (state.qIdx >= data.quiz.length) { box.innerHTML = `<div style="text-align:center;padding:20px;"><h3>🎉 Quiz Completed!</h3><p style="margin:10px 0;">Score: <b>${state.qScore}/${data.quiz.length}</b></p><button class="btn btn-primary" onclick="state.qIdx=0;state.qScore=0;state.qAns=null;switchModule('quiz')">Restart</button></div>`; return; }
+        if (state.qIdx >= data.quiz.length) { box.innerHTML = `<div style="text-align:center;padding:20px;"><h3>Quiz Completed!</h3><p style="margin:10px 0;">Score: <b>${state.qScore}/${data.quiz.length}</b></p><button class="btn btn-primary" onclick="state.qIdx=0;state.qScore=0;state.qAns=null;switchModule('quiz')">Restart</button></div>`; return; }
         const q = data.quiz[state.qIdx];
-        box.innerHTML = `<div class="quiz-wrap"><div class="section-sub">Q ${state.qIdx + 1}/${data.quiz.length} • Score: ${state.qScore}</div><div class="q-text">${q.q}</div>${q.options.map((o, i) => `<button class="opt-btn ${state.qAns !== null ? (i === q.ans ? 'correct' : (i === state.qAns ? 'wrong' : '')) : ''}" onclick="ansQuiz(${i})"><span>${o}</span><span>${state.qAns !== null && i === q.ans ? '✅' : ''}</span></button>`).join('')}${state.qAns !== null ? `<div class="exp-box">💡 ${q.exp}</div><div style="text-align:right;margin-top:12px;"><button class="btn btn-primary" onclick="nextQ()">Next →</button></div>` : ''}</div>`;
+        box.innerHTML = `<div class="quiz-wrap"><div class="section-sub">Q ${state.qIdx + 1}/${data.quiz.length} • Score: ${state.qScore}</div><div class="q-text">${q.q}</div>${q.options.map((o, i) => `<button class="opt-btn ${state.qAns !== null ? (i === q.ans ? 'correct' : (i === state.qAns ? 'wrong' : '')) : ''}" onclick="ansQuiz(${i})"><span>${o}</span><span>${state.qAns !== null && i === q.ans ? 'OK' : ''}</span></button>`).join('')}${state.qAns !== null ? `<div class="exp-box">${q.exp}</div><div style="text-align:right;margin-top:12px;"><button class="btn btn-primary" onclick="nextQ()">Next →</button></div>` : ''}</div>`;
       } else if (mod === 'kids') {
-        if (state.subject && state.subject.id === 'rhymes') { box.innerHTML = `<div><div style="font-weight:800;margin-bottom:12px;">🎵 Tap "Listen Poem" to Hear! (Stars: ⭐ ${state.kidsStars})</div>${renderPoemsHTML()}</div>`; }
+        if (state.subject && state.subject.id === 'rhymes') { box.innerHTML = `<div><div style="font-weight:800;margin-bottom:12px;">Tap "Listen Poem" to Hear! (Stars: ${state.kidsStars})</div>${renderPoemsHTML()}</div>`; }
         else if (state.subject && state.subject.id === 'numbers') {
-          const nums = [{ l: '1', w: 'One (एक)', e: '1️⃣' }, { l: '2', w: 'Two (दो)', e: '2️⃣' }, { l: '3', w: 'Three (तीन)', e: '3️⃣' }, { l: '4', w: 'Four (चार)', e: '4️⃣' }, { l: '5', w: 'Five (पाँच)', e: '5️⃣' }, { l: '6', w: 'Six (छह)', e: '6️⃣' }, { l: '7', w: 'Seven (सात)', e: '7️⃣' }, { l: '8', w: 'Eight (आठ)', e: '8️⃣' }, { l: '9', w: 'Nine (नौ)', e: '9️⃣' }, { l: '10', w: 'Ten (दस)', e: '🔟' }, { l: '11', w: 'Eleven', e: '🔢' }, { l: '12', w: 'Twelve', e: '🔢' }, { l: '13', w: 'Thirteen', e: '🔢' }, { l: '14', w: 'Fourteen', e: '🔢' }, { l: '15', w: 'Fifteen', e: '🔢' }, { l: '16', w: 'Sixteen', e: '🔢' }, { l: '17', w: 'Seventeen', e: '🔢' }, { l: '18', w: 'Eighteen', e: '🔢' }, { l: '19', w: 'Nineteen', e: '🔢' }, { l: '20', w: 'Twenty', e: '🎯' }];
-          box.innerHTML = `<div><div style="font-weight:800;">🔊 Tap any Number 1–20! (Stars: ⭐ ${state.kidsStars})</div><div class="kids-grid">${nums.map(p => `<button class="phonic-btn" onclick="speakNum('${p.l}','${p.w.split(' ')[0]}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}</div></div>`;
+          const nums = [{ l: '1', w: 'One (एक)', e: '1' }, { l: '2', w: 'Two (दो)', e: '2' }, { l: '3', w: 'Three (तीन)', e: '3' }, { l: '4', w: 'Four (चार)', e: '4' }, { l: '5', w: 'Five (पाँच)', e: '5' }, { l: '6', w: 'Six (छह)', e: '6' }, { l: '7', w: 'Seven (सात)', e: '7' }, { l: '8', w: 'Eight (आठ)', e: '8' }, { l: '9', w: 'Nine (नौ)', e: '9' }, { l: '10', w: 'Ten (दस)', e: '10' }, { l: '11', w: 'Eleven', e: '11' }, { l: '12', w: 'Twelve', e: '12' }, { l: '13', w: 'Thirteen', e: '13' }, { l: '14', w: 'Fourteen', e: '14' }, { l: '15', w: 'Fifteen', e: '15' }, { l: '16', w: 'Sixteen', e: '16' }, { l: '17', w: 'Seventeen', e: '17' }, { l: '18', w: 'Eighteen', e: '18' }, { l: '19', w: 'Nineteen', e: '19' }, { l: '20', w: 'Twenty', e: '20' }];
+          box.innerHTML = `<div><div style="font-weight:800;">Tap any Number 1–20! (Stars: ${state.kidsStars})</div><div class="kids-grid">${nums.map(p => `<button class="phonic-btn" onclick="speakNum('${p.l}','${p.w.split(' ')[0]}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}</div></div>`;
         } else {
-          const items = [{ l: 'A', w: 'Apple (सेब)', e: '🍎' }, { l: 'B', w: 'Ball (गेंद)', e: '⚽' }, { l: 'C', w: 'Cat (बिल्ली)', e: '🐱' }, { l: 'D', w: 'Dog (कुत्ता)', e: '🐶' }, { l: 'E', w: 'Elephant (हाथी)', e: '🐘' }, { l: 'F', w: 'Fish (मछली)', e: '🐠' }, { l: 'G', w: 'Grapes (अंगूर)', e: '🍇' }, { l: 'H', w: 'House (घर)', e: '🏠' }, { l: 'I', w: 'Ice Cream', e: '🍦' }, { l: 'J', w: 'Joker (जोकर)', e: '🃏' }, { l: 'K', w: 'Kite (पतंग)', e: '🪁' }, { l: 'L', w: 'Lion (शेर)', e: '🦁' }, { l: 'M', w: 'Monkey (बंदर)', e: '🐒' }, { l: 'N', w: 'Nest (घोंसला)', e: '🪺' }, { l: 'O', w: 'Orange (संतरा)', e: '🍊' }, { l: 'P', w: 'Peacock (मोर)', e: '🦚' }, { l: 'Q', w: 'Queen (रानी)', e: '👑' }, { l: 'R', w: 'Rabbit (खरगोश)', e: '🐇' }, { l: 'S', w: 'Sun (सूरज)', e: '☀️' }, { l: 'T', w: 'Tiger (बाघ)', e: '🐅' }, { l: 'U', w: 'Umbrella (छाता)', e: '☂️' }, { l: 'V', w: 'Van (वैन)', e: '🚐' }, { l: 'W', w: 'Watch (घड़ी)', e: '⌚' }, { l: 'X', w: 'Xmas Tree', e: '🎄' }, { l: 'Y', w: 'Yak (याक)', e: '🐃' }, { l: 'Z', w: 'Zebra (ज़ेबरा)', e: '🦓' }];
-          box.innerHTML = `<div><div style="font-weight:800;">🔊 Tap any Letter A–Z! (Stars: ⭐ ${state.kidsStars})</div><div class="kids-grid">${items.map(p => `<button class="phonic-btn" onclick="speak('${p.l}','${p.w.split(' ')[0]}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}</div></div>`;
+          const items = [{ l: 'A', w: 'Apple (सेब)', e: 'A' }, { l: 'B', w: 'Ball (गेंद)', e: 'B' }, { l: 'C', w: 'Cat (बिल्ली)', e: 'C' }, { l: 'D', w: 'Dog (कुत्ता)', e: 'D' }, { l: 'E', w: 'Elephant (हाथी)', e: 'E' }, { l: 'F', w: 'Fish (मछली)', e: 'F' }, { l: 'G', w: 'Grapes (अंगूर)', e: 'G' }, { l: 'H', w: 'House (घर)', e: 'H' }, { l: 'I', w: 'Ice Cream', e: 'I' }, { l: 'J', w: 'Joker (जोकर)', e: 'J' }, { l: 'K', w: 'Kite (पतंग)', e: 'K' }, { l: 'L', w: 'Lion (शेर)', e: 'L' }, { l: 'M', w: 'Monkey (बंदर)', e: 'M' }, { l: 'N', w: 'Nest (घोंसला)', e: 'N' }, { l: 'O', w: 'Orange (संतरा)', e: 'O' }, { l: 'P', w: 'Peacock (मोर)', e: 'P' }, { l: 'Q', w: 'Queen (रानी)', e: 'Q' }, { l: 'R', w: 'Rabbit (खरगोश)', e: 'R' }, { l: 'S', w: 'Sun (सूरज)', e: 'S' }, { l: 'T', w: 'Tiger (बाघ)', e: 'T' }, { l: 'U', w: 'Umbrella (छाता)', e: 'U' }, { l: 'V', w: 'Van (वैन)', e: 'V' }, { l: 'W', w: 'Watch (घड़ी)', e: 'W' }, { l: 'X', w: 'Xmas Tree', e: 'X' }, { l: 'Y', w: 'Yak (याक)', e: 'Y' }, { l: 'Z', w: 'Zebra (ज़ेबरा)', e: 'Z' }];
+          box.innerHTML = `<div><div style="font-weight:800;">Tap any Letter A–Z! (Stars: ${state.kidsStars})</div><div class="kids-grid">${items.map(p => `<button class="phonic-btn" onclick="speak('${p.l}','${p.w.split(' ')[0]}')"><span class="phonic-emoji">${p.e}</span><span class="phonic-let">${p.l}</span><span class="phonic-word">${p.w}</span></button>`).join('')}</div></div>`;
         }
       }
     }
