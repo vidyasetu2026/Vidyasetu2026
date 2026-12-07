@@ -929,12 +929,128 @@
     }
 
     function playVoice(fullText, langCode) {
-      stopSpeech();
-      playChime(523.25);
-      const singleParagraph = fullText.replace(/\n+/g, ', ').trim();
-      playSingleLine(singleParagraph, langCode);
+     let speechTimer = null;
+    let keepAliveTimer = null;
+    let melodyTimers = [];
+    let audioCtxGlobal = null;
+
+    function getAudioCtx() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!audioCtxGlobal) {
+        audioCtxGlobal = new AudioCtx();
+      }
+      if (audioCtxGlobal.state === 'suspended') {
+        audioCtxGlobal.resume().catch(() => {});
+      }
+      return audioCtxGlobal;
     }
 
+    function playTone(freq, duration = 0.22, startDelay = 0, type = 'sine', volume = 0.35) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const startAt = ctx.currentTime + startDelay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startAt);
+
+        gain.gain.setValueAtTime(0.001, startAt);
+        gain.gain.linearRampToValueAtTime(volume, startAt + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, startAt + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startAt);
+        osc.stop(startAt + duration + 0.03);
+      } catch (e) {}
+    }
+
+    function playChime(freq = 523.25) {
+      playTone(freq, 0.22, 0, 'triangle', 0.35);
+    }
+
+    function playPoemTune() {
+      melodyTimers.forEach(id => clearTimeout(id));
+      melodyTimers = [];
+      const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25];
+      notes.forEach((n, idx) => {
+        const t = setTimeout(() => playTone(n, 0.24, 0, 'triangle', 0.3), idx * 260);
+        melodyTimers.push(t);
+      });
+    }
+
+    function stopSpeech() {
+      if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+      if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
+      melodyTimers.forEach(id => clearTimeout(id));
+      melodyTimers = [];
+      if (synth) {
+        try { synth.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakLineQueue(lines, idx, langCode) {
+      if (!synth || idx >= lines.length) {
+        if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
+        return;
+      }
+
+      const line = lines[idx].trim();
+      if (!line) {
+        speakLineQueue(lines, idx + 1, langCode);
+        return;
+      }
+
+      const voices = synth.getVoices ? synth.getVoices() : [];
+      const u = new SpeechSynthesisUtterance(line);
+      const targetPrefix = langCode === 'hi' ? 'hi' : 'en';
+      const matchedVoice =
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith(targetPrefix)) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().includes('in')) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+      if (matchedVoice) {
+        u.voice = matchedVoice;
+        u.lang = matchedVoice.lang;
+      } else {
+        u.lang = langCode === 'hi' ? 'hi-IN' : 'en-US';
+      }
+
+      u.rate = 0.88;
+      u.pitch = 1.05;
+      u.volume = 1.0;
+
+      u.onend = () => {
+        speechTimer = setTimeout(() => speakLineQueue(lines, idx + 1, langCode), 200);
+      };
+      u.onerror = () => {
+        speechTimer = setTimeout(() => speakLineQueue(lines, idx + 1, langCode), 200);
+      };
+
+      window._currentUtterance = u;
+      try {
+        synth.speak(u);
+        if (synth.paused) synth.resume();
+      } catch (e) {}
+    }
+
+    function playVoice(fullText, langCode) {
+      stopSpeech();
+      getAudioCtx();
+      playPoemTune();
+
+      if (!synth) return;
+
+      const lines = fullText.split(/\n+/).map(s => s.trim()).filter(Boolean);
+      speechTimer = setTimeout(() => {
+        speakLineQueue(lines, 0, langCode);
+        keepAliveTimer = setInterval(() => {
+          if (synth.speaking && synth.paused) synth.resume();
+        }, 2000);
+      }, 150);
+    }
     function normalizeDriveUrl(rawUrl) {
       const trimmed = rawUrl.trim();
       const idMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
