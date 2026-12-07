@@ -6,27 +6,28 @@
   <title>VidyaSetu - KG to 12th Smart Learning App</title>
   <meta name="theme-color" content="#4f46e5" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" type="image/png" href="logo.png?v=3" />
 
   <style>
     :root { --primary: #4f46e5; --primary-light: #eef2ff; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
     .hidden { display: none !important; }
-    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-    .header-inner { max-width: 1100px; margin: 0 auto; padding: 0 14px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .left-head { display: flex; align-items: center; gap: 10px; }
-    .menu-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; font-size: 18px; font-weight: 800; cursor: pointer; }
-    .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
-    .logo-box { width: 40px; height: 40px; border-radius: 11px; overflow: hidden; box-shadow: 0 4px 10px rgba(79,70,229,0.25); }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .header-inner { max-width: 1100px; margin: 0 auto; padding: 8px 12px; min-height: 64px; height: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .left-head { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .menu-btn { width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; font-size: 18px; font-weight: 800; cursor: pointer; }
+    .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; flex-shrink: 0; }
+    .logo-box { width: 42px; height: 42px; min-width: 42px; flex-shrink: 0; border-radius: 11px; overflow: hidden; background: #ffffff; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 8px rgba(79,70,229,0.18); }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .brand-title { font-weight: 800; font-size: 17px; line-height: 1.1; }
     .brand-sub { font-size: 10px; color: var(--muted); font-weight: 600; }
     .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .lang-btn, .share-btn, .tt-top-btn { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: #f1f5f9; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .lang-btn, .share-btn, .tt-top-btn { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: #f1f5f9; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .lang-btn.hi-active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
     .share-btn { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
     .tt-top-btn { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
-    .nav-group { display: flex; background: #f1f5f9; padding: 3px; border-radius: 11px; }
+    .nav-group { display: flex; background: #f1f5f9; padding: 3px; border-radius: 11px; flex-shrink: 0; }
     .nav-btn { padding: 6px 10px; border-radius: 8px; border: none; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
     .nav-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 50; }
@@ -150,7 +151,7 @@
       <div class="left-head">
         <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
         <div class="brand" onclick="switchView('learn')">
-          <div class="logo-box"><img src="logo.png?v=2" alt="VidyaSetu" style="width:40px; height:40px; object-fit:cover;"></div>
+          <div class="logo-box"><img src="logo.png?v=3" alt="VidyaSetu"></div>
           <div>
             <div class="brand-title">VidyaSetu</div>
             <div class="brand-sub" data-i18n="tagline">KG to 12th Smart School • CEO: Kanhaiya Tiwari</div>
