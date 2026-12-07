@@ -21,10 +21,11 @@
     .logo-box { width: 40px; height: 40px; border-radius: 11px; overflow: hidden; box-shadow: 0 4px 10px rgba(79,70,229,0.25); }
     .brand-title { font-weight: 800; font-size: 17px; line-height: 1.1; }
     .brand-sub { font-size: 10px; color: var(--muted); font-weight: 600; }
-    .controls { display: flex; align-items: center; gap: 6px; }
-    .lang-btn, .share-btn { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: #f1f5f9; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lang-btn, .share-btn, .tt-top-btn { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: #f1f5f9; font-size: 12px; font-weight: 700; cursor: pointer; }
     .lang-btn.hi-active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
     .share-btn { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .tt-top-btn { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
     .nav-group { display: flex; background: #f1f5f9; padding: 3px; border-radius: 11px; }
     .nav-btn { padding: 6px 10px; border-radius: 8px; border: none; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
     .nav-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
@@ -111,6 +112,12 @@
     @media(min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-val { font-size: 24px; font-weight: 800; margin: 4px 0; }
     .unlock-bar { background: #fef3c7; color: #78350f; padding: 10px 14px; border-radius: 12px; text-align: center; font-size: 13px; font-weight: 800; border: 1.5px solid #fcd34d; cursor: pointer; }
+    .tt-table-wrap { overflow-x: auto; margin-top: 10px; }
+    table.tt-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+    table.tt-table th, table.tt-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    table.tt-table th { background: #eef2ff; color: #1e1b4b; font-weight: 800; }
+    table.tt-table tr:nth-child(even) td { background: #f8fafc; }
+    .tt-switch-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -124,6 +131,7 @@
     <button class="drawer-item" onclick="selectStage('primary');switchView('learn');toggleDrawer(false)">🌱 Primary (कक्षा 1 – 5)</button>
     <button class="drawer-item" onclick="selectStage('middle');switchView('learn');toggleDrawer(false)">📐 Middle (कक्षा 6 – 8)</button>
     <button class="drawer-item" onclick="selectStage('senior');switchView('learn');toggleDrawer(false)">🎓 Secondary & Sr. (कक्षा 9 – 12)</button>
+    <button class="drawer-item" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="switchView('timetable');toggleDrawer(false)">📅 UP Board 2027 Time Table</button>
     <button class="drawer-item" onclick="switchView('progress');toggleDrawer(false)">🏆 Student Progress (प्रगति)</button>
     <button class="drawer-item" style="background:#fffbeb;color:#92400e;border-color:#fde68a;" onclick="switchView('feedback');toggleDrawer(false)">💬 Send Feedback (सुझाव दें)</button>
     <button class="drawer-item" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;" onclick="openAdminPanel();toggleDrawer(false)">🔐 Admin Drive PDF & Photo</button>
@@ -150,6 +158,7 @@
         </div>
       </div>
       <div class="controls">
+        <button class="tt-top-btn" onclick="switchView('timetable')">📅 Time Table</button>
         <button class="share-btn" onclick="shareApp()">📤 Share</button>
         <button id="langToggleBtn" class="lang-btn" onclick="toggleLanguage()">🌐 हिंदी / EN</button>
         <div class="nav-group">
@@ -210,8 +219,30 @@
       🎓 <b>VidyaSetu Smart School</b> • Founder & CEO: <b>Kanhaiya Tiwari</b><br/>
       <a href="https://vidyasetu2026.github.io/Vidyasetu2026/" target="_blank" style="color:#4f46e5;font-weight:700;text-decoration:none;">https://vidyasetu2026.github.io/Vidyasetu2026/</a> •
       <span>📺 @Vidyasetu2026-q8k</span> • <span>📸 vidya_setu2026</span><br/>
+      <button onclick="switchView('timetable')" style="background:none;border:none;color:#4f46e5;font-weight:800;cursor:pointer;text-decoration:underline;">📅 UP Board 2027 Time Table</button> •
       <button onclick="switchView('feedback')" style="background:none;border:none;color:#059669;font-weight:800;cursor:pointer;text-decoration:underline;">💬 Send Feedback / सुझाव दें</button>
     </footer>
+  </main>
+
+  <main id="viewTimetable" class="hidden">
+    <div class="card" style="background:linear-gradient(135deg,#1e1b4b,#4f46e5);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div style="font-size:20px;font-weight:800;">📅 UP Board Exam 2027 Time Table (कक्षा 10 व 12)</div>
+        <div style="font-size:13px;opacity:0.92;">5 फरवरी 2027 से 24 फरवरी 2027 • प्रथम पाली: 8:30–11:45 AM | द्वितीय पाली: 2:00–5:15 PM</div>
+      </div>
+      <button onclick="switchView('learn')" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">← Back to Study</button>
+    </div>
+
+    <div class="card">
+      <div class="tt-switch-row">
+        <button id="ttBtn10" class="grade-pill active" onclick="renderTimetable('10')">📘 Class 10 (High School)</button>
+        <button id="ttBtn12" class="grade-pill" onclick="renderTimetable('12')">📗 Class 12 (Intermediate)</button>
+      </div>
+      <div id="timetableContent"></div>
+      <div class="section-sub" style="margin-top:12px;">
+        * कृपया अपने विषय कोड और अंतिम पुष्टि के लिए आधिकारिक वेबसाइट <b>upmsp.edu.in</b> पर जारी स्कीम ज़रूर मिला लें। प्रयोगात्मक परीक्षाएँ जनवरी 2027 में प्रस्तावित हैं।
+      </div>
+    </div>
   </main>
 
   <main id="viewProgress" class="hidden">
@@ -314,6 +345,42 @@
         Arts: [{ id: 'history', name: 'History', nameHi: 'इतिहास (History)', icon: '🏺', color: 'c-amber' }, { id: 'polsci', name: 'Political Science', nameHi: 'राजनीति विज्ञान', icon: '⚖️', color: 'c-blue' }, { id: 'geography', name: 'Geography', nameHi: 'भूगोल (Geography)', icon: '🌐', color: 'c-green' }, { id: 'psychology', name: 'Psychology', nameHi: 'मनोविज्ञान (Psychology)', icon: '🧠', color: 'c-purple' }]
       }
     };
+
+    const upBoardTimetable2027 = {
+      '10': [
+        { date: '5 फरवरी 2027', day: 'शुक्रवार', s1: 'हिंदी, प्रारंभिक हिंदी', s2: '—' },
+        { date: '8 फरवरी 2027', day: 'सोमवार', s1: 'सामाजिक विज्ञान', s2: 'NCC' },
+        { date: '9 फरवरी 2027', day: 'मंगलवार', s1: '—', s2: 'मानव विज्ञान' },
+        { date: '10 फरवरी 2027', day: 'बुधवार', s1: 'अंग्रेज़ी', s2: 'व्यावसायिक विषय (इलेक्ट्रिशियन, हेल्थकेयर, ऑटोमोबाइल, IT/ITES, मोबाइल रिपेयर आदि)' },
+        { date: '12 फरवरी 2027', day: 'शुक्रवार', s1: 'गृह विज्ञान', s2: '—' },
+        { date: '13 फरवरी 2027', day: 'शनिवार', s1: 'गणित', s2: '—' },
+        { date: '15 फरवरी 2027', day: 'सोमवार', s1: 'संस्कृत', s2: 'अन्य क्षेत्रीय भाषाएँ' },
+        { date: '17 फरवरी 2027', day: 'बुधवार', s1: 'विज्ञान', s2: 'वाद्य संगीत' },
+        { date: '18 फरवरी 2027', day: 'गुरुवार', s1: 'कंप्यूटर', s2: 'सिलाई' },
+        { date: '19 फरवरी 2027', day: 'शुक्रवार', s1: 'वाणिज्य', s2: 'उर्दू' },
+        { date: '20 फरवरी 2027', day: 'शनिवार', s1: 'चित्रकला / रंजन कला', s2: 'रंजन कला' },
+        { date: '23 फरवरी 2027', day: 'मंगलवार', s1: 'गायन संगीत', s2: 'पाली, अरबी, फ़ारसी' },
+        { date: '24 फरवरी 2027', day: 'बुधवार', s1: 'कृषि', s2: '—' }
+      ],
+      '12': [
+        { date: '5 फरवरी 2027', day: 'शुक्रवार', s1: '—', s2: 'हिंदी, सामान्य हिंदी' },
+        { date: '8 फरवरी 2027', day: 'सोमवार', s1: 'व्यावसायिक वर्ग प्रथम प्रश्न-पत्र', s2: 'अंग्रेज़ी' },
+        { date: '9 फरवरी 2027', day: 'मंगलवार', s1: 'कृषि शस्य विज्ञान (भाग-1 / भाग-2)', s2: 'नागरिक शास्त्र' },
+        { date: '10 फरवरी 2027', day: 'बुधवार', s1: 'व्यावसायिक वर्ग द्वितीय प्रश्न-पत्र', s2: 'इतिहास' },
+        { date: '12 फरवरी 2027', day: 'शुक्रवार', s1: 'व्यावसायिक वर्ग तृतीय प्रश्न-पत्र', s2: 'जीव विज्ञान, गणित' },
+        { date: '13 फरवरी 2027', day: 'शनिवार', s1: 'कृषि वनस्पति / अर्थशास्त्र (कृषि भाग-2)', s2: 'अर्थशास्त्र' },
+        { date: '15 फरवरी 2027', day: 'सोमवार', s1: 'संगीत गायन / वादन / नृत्य', s2: 'रसायन विज्ञान, समाजशास्त्र' },
+        { date: '16 फरवरी 2027', day: 'मंगलवार', s1: 'कृषि भौतिकी / जंतु विज्ञान (कृषि भाग-2)', s2: 'भूगोल' },
+        { date: '17 फरवरी 2027', day: 'बुधवार', s1: 'व्यावसायिक वर्ग चतुर्थ प्रश्न-पत्र', s2: 'भौतिक विज्ञान, सैन्य विज्ञान' },
+        { date: '18 फरवरी 2027', day: 'गुरुवार', s1: 'कृषि अभियंत्रण / पशुपालन (कृषि भाग-2)', s2: 'चित्रकला (आलेखन / प्राविधिक), रंजन कला' },
+        { date: '19 फरवरी 2027', day: 'शुक्रवार', s1: 'व्यावसायिक वर्ग पाँचवाँ प्रश्न-पत्र', s2: 'मानव विज्ञान' },
+        { date: '20 फरवरी 2027', day: 'शनिवार', s1: 'उर्दू व अन्य भाषाएँ', s2: 'मनोविज्ञान, शिक्षाशास्त्र, तर्कशास्त्र' },
+        { date: '22 फरवरी 2027', day: 'सोमवार', s1: 'व्यावसायिक सामान्य आधार / कृषि गणित व रसायन', s2: 'बहीखाता तथा लेखाशास्त्र (वाणिज्य), गृह विज्ञान' },
+        { date: '23 फरवरी 2027', day: 'मंगलवार', s1: 'बहीखाता तथा लेखाशास्त्र (वाणिज्य), NCC', s2: 'पाली, अरबी, फ़ारसी' },
+        { date: '24 फरवरी 2027', day: 'बुधवार', s1: 'कंप्यूटर', s2: 'संस्कृत' }
+      ]
+    };
+
     const kgPoems = {
       english: [
         { title: "1. Twinkle, Twinkle, Little Star ⭐", text: "Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky." },
@@ -371,7 +438,6 @@
       sst_mid: { topic: "Class 6–8 SST", topicHi: "कक्षा 6–8 सामाजिक विज्ञान", notes: [{ title: "संविधान व 1857", body: "• संविधान 26 जनवरी 1950 को लागू हुआ। 1857 की क्रांति मेरठ से शुरू हुई।" }], flashcards: [{ front: "संविधान कब लागू हुआ?", back: "26 जनवरी 1950" }], quiz: [{ q: "1857 की क्रांति कहाँ से शुरू हुई?", options: ["दिल्ली", "मेरठ", "झाँसी"], ans: 1, exp: "मेरठ" }] },
       english_mid: { topic: "Class 6–8 English", topicHi: "कक्षा 6–8 अंग्रेज़ी", notes: [{ title: "Passive Voice", body: "• Passive में सदैव V3 लगती है (A song is sung by her)।" }], flashcards: [{ front: "Passive में Verb Form?", back: "V3" }], quiz: [{ q: "She sings a song.", options: ["A song is sung by her.", "A song was sung."], ans: 0, exp: "is/am/are + V3" }] },
 
-      /* ================= CLASS 10 + 5-YEAR PYQ (2022–2026) ================= */
       maths_10: {
         topic: "UP Board Class 10 Maths + 5-Year Solved Papers",
         topicHi: "यूपी बोर्ड कक्षा 10 गणित सूत्र + 5 साल के हल प्रश्न-पत्र",
@@ -409,7 +475,6 @@
         quiz: [{ q: "Ram said, \"I play football.\"", options: ["Ram said that he played football.", "Ram said he play."], ans: 0, exp: "Simple Past" }]
       },
 
-      /* ================= CLASS 12 + ALL CHAPTERS ================= */
       physics: {
         topic: "Class 12 Physics (Chapters 1–8) + 5-Year Solved Papers",
         topicHi: "कक्षा 12 भौतिक विज्ञान (अध्याय 1–8) + 5 साल के हल प्रश्न-पत्र",
@@ -508,7 +573,7 @@
     }
 
     let state = {
-      lang: 'en', stage: 'pre', grade: 'Nursery', stream: 'Science', subject: null, module: 'notes', fcIdx: 0, fcFlipped: false, qIdx: 0, qScore: 0, qAns: null, kidsStars: 0,
+      lang: 'en', stage: 'pre', grade: 'Nursery', stream: 'Science', subject: null, module: 'notes', fcIdx: 0, fcFlipped: false, qIdx: 0, qScore: 0, qAns: null, kidsStars: 0, ttClass: '10',
       driveLinks: loadDriveLinks(),
       feedbacks: JSON.parse(localStorage.getItem('vidyasetu_feedbacks')) || [{ id: 1, name: "Aarav Sharma", grade: "Class 10", rating: "⭐⭐⭐⭐⭐ (5/5 - बहुत बढ़िया)", msg: "UP Board 10th के सूत्र और 5-Year Solved Papers बहुत उपयोगी हैं!", date: "2026" }],
       stats: JSON.parse(localStorage.getItem('vidyasetu_stats')) || { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 50 }
@@ -638,12 +703,38 @@
       subSelect.innerHTML = html;
     }
 
+    function renderTimetable(cls = state.ttClass) {
+      state.ttClass = cls;
+      document.getElementById('ttBtn10').classList.toggle('active', cls === '10');
+      document.getElementById('ttBtn12').classList.toggle('active', cls === '12');
+      const rows = upBoardTimetable2027[cls] || [];
+      const title = cls === '10' ? 'कक्षा 10 (High School) मुख्य विषय कार्यक्रम — 2027' : 'कक्षा 12 (Intermediate) मुख्य विषय कार्यक्रम — 2027';
+      document.getElementById('timetableContent').innerHTML = `
+        <div class="section-title" style="margin-bottom:8px;">${title}</div>
+        <div class="tt-table-wrap">
+          <table class="tt-table">
+            <thead>
+              <tr>
+                <th>तिथि</th>
+                <th>दिन</th>
+                <th>प्रथम पाली (8:30 AM – 11:45 AM)</th>
+                <th>द्वितीय पाली (2:00 PM – 5:15 PM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `<tr><td><b>${r.date}</b></td><td>${r.day}</td><td>${r.s1}</td><td>${r.s2}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
     function init() {
       const gradeSelect = document.getElementById('adminGrade');
       if (gradeSelect) {
         gradeSelect.addEventListener('change', (e) => populateAdminSubjects(e.target.value));
       }
       populateAdminSubjects(gradeSelect ? gradeSelect.value : 'ALL');
+      renderTimetable('10');
       renderStages();
       renderGrades();
       selectDefaultSubject();
@@ -706,8 +797,9 @@
       renderStages(); renderGrades(); const list = getSubjects(); renderSubjects(list); if (state.subject) selectSubject(list.find(s => s.id === state.subject.id) || list[0]);
     }
     function switchView(v) {
-      ['Learn', 'Progress', 'Feedback', 'Admin'].forEach(n => document.getElementById('view' + n).classList.toggle('hidden', v !== n.toLowerCase()));
+      ['Learn', 'Timetable', 'Progress', 'Feedback', 'Admin'].forEach(n => document.getElementById('view' + n).classList.toggle('hidden', v !== n.toLowerCase()));
       document.getElementById('navLearn').classList.toggle('active', v === 'learn'); document.getElementById('navProgress').classList.toggle('active', v === 'progress');
+      if (v === 'timetable') renderTimetable(state.ttClass);
       if (v === 'progress') updateStatsUI(); if (v === 'feedback') renderFeedbackList(); if (v === 'learn') switchModule(state.module);
     }
     function renderStages() { document.getElementById('stageTabs').innerHTML = stages.map(st => `<button class="stage-btn ${state.stage === st.id ? 'active' : ''}" onclick="selectStage('${st.id}')"><div class="stage-name">${state.lang === 'hi' ? st.nameHi : st.name}</div><div class="stage-sub">${state.lang === 'hi' ? st.subHi : st.sub}</div></button>`).join(''); }
