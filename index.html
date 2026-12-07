@@ -365,12 +365,12 @@
 
   <main id="viewAdmin" class="hidden">
     <div class="card" style="background:linear-gradient(135deg,#0f172a,#312e81);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <div><div style="font-size:20px;font-weight:800;">Google Drive PDF & Photo Manager</div><div style="font-size:13px;opacity:0.9;">Welcome CEO Kanhaiya Tiwari • Attach Drive PDFs & Photos Easily</div></div>
+      <div><div style="font-size:20px;font-weight:800;">Google Drive PDF, Photo & Video Manager</div><div style="font-size:13px;opacity:0.9;">Welcome CEO Kanhaiya Tiwari • Attach Drive PDFs, Photos & YouTube Videos Easily</div></div>
       <button onclick="switchView('learn')" class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:none;">← Back to Study</button>
     </div>
     <div class="card">
-      <div class="section-title" style="margin-bottom:6px;">Attach Google Drive PDF or Photo</div>
-      <div class="section-sub" style="margin-bottom:14px;">Google Drive par file upload karke <b>Anyone with the link</b> karein aur link yahan paste karein.</div>
+      <div class="section-title" style="margin-bottom:6px;">Attach Google Drive PDF, Photo or YouTube Video</div>
+      <div class="section-sub" style="margin-bottom:14px;">Google Drive par file upload karke <b>Anyone with the link</b> karein ya YouTube video ka link yahan paste karein.</div>
       <div class="form-group">
         <label class="form-label">1. Select Class / Stage</label>
         <select id="adminGrade" class="form-input">
@@ -396,18 +396,26 @@
         <label class="form-label">2. Subject (Optional)</label>
         <select id="adminSubject" class="form-input"></select>
       </div>
-      <div class="form-group"><label class="form-label">3. File Type (PDF or Photo)</label><select id="adminMediaType" class="form-input"><option value="pdf">PDF Notes / Paper</option><option value="photo">Photo / Chart / Diagram</option></select></div>
-      <div class="form-group"><label class="form-label">4. Title / Topic Name</label><input type="text" id="adminTitle" class="form-input" placeholder="e.g., UP Board Class 12 Chemistry Notes PDF" /></div>
-      <div class="form-group"><label class="form-label">5. Paste Google Drive Share Link</label><input type="url" id="adminDriveLink" class="form-input" placeholder="https://drive.google.com/file/d/..." /></div>
+      <div class="form-group">
+        <label class="form-label">3. File Type (PDF, Photo or YouTube Video)</label>
+        <select id="adminMediaType" class="form-input">
+          <option value="pdf">PDF Notes / Paper</option>
+          <option value="photo">Photo / Chart / Diagram</option>
+          <option value="video">YouTube / Video Link</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">4. Title / Topic Name</label><input type="text" id="adminTitle" class="form-input" placeholder="e.g., UP Board Class 12 Chemistry Notes PDF or Video" /></div>
+      <div class="form-group"><label class="form-label">5. Paste Google Drive or YouTube Link</label><input type="url" id="adminDriveLink" class="form-input" placeholder="https://drive.google.com/file/d/... या https://youtu.be/..." /></div>
       <button onclick="handleAdminDriveAdd()" class="btn btn-primary" style="width:100%;padding:12px;font-size:14px;">Attach to VidyaSetu App</button>
       <div id="adminMsg" style="margin-top:10px;font-size:13px;font-weight:700;color:#059669;"></div>
     </div>
-    <div class="card"><div class="section-title" style="margin-bottom:10px;">Attached Google Drive PDFs & Photos</div><div id="adminUploadedList"></div></div>
+    <div class="card"><div class="section-title" style="margin-bottom:10px;">Attached Google Drive PDFs, Photos & Videos</div><div id="adminUploadedList"></div></div>
   </main>
 
   <script>
     const APP_URL = "https://vidyasetu2026.github.io/Vidyasetu2026/";
     const APK_DOWNLOAD_URL = "vidyasetu.apk.apk";
+    const YT_CHANNEL_URL = "https://www.youtube.com/@Vidyasetu2026-q8k";
     const ADMIN_PIN = "2026";
     let deferredInstallPrompt = null;
 
@@ -495,7 +503,7 @@
         themeClass: "primary-theme",
         badge: "Class 1 – 5 Foundation",
         title: "कक्षा 1 से 5 — मजबूत बुनियाद, आसान सूत्र व चित्र",
-        desc: "गणित, पर्यावरण (EVS), अंग्रेज़ी व्याकरण और सामान्य ज्ञान के मुख्य बिंदुओं के साथ पूरा सिलेबस PDF में देखें।",
+        desc: "गणित, पर्यावरण (EVS), अंग्रेज़ी व्याकरण और सामान्य ज्ञान के मुख्य बिंदुओं के साथ पूरा सिलेबस Complete course PDF में देखें।",
         cards: [
           { tag: "Maths 1–5", title: "पहाड़े, जोड़-घटाव व आकृतियाँ", desc: "वर्ग, आयत, त्रिभुज के परिमाप/क्षेत्रफल और इकाई रूपांतरण के आसान नियम। Complete course PDF में देखें।" },
           { tag: "EVS & GK", title: "हमारा संसार व राष्ट्रीय प्रतीक", desc: "सौरमंडल, मानव शरीर, मौसम और भारत के सामान्य ज्ञान के मुख्य तथ्य। Complete course PDF में देखें।" },
@@ -669,16 +677,16 @@
 
     const kgPoems = {
       english: [
-        { title: "1. Twinkle, Twinkle, Little Star", text: "Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky." },
-        { title: "2. Johny, Johny, Yes Papa", text: "Johny, Johny, Yes Papa?\nEating sugar? No, Papa!\nTelling lies? No, Papa!\nOpen your mouth, Ha! Ha! Ha!" },
-        { title: "3. Baa, Baa, Black Sheep", text: "Baa, baa, black sheep, have you any wool?\nYes sir, yes sir, three bags full!\nOne for the master, one for the dame,\nAnd one for the little boy who lives down the lane." },
-        { title: "4. Humpty Dumpty", text: "Humpty Dumpty sat on a wall,\nHumpty Dumpty had a great fall.\nAll the king's horses and all the king's men,\nCouldn't put Humpty together again." }
+        { title: "1. Twinkle, Twinkle, Little Star", text: "Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky.", yt: YT_CHANNEL_URL },
+        { title: "2. Johny, Johny, Yes Papa", text: "Johny, Johny, Yes Papa?\nEating sugar? No, Papa!\nTelling lies? No, Papa!\nOpen your mouth, Ha! Ha! Ha!", yt: YT_CHANNEL_URL },
+        { title: "3. Baa, Baa, Black Sheep", text: "Baa, baa, black sheep, have you any wool?\nYes sir, yes sir, three bags full!\nOne for the master, one for the dame,\nAnd one for the little boy who lives down the lane.", yt: YT_CHANNEL_URL },
+        { title: "4. Humpty Dumpty", text: "Humpty Dumpty sat on a wall,\nHumpty Dumpty had a great fall.\nAll the king's horses and all the king's men,\nCouldn't put Humpty together again.", yt: YT_CHANNEL_URL }
       ],
       hindi: [
-        { title: "1. मछली जल की रानी है", text: "मछली जल की रानी है,\nजीवन उसका पानी है।\nहाथ लगाओ तो डर जाएगी,\nबाहर निकालो तो मर जाएगी।", phonetic: "Machhli jal ki rani hai,\nJeevan uska paani hai.\nHaath lagao to dar jayegi,\nBahar nikalo to mar jayegi." },
-        { title: "2. चंदा मामा दूर के", text: "चंदा मामा दूर के,\nपुए पकाएं बूर के।\nआप खाएं थाली में,\nमुन्ने को दें प्याली में।", phonetic: "Chanda mama door ke,\nPuye pakayein boor ke.\nAap khayein thaali mein,\nMunne ko dein pyaali mein." },
-        { title: "3. आलू कचालू बेटा कहाँ गए थे", text: "आलू कचालू बेटा कहाँ गए थे,\nबैंगन की टोकरी में सो रहे थे।\nबैंगन ने लात मारी रो रहे थे,\nमम्मी ने प्यार किया हँस रहे थे।", phonetic: "Aaloo kachaloo beta kahan gaye the,\nBaingan ki tokri mein so rahe the.\nBaingan ne laat maari ro rahe the,\nMummy ne pyaar kiya hans rahe the." },
-        { title: "4. नानी तेरी मोरनी को मोर ले गए", text: "नानी तेरी मोरनी को मोर ले गए,\nबाकी जो बचा था काले चोर ले गए।\nखाके पीके मोटे होके चोर बैठे रेल में,\nचोरों वाला डिब्बा कट के पहुँचा सीधे जेल में।", phonetic: "Naani teri morni ko mor le gaye,\nBaaki jo bacha tha kaale chor le gaye.\nKhaake peeke mote hoke chor baithe rail mein,\nChoron wala dibba kat ke pahuncha seedhe jail mein." }
+        { title: "1. मछली जल की रानी है", text: "मछली जल की रानी है,\nजीवन उसका पानी है।\nहाथ लगाओ तो डर जाएगी,\nबाहर निकालो तो मर जाएगी।", phonetic: "Machhli jal ki rani hai,\nJeevan uska paani hai.\nHaath lagao to dar jayegi,\nBahar nikalo to mar jayegi.", yt: YT_CHANNEL_URL },
+        { title: "2. चंदा मामा दूर के", text: "चंदा मामा दूर के,\nपुए पकाएं बूर के।\nआप खाएं थाली में,\nमुन्ने को दें प्याली में।", phonetic: "Chanda mama door ke,\nPuye pakayein boor ke.\nAap khayein thaali mein,\nMunne ko dein pyaali mein.", yt: YT_CHANNEL_URL },
+        { title: "3. आलू कचालू बेटा कहाँ गए थे", text: "आलू कचालू बेटा कहाँ गए थे,\nबैंगन की टोकरी में सो रहे थे।\nबैंगन ने लात मारी रो रहे थे,\nमम्मी ने प्यार किया हँस रहे थे।", phonetic: "Aaloo kachaloo beta kahan gaye the,\nBaingan ki tokri mein so rahe the.\nBaingan ne laat maari ro rahe the,\nMummy ne pyaar kiya hans rahe the.", yt: YT_CHANNEL_URL },
+        { title: "4. नानी तेरी मोरनी को मोर ले गए", text: "नानी तेरी मोरनी को मोर ले गए,\nबाकी जो बचा था काले चोर ले गए।\nखाके पीके मोटे होके चोर बैठे रेल में,\nचोरों वाला डिब्बा कट के पहुँचा सीधे जेल में।", phonetic: "Naani teri morni ko mor le gaye,\nBaaki jo bacha tha kaale chor le gaye.\nKhaake peeke mote hoke chor baithe rail mein,\nChoron wala dibba kat ke pahuncha seedhe jail mein.", yt: YT_CHANNEL_URL }
       ]
     };
 
@@ -688,7 +696,7 @@
         topicHi: "संपूर्ण A–Z वर्णमाला, हिंदी व अंग्रेज़ी शब्द",
         notes: [
           { title: "1. A to Z Complete Vocabulary (अंग्रेज़ी वर्णमाला व अर्थ)", body: "" },
-          { title: "2. Vowels, Consonants & Opposites", body: "• Vowels (5 स्वर): A, E, I, O, U | Consonants (21 व्यंजन): B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Y, Z\n• Opposites: Big × Small | Hot × Cold | Day × Night | Up × Down | Happy × Sad" }
+          { title: "2. Vowels, Consonants & Opposites", body: "• Vowels (5 स्वर): A, E, I, O, U | Consonants (21 व्यंजन): B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Y, Z\n• Opposites: Big × Small | Hot × Cold | Day × Night | Up × Down | Happy × Sad\n• Complete course PDF में देखें।" }
         ],
         flashcards: [{ front: "A is for...", back: "Apple (सेब), Ant (चींटी)" }, { front: "5 Vowels कौन-से हैं?", back: "A, E, I, O, U" }],
         quiz: [{ q: "B के बाद कौन-सा अक्षर आता है?", options: ["A", "C", "D", "E"], ans: 1, exp: "A, B, C, D" }, { q: "इनमें से कौन-सा Vowel है?", options: ["B", "K", "O", "M"], ans: 2, exp: "A, E, I, O, U स्वर हैं।" }]
@@ -698,20 +706,20 @@
         topicHi: "1 से 100 गिनती, स्पेलिंग और 2 से 10 तक पहाड़े",
         notes: [
           { title: "1. Counting 1 to 100 (गिनती 1 से 100 तक)", body: "1, 2, 3, 4, 5, 6, 7, 8, 9, 10\n11, 12, 13, 14, 15, 16, 17, 18, 19, 20\n21, 22, 23, 24, 25, 26, 27, 28, 29, 30\n31, 32, 33, 34, 35, 36, 37, 38, 39, 40\n41, 42, 43, 44, 45, 46, 47, 48, 49, 50\n51, 52, 53, 54, 55, 56, 57, 58, 59, 60\n61, 62, 63, 64, 65, 66, 67, 68, 69, 70\n71, 72, 73, 74, 75, 76, 77, 78, 79, 80\n81, 82, 83, 84, 85, 86, 87, 88, 89, 90\n91, 92, 93, 94, 95, 96, 97, 98, 99, 100" },
-          { title: "2. Number Names (1–20) & Tables (2–10)", body: "1-One, 2-Two, 3-Three, 4-Four, 5-Five, 6-Six, 7-Seven, 8-Eight, 9-Nine, 10-Ten, 11-Eleven, 12-Twelve, 13-Thirteen, 14-Fourteen, 15-Fifteen, 16-Sixteen, 17-Seventeen, 18-Eighteen, 19-Nineteen, 20-Twenty\n\n• Table 2: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20\n• Table 3: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30\n• Table 4: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40\n• Table 5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50\n• Table 6: 6, 12, 18, 24, 30, 36, 42, 48, 54, 60\n• Table 7: 7, 14, 21, 28, 35, 42, 49, 56, 63, 70\n• Table 8: 8, 16, 24, 32, 40, 48, 56, 64, 72, 80\n• Table 9: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90\n• Table 10: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100" }
+          { title: "2. Number Names (1–20) & Tables (2–10)", body: "1-One, 2-Two, 3-Three, 4-Four, 5-Five, 6-Six, 7-Seven, 8-Eight, 9-Nine, 10-Ten, 11-Eleven, 12-Twelve, 13-Thirteen, 14-Fourteen, 15-Fifteen, 16-Sixteen, 17-Seventeen, 18-Eighteen, 19-Nineteen, 20-Twenty\n\n• Table 2: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20\n• Table 3: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30\n• Table 4: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40\n• Table 5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50\n• Table 6: 6, 12, 18, 24, 30, 36, 42, 48, 54, 60\n• Table 7: 7, 14, 21, 28, 35, 42, 49, 56, 63, 70\n• Table 8: 8, 16, 24, 32, 40, 48, 56, 64, 72, 80\n• Table 9: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90\n• Table 10: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100\n• Complete course PDF में देखें।" }
         ],
         flashcards: [{ front: "2 × 6 = ?", back: "12 (Twelve)" }, { front: "5 × 9 = ?", back: "45 (Forty-Five)" }],
         quiz: [{ q: "2 × 7 कितना होता है?", options: ["12", "14", "16", "18"], ans: 1, exp: "2 × 7 = 14" }]
       },
       shapes: {
         topic: "Colors & Shapes", topicHi: "रंगों और आकृतियों के नाम",
-        notes: [{ title: "Colors & Shapes", body: "• Red (लाल), Blue (नीला), Yellow (पीला), Green (हरा), Orange (नारंगी)\n• Circle (गोला), Square (वर्ग), Rectangle (आयत), Triangle (त्रिभुज)" }],
+        notes: [{ title: "Colors & Shapes", body: "• Red (लाल), Blue (नीला), Yellow (पीला), Green (हरा), Orange (नारंगी)\n• Circle (गोला), Square (वर्ग), Rectangle (आयत), Triangle (त्रिभुज)\n• Complete course PDF में देखें।" }],
         flashcards: [{ front: "3 भुजाओं वाली आकृति?", back: "Triangle (त्रिभुज)" }],
         quiz: [{ q: "Triangle में कितनी भुजाएँ होती हैं?", options: ["2", "3", "4", "5"], ans: 1, exp: "3 भुजाएँ" }]
       },
       rhymes: {
         topic: "Talking Poems (4 EN + 4 HI), Fruits & Animals", topicHi: "बोलती कविताएँ (4 हिंदी + 4 अंग्रेज़ी) व सामान्य ज्ञान",
-        notes: [{ title: "Fruits, Vegetables, Days & Months", body: "• Fruits: Apple, Banana, Mango, Grapes, Orange | Vegetables: Potato, Tomato, Onion, Carrot\n• 7 Days: Sunday to Saturday | 12 Months: January to December" }],
+        notes: [{ title: "Fruits, Vegetables, Days & Months", body: "• Fruits: Apple, Banana, Mango, Grapes, Orange | Vegetables: Potato, Tomato, Onion, Carrot\n• 7 Days: Sunday to Saturday | 12 Months: January to December\n• Complete course PDF में देखें।" }],
         flashcards: [{ front: "भारत का राष्ट्रीय पशु?", back: "Tiger (बाघ)" }],
         quiz: [{ q: "एक साल में कितने महीने होते हैं?", options: ["7", "10", "12", "15"], ans: 2, exp: "12 महीने" }]
       },
@@ -818,7 +826,6 @@
       geography: { topic: "Class 11–12 Geography (Complete course PDF में देखें)", topicHi: "कक्षा 11–12 भूगोल • Complete course PDF में देखें", notes: [{ title: "फसलें व पृथ्वी • Complete course PDF में देखें", body: "• खरीफ: धान, मक्का | रबी: गेहूँ, सरसों।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "गेहूँ किस ऋतु की फसल है?", back: "रबी फसल" }], quiz: [{ q: "खरीफ फसल कौन-सी है?", options: ["गेहूँ", "धान (चावल)"], ans: 1, exp: "धान" }] },
       psychology: { topic: "Class 11–12 Psychology (Complete course PDF में देखें)", topicHi: "कक्षा 11–12 मनोविज्ञान • Complete course PDF में देखें", notes: [{ title: "बुद्धिलब्धि (IQ) • Complete course PDF में देखें", body: "• IQ = (मानसिक आयु / वास्तविक आयु) × 100\n• Complete course PDF में देखें।" }], flashcards: [{ front: "IQ का सूत्र?", back: "(MA / CA) × 100" }], quiz: [{ q: "MA = CA होने पर IQ कितना होगा?", options: ["50", "100", "120"], ans: 1, exp: "100" }] }
     };
-
     const DEFAULT_DRIVE_LINKS = [
       { id: 101, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 1: वैद्युत आवेश तथा क्षेत्र (Notes)", url: "https://drive.google.com/file/d/1-3x6WOnOL-atjW7D5_qifBzbiMtQxehv/view?usp=sharing", date: "06/12/2026" },
       { id: 102, grade: "Class 12", subjectId: "physics", mediaType: "pdf", title: "Physics Ch 2: स्थिरवैद्युत विभव तथा धारिता (Notes)", url: "https://drive.google.com/file/d/1YEu6LwEhHwqQ0lBbDmliJIA8AzoUCOto/view?usp=sharing", date: "06/12/2026" },
@@ -837,7 +844,8 @@
       { id: 207, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 7: ऐल्कोहॉल, फीनॉल एवं ईथर", url: "https://drive.google.com/file/d/1jEFS_IqOIz4EjiIcgctI3Cpe7Eez_ny_/view?usp=sharing", date: "06/12/2026" },
       { id: 208, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 8: ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल", url: "https://drive.google.com/file/d/1T73OUUpUA3Lh21XOrSfcc5n3AgLh5-Ah/view?usp=sharing", date: "06/12/2026" },
       { id: 209, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 9: ऐमीन (Amines)", url: "https://drive.google.com/file/d/1eroSKr9HoGksDvADPwpv3ujnBzwZ2JVK/view?usp=sharing", date: "06/12/2026" },
-      { id: 210, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 10: जैव-अणु (Biomolecules)", url: "https://drive.google.com/file/d/1JcZwOTvos00YlLOpI8vqCHU7_-ui6Jsd/view?usp=sharing", date: "06/12/2026" }
+      { id: 210, grade: "Class 12", subjectId: "chemistry", mediaType: "pdf", title: "Chemistry Ch 10: जैव-अणु (Biomolecules)", url: "https://drive.google.com/file/d/1JcZwOTvos00YlLOpI8vqCHU7_-ui6Jsd/view?usp=sharing", date: "06/12/2026" },
+      { id: 301, grade: "ALL", subjectId: "ALL", mediaType: "video", title: "VidyaSetu Official Channel — Smart Study Videos", url: YT_CHANNEL_URL, date: "08/12/2026" }
     ];
 
     function loadDriveLinks() {
@@ -860,78 +868,16 @@
 
     let synth = window.speechSynthesis || null;
     let availableVoices = [];
+    let speechTimer = null;
+    let keepAliveTimer = null;
+    let melodyTimers = [];
+    let audioCtxGlobal = null;
 
     if (synth) {
       const loadVoices = () => { availableVoices = synth.getVoices(); };
       loadVoices();
       if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoices;
     }
-
-    function playChime(freq = 523.25) {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        if (ctx.state === 'suspended') ctx.resume();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.25, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.26);
-      } catch (e) {}
-    }
-
-    function forceUnlockSpeech() {
-      playChime(659.25);
-      const banner = document.getElementById('audioUnlockBanner');
-      if (banner) {
-        banner.style.background = '#d1fae5';
-        banner.style.color = '#065f46';
-        banner.innerHTML = 'Audio Active! Ab kisi bhi Poem par "Listen Poem / कविता सुनें" dabayein';
-      }
-      playSingleLine("Welcome to VidyaSetu Smart School", "en");
-    }
-
-    function stopSpeech() {
-      if (synth) synth.cancel();
-    }
-
-    function playSingleLine(lineText, langCode) {
-      const text = lineText.trim();
-      if (!text || !synth) return;
-
-      const voices = synth.getVoices();
-      const u = new SpeechSynthesisUtterance(text);
-      const targetPrefix = langCode === 'hi' ? 'hi' : 'en';
-      const matchedVoice =
-        voices.find(v => v.lang.toLowerCase().startsWith(targetPrefix)) ||
-        voices.find(v => v.lang.toLowerCase().includes('in')) ||
-        voices[0];
-
-      if (matchedVoice) {
-        u.voice = matchedVoice;
-        u.lang = matchedVoice.lang;
-      } else {
-        u.lang = langCode === 'hi' ? 'hi-IN' : 'en-US';
-      }
-
-      u.rate = 0.85;
-      u.pitch = 1.05;
-      u.volume = 1.0;
-
-      window._currentUtterance = u;
-      synth.speak(u);
-      if (synth.paused) synth.resume();
-    }
-    function playVoice(fullText, langCode) {
-     let speechTimer = null;
-    let keepAliveTimer = null;
-    let melodyTimers = [];
-    let audioCtxGlobal = null;
 
     function getAudioCtx() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -978,6 +924,18 @@
         const t = setTimeout(() => playTone(n, 0.24, 0, 'triangle', 0.3), idx * 260);
         melodyTimers.push(t);
       });
+    }
+
+    function forceUnlockSpeech() {
+      getAudioCtx();
+      playChime(659.25);
+      const banner = document.getElementById('audioUnlockBanner');
+      if (banner) {
+        banner.style.background = '#d1fae5';
+        banner.style.color = '#065f46';
+        banner.innerHTML = 'Audio Active! Ab kisi bhi Poem par "Listen Poem / कविता सुनें" dabayein';
+      }
+      playVoice("Welcome to VidyaSetu Smart School", "en");
     }
 
     function stopSpeech() {
@@ -1050,6 +1008,7 @@
         }, 2000);
       }, 150);
     }
+
     function normalizeDriveUrl(rawUrl) {
       const trimmed = rawUrl.trim();
       const idMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -1057,6 +1016,18 @@
         return `https://drive.google.com/file/d/${idMatch[1]}/view?usp=sharing`;
       }
       return trimmed;
+    }
+
+    function getYouTubeEmbedUrl(rawUrl) {
+      if (!rawUrl) return '';
+      const trimmed = rawUrl.trim();
+      const match = trimmed.match(
+        /(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/
+      );
+      if (match && match[1]) {
+        return `https://www.youtube.com/embed/${match[1]}`;
+      }
+      return '';
     }
 
     function populateAdminSubjects(selectedGrade = 'ALL') {
@@ -1151,9 +1122,9 @@
       const mediaType = document.getElementById('adminMediaType').value;
       const title = document.getElementById('adminTitle').value.trim();
       const rawUrl = document.getElementById('adminDriveLink').value.trim();
-      if (!title || !rawUrl) return alert("Please enter Title and Google Drive Link!");
+      if (!title || !rawUrl) return alert("Please enter Title and Link!");
       if (!rawUrl.startsWith('http')) return alert("Please enter a valid link starting with https://");
-      const url = normalizeDriveUrl(rawUrl);
+      const url = mediaType === 'video' ? rawUrl : normalizeDriveUrl(rawUrl);
       state.driveLinks.unshift({ id: Date.now(), grade, subjectId, mediaType, title, url, date: new Date().toLocaleDateString() });
       localStorage.setItem('vidyasetu_drive_links', JSON.stringify(state.driveLinks));
       document.getElementById('adminTitle').value = '';
@@ -1164,7 +1135,10 @@
     function deleteAdminLink(id) { state.driveLinks = state.driveLinks.filter(f => f.id !== id); localStorage.setItem('vidyasetu_drive_links', JSON.stringify(state.driveLinks)); renderAdminLinks(); }
     function renderAdminLinks() {
       const box = document.getElementById('adminUploadedList');
-      box.innerHTML = state.driveLinks.length ? state.driveLinks.map(f => `<div class="note-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div class="note-title">${f.title}</div><div class="section-sub">Class: <b>${f.grade}</b> • Subject: <b>${f.subjectId || 'ALL'}</b> • ${f.mediaType === 'photo' ? 'Photo' : 'PDF'} • ${f.date}</div></div><div style="display:flex;gap:6px;"><a href="${f.url}" target="_blank" class="btn">Open</a><button class="btn" style="color:#ef4444;" onclick="deleteAdminLink(${f.id})">Delete</button></div></div>`).join('') : `<div class="section-sub">No Google Drive PDFs or photos attached yet.</div>`;
+      box.innerHTML = state.driveLinks.length ? state.driveLinks.map(f => {
+        const typeLabel = f.mediaType === 'photo' ? 'Photo' : (f.mediaType === 'video' ? 'YouTube Video' : 'PDF');
+        return `<div class="note-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div class="note-title">${f.title}</div><div class="section-sub">Class: <b>${f.grade}</b> • Subject: <b>${f.subjectId || 'ALL'}</b> • ${typeLabel} • ${f.date}</div></div><div style="display:flex;gap:6px;"><a href="${f.url}" target="_blank" rel="noopener noreferrer" class="btn">Open</a><button class="btn" style="color:#ef4444;" onclick="deleteAdminLink(${f.id})">Delete</button></div></div>`;
+      }).join('') : `<div class="section-sub">No PDFs, photos or videos attached yet.</div>`;
     }
     function submitFeedback(sendWA) {
       const name = document.getElementById('fbName').value.trim(), grade = document.getElementById('fbClass').value, rating = document.getElementById('fbRating').value, msg = document.getElementById('fbMessage').value.trim();
@@ -1228,6 +1202,7 @@
       if (!isKid && state.module === 'kids') state.module = 'notes';
       switchModule(state.module);
     }
+
     function buildClassBank50(sub) {
       const base = contentDB[sub.id] || {
         topic: sub.name,
@@ -1356,6 +1331,7 @@
     function getData(sub) {
       return buildClassBank50(sub);
     }
+
     function renderPoemsHTML() {
       return `
         <div style="margin-bottom:18px;">
@@ -1367,7 +1343,10 @@
             ${kgPoems.english.map((p, i) => `
               <div class="poem-card">
                 <div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div>
-                <button class="speak-pill" onclick="speakPoem('en', ${i})">Listen Poem</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="speak-pill" style="flex:1;" onclick="speakPoem('en', ${i})">Listen Poem</button>
+                  <a href="${p.yt || YT_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="copy-btn" style="text-align:center;">YouTube ▶</a>
+                </div>
               </div>
             `).join('')}
           </div>
@@ -1381,12 +1360,16 @@
             ${kgPoems.hindi.map((p, i) => `
               <div class="poem-card hindi">
                 <div><div class="note-title">${p.title}</div><div class="poem-lines">${p.text}</div></div>
-                <button class="speak-pill" style="background:#d1fae5;color:#065f46;border-color:#6ee7b7;" onclick="speakPoem('hi', ${i})">कविता सुनें</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="speak-pill" style="flex:1;background:#d1fae5;color:#065f46;border-color:#6ee7b7;" onclick="speakPoem('hi', ${i})">कविता सुनें</button>
+                  <a href="${p.yt || YT_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="copy-btn" style="text-align:center;">YouTube ▶</a>
+                </div>
               </div>
             `).join('')}
           </div>
         </div>`;
     }
+
     function switchModule(mod) {
       state.module = mod;
       ['notes', 'files', 'flashcards', 'quiz', 'kids'].forEach(m => { const el = document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1)); if (el) el.classList.toggle('active', m === mod); });
@@ -1420,11 +1403,18 @@
           const subMatch = !f.subjectId || f.subjectId === 'ALL' || f.subjectId === currentSubId;
           return gradeMatch && subMatch;
         });
-        const headerInfo = `<div class="note-box" style="background:#eef2ff;border-color:#c7d2fe;"><div class="note-title">Complete course PDFs & Study Material (${formatGrade(state.grade)})</div><div class="section-sub">पूरे पाठ्यक्रम की PDF और नोट्स नीचे दिए गए लिंक से खोलें या Admin Menu (☰) से नए PDF/Photo जोड़ें।</div></div>`;
+        const headerInfo = `<div class="note-box" style="background:#eef2ff;border-color:#c7d2fe;"><div class="note-title">Complete course PDFs, Photos & Videos (${formatGrade(state.grade)})</div><div class="section-sub">पूरे पाठ्यक्रम की PDF, फोटो और YouTube वीडियो नीचे देखें या Admin Menu (☰) से नए लिंक जोड़ें।</div></div>`;
         box.innerHTML = headerInfo + (matching.length ? matching.map(f => {
           const isPhoto = f.mediaType === 'photo';
-          return `<div class="note-box"><div class="note-top"><div><div class="note-title">${f.title}</div><div class="section-sub">Google Drive ${isPhoto ? 'Photo' : 'PDF'} • ${f.date}</div></div><a href="${f.url}" target="_blank" class="btn btn-primary">${isPhoto ? 'Open Photo' : 'Open PDF'}</a></div></div>`;
-        }).join('') : `<div style="text-align:center;padding:24px;"><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के इस विषय के लिए कोई Google Drive PDF या Photo नहीं जोड़ी गई है।</div><div class="section-sub" style="margin-top:6px;">Admin Menu (☰) से Google Drive PDF या Photo लिंक जोड़ें।</div></div>`);
+          const isVideo = f.mediaType === 'video';
+          const embedUrl = isVideo ? getYouTubeEmbedUrl(f.url) : '';
+          const btnText = isPhoto ? 'Open Photo' : (isVideo ? 'Watch on YouTube ▶' : 'Open PDF');
+          const typeText = isPhoto ? 'Google Drive Photo' : (isVideo ? 'YouTube Video' : 'Google Drive PDF');
+          const playerHtml = isVideo && embedUrl
+            ? `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-top:12px;background:#0f172a;"><iframe src="${embedUrl}" title="${f.title}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+            : '';
+          return `<div class="note-box"><div class="note-top"><div><div class="note-title">${f.title}</div><div class="section-sub">${typeText} • ${f.date}</div></div><a href="${f.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${btnText}</a></div>${playerHtml}</div>`;
+        }).join('') : `<div style="text-align:center;padding:24px;"><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के इस विषय के लिए कोई PDF, Photo या Video नहीं जोड़ी गई है।</div><div class="section-sub" style="margin-top:6px;">Admin Menu (☰) से Google Drive या YouTube लिंक जोड़ें।</div></div>`);
       } else if (mod === 'flashcards') {
         const c = data.flashcards[state.fcIdx];
         box.innerHTML = `<div class="fc-wrap"><div class="section-sub">Card ${state.fcIdx + 1} / ${data.flashcards.length}</div><div class="fc-card ${state.fcFlipped ? 'flipped' : ''}" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')"><div class="fc-tag">${state.fcFlipped ? 'Answer' : 'Question'}</div><div class="fc-text">${state.fcFlipped ? c.back : c.front}</div></div><div class="btn-row"><button class="btn" onclick="state.fcIdx=(state.fcIdx-1+${data.flashcards.length})%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">← Prev</button><button class="btn btn-primary" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')">Flip</button><button class="btn" onclick="state.fcIdx=(state.fcIdx+1)%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">Next →</button></div></div>`;
