@@ -1,17 +1,25 @@
 {
-  "id": "/Vidyasetu2026/",
-  "name": "VidyaSetu - KG to 12th Smart School",
+  "name": "VidyaSetu - KG to 12th Smart Learning App",
   "short_name": "VidyaSetu",
-  "start_url": "/Vidyasetu2026/",
-  "scope": "/Vidyasetu2026/",
+  "description": "VidyaSetu Smart School app for Nursery/KG to Class 12th with notes, PYQs, flashcards, quizzes, kids poems, and UP Board 2027 time table.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#f8fafc",
   "theme_color": "#4f46e5",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "logo.png",
-      "sizes": "2048x2048",
-      "type": "image/png"
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
