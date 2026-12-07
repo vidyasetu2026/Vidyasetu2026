@@ -7,13 +7,14 @@
   <meta name="theme-color" content="#4f46e5" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="logo.png?v=4" />
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TD3JF77P21"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-TD3JF77P21');
-</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TD3JF77P21');
+  </script>
 
   <style>
     :root { --primary: #4f46e5; --primary-light: #eef2ff; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
@@ -80,6 +81,24 @@
     .mod-btn.active { background: #fff; color: #0f172a; }
     .mod-btn.kids { background: #fbbf24; color: #0f172a; }
     .ws-body { padding: 20px; }
+
+    .stage-banner { border-radius: 16px; padding: 18px; margin-bottom: 16px; border: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .stage-banner.primary-theme { background: linear-gradient(135deg, #eff6ff, #ecfdf5); border-color: #bfdbfe; }
+    .stage-banner.middle-theme { background: linear-gradient(135deg, #faf5ff, #eef2ff); border-color: #ddd6fe; }
+    .stage-banner.senior-theme { background: linear-gradient(135deg, #fffbeb, #eef2ff); border-color: #fde68a; }
+    .stage-banner-title { font-size: 17px; font-weight: 800; color: #0f172a; }
+    .stage-banner-sub { font-size: 13px; color: #334155; margin-top: 4px; max-width: 640px; }
+    .pdf-cta-btn { background: #0f172a; color: #ffffff; border: none; padding: 10px 16px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16); }
+    .pdf-cta-btn:hover { background: #1e293b; }
+
+    .highlight-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (min-width: 640px) { .highlight-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .highlight-grid { grid-template-columns: repeat(3, 1fr); } }
+    .hi-card { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 6px; }
+    .hi-tag { display: inline-block; width: fit-content; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--primary-light); color: var(--primary); }
+    .hi-title { font-size: 14px; font-weight: 800; color: #0f172a; }
+    .hi-desc { font-size: 12px; color: #475569; line-height: 1.6; }
+
     .note-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
     .note-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .note-title { font-weight: 800; font-size: 15px; color: #1e1b4b; }
@@ -87,6 +106,7 @@
     .speak-pill { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .speak-pill:active { transform: scale(0.96); }
     .note-text { font-size: 14px; color: #334155; white-space: pre-line; line-height: 1.85; }
+
     .az-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 12px; margin-top: 10px; }
     @media (min-width: 640px) { .az-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 960px) { .az-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -96,6 +116,20 @@
     .az-main-word { font-size: 15px; font-weight: 800; color: #0f172a; }
     .az-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .az-chip { background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; border: 1px solid #e2e8f0; }
+
+    .cs-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 12px; margin-top: 10px; }
+    @media (min-width: 640px) { .cs-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .cs-grid { grid-template-columns: repeat(3, 1fr); } }
+    .cs-card { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); display: flex; align-items: center; gap: 12px; }
+    .cs-swatch { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; border: 1px solid rgba(15, 23, 42, 0.12); }
+    .cs-shape-box { width: 44px; height: 44px; border-radius: 12px; background: #f1f5f9; border: 1px solid #e2e8f0; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .cs-circle { width: 26px; height: 26px; border-radius: 999px; background: #4f46e5; }
+    .cs-square { width: 24px; height: 24px; border-radius: 4px; background: #059669; }
+    .cs-rect { width: 30px; height: 18px; border-radius: 3px; background: #d97706; }
+    .cs-triangle { width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-bottom: 25px solid #e11d48; }
+    .cs-title { font-size: 15px; font-weight: 800; color: #0f172a; }
+    .cs-sub { font-size: 12px; color: #64748b; font-weight: 600; }
+
     .poem-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
     @media(min-width: 640px) { .poem-grid { grid-template-columns: repeat(2, 1fr); } }
     .poem-card { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #fde68a; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
@@ -166,7 +200,6 @@
     </div>
   </aside>
 
-  <!-- App / APK Download Modal -->
   <div id="apkModal" class="modal-backdrop hidden" onclick="if(event.target===this) toggleApkModal(false)">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -389,6 +422,12 @@
     }
 
     function triggerAppInstall() {
+      if (typeof gtag === 'function') {
+        gtag('event', 'apk_download_click', {
+          event_category: 'App Download',
+          event_label: 'VidyaSetu APK Button'
+        });
+      }
       const apkLink = document.getElementById('directApkDownloadLink');
       if (apkLink) apkLink.href = APK_DOWNLOAD_URL;
       toggleApkModal(true);
@@ -436,6 +475,80 @@
       { letter: "Z", main: "Zebra (ज़ेबरा)", words: ["Zoo (चिड़ियाघर)", "Zip (ज़िप)", "Zero (शून्य)", "Zigzag (टेढ़ा-मेढ़ा)"] }
     ];
 
+    const colorItems = [
+      { name: "Red (लाल)", code: "#ef4444", note: "Primary Color" },
+      { name: "Blue (नीला)", code: "#2563eb", note: "Primary Color" },
+      { name: "Yellow (पीला)", code: "#eab308", note: "Primary Color" },
+      { name: "Green (हरा)", code: "#16a34a", note: "Nature Color" },
+      { name: "Orange (नारंगी)", code: "#f97316", note: "Warm Color" }
+    ];
+
+    const shapeItems = [
+      { name: "Circle (गोला)", cls: "cs-circle", note: "Round Shape" },
+      { name: "Square (वर्ग)", cls: "cs-square", note: "4 Equal Sides" },
+      { name: "Rectangle (आयत)", cls: "cs-rect", note: "Opposite Sides Equal" },
+      { name: "Triangle (त्रिभुज)", cls: "cs-triangle", note: "3 Sides Shape" }
+    ];
+
+    const stageShowcase = {
+      primary: {
+        themeClass: "primary-theme",
+        badge: "Class 1 – 5 Foundation",
+        title: "कक्षा 1 से 5 — मजबूत बुनियाद, आसान सूत्र व चित्र",
+        desc: "गणित, पर्यावरण (EVS), अंग्रेज़ी व्याकरण और सामान्य ज्ञान के मुख्य बिंदुओं के साथ पूरा सिलेबस PDF में देखें।",
+        cards: [
+          { tag: "Maths 1–5", title: "पहाड़े, जोड़-घटाव व आकृतियाँ", desc: "वर्ग, आयत, त्रिभुज के परिमाप/क्षेत्रफल और इकाई रूपांतरण के आसान नियम। Complete course PDF में देखें।" },
+          { tag: "EVS & GK", title: "हमारा संसार व राष्ट्रीय प्रतीक", desc: "सौरमंडल, मानव शरीर, मौसम और भारत के सामान्य ज्ञान के मुख्य तथ्य। Complete course PDF में देखें।" },
+          { tag: "English", title: "Articles, Tense & Basic Grammar", desc: "A, An, The का सही प्रयोग और रोज़मर्रा के अंग्रेज़ी वाक्य व शब्द। Complete course PDF में देखें।" }
+        ]
+      },
+      middle: {
+        themeClass: "middle-theme",
+        badge: "Class 6 – 8 Concept Builder",
+        title: "कक्षा 6 से 8 — कॉन्सेप्ट, सूत्र व अभ्यास नोट्स",
+        desc: "गणित, विज्ञान, सामाजिक विज्ञान और अंग्रेज़ी के महत्वपूर्ण सूत्र व अवधारणाएँ—विस्तृत नोट्स के लिए Complete course PDF में देखें।",
+        cards: [
+          { tag: "Algebra & Mensuration", title: "बीजगणित, ब्याज व क्षेत्रमिति", desc: "(a+b)², a²-b², साधारण ब्याज और वृत्त/त्रिभुज के मुख्य सूत्र। Complete course PDF में देखें।" },
+          { tag: "Science 6–8", title: "कोशिका, बल, दाब व ऊर्जा", desc: "माइटोकॉन्ड्रिया, न्यूटन के नियम, प्रकाश और दैनिक जीवन का विज्ञान। Complete course PDF में देखें।" },
+          { tag: "SST & English", title: "इतिहास, संविधान व Active-Passive", desc: "भारतीय संविधान, 1857 की क्रांति, भूगोल और व्याकरण के मुख्य नियम। Complete course PDF में देखें।" }
+        ]
+      },
+      senior: {
+        themeClass: "senior-theme",
+        badge: "Class 9 – 12 Board & Stream",
+        title: "कक्षा 9 से 12 — बोर्ड परीक्षा, सूत्र व हल प्रश्न-पत्र",
+        desc: "UP Board 2027 की तैयारी के लिए मुख्य सूत्र, 5-वर्षीय हल प्रश्न और अध्यायवार नोट्स—संपूर्ण सामग्री Complete course PDF में देखें।",
+        cards: [
+          { tag: "Formulas & Concepts", title: "अध्यायवार मुख्य सूत्र व नियम", desc: "भौतिकी, रसायन, गणित, जीव विज्ञान, वाणिज्य व कला के परीक्षा-उपयोगी सूत्र। Complete course PDF में देखें।" },
+          { tag: "2022–2026 PYQ", title: "पिछले 5 वर्षों के हल प्रश्न", desc: "महत्वपूर्ण संख्यात्मक प्रश्न, समीकरण, परिभाषाएँ और उत्तर लिखने का तरीका। Complete course PDF में देखें।" },
+          { tag: "Complete Course PDF", title: "पूरा पाठ्यक्रम PDF में उपलब्ध", desc: "विस्तृत अध्याय नोट्स, डायग्राम और प्रैक्टिस शीट Complete course PDF में देखें।" }
+        ]
+      }
+    };
+
+    function renderStageShowcaseHTML() {
+      if (state.stage !== 'primary' && state.stage !== 'middle' && state.stage !== 'senior') return '';
+      const info = stageShowcase[state.stage];
+      return `
+        <div class="stage-banner ${info.themeClass}">
+          <div>
+            <span class="hi-tag" style="margin-bottom:6px;">${info.badge}</span>
+            <div class="stage-banner-title">${info.title}</div>
+            <div class="stage-banner-sub">${info.desc}</div>
+          </div>
+          <button class="pdf-cta-btn" onclick="switchModule('files')">Complete course PDF में देखें →</button>
+        </div>
+        <div class="highlight-grid">
+          ${info.cards.map(c => `
+            <div class="hi-card">
+              <span class="hi-tag">${c.tag}</span>
+              <div class="hi-title">${c.title}</div>
+              <div class="hi-desc">${c.desc}</div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
     function renderAzCardsHTML() {
       return `
         <div class="note-box">
@@ -452,6 +565,42 @@
                 </div>
                 <div class="az-chips">
                   ${item.words.map(w => `<span class="az-chip">${w}</span>`).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderColorsShapesHTML() {
+      return `
+        <div class="note-box">
+          <div class="note-top">
+            <div class="note-title">Colors (रंगों के नाम)</div>
+          </div>
+          <div class="cs-grid">
+            ${colorItems.map(c => `
+              <div class="cs-card">
+                <div class="cs-swatch" style="background:${c.code};"></div>
+                <div>
+                  <div class="cs-title">${c.name}</div>
+                  <div class="cs-sub">${c.note}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="note-box">
+          <div class="note-top">
+            <div class="note-title">Shapes (आकृतियों के नाम)</div>
+          </div>
+          <div class="cs-grid">
+            ${shapeItems.map(s => `
+              <div class="cs-card">
+                <div class="cs-shape-box"><div class="${s.cls}"></div></div>
+                <div>
+                  <div class="cs-title">${s.name}</div>
+                  <div class="cs-sub">${s.note}</div>
                 </div>
               </div>
             `).join('')}
@@ -566,20 +715,20 @@
         flashcards: [{ front: "भारत का राष्ट्रीय पशु?", back: "Tiger (बाघ)" }],
         quiz: [{ q: "एक साल में कितने महीने होते हैं?", options: ["7", "10", "12", "15"], ans: 2, exp: "12 महीने" }]
       },
-      maths_pri: { topic: "Class 1–5 Maths", topicHi: "कक्षा 1–5 गणित सूत्र", notes: [{ title: "परिमाप व क्षेत्रफल", body: "• वर्ग का परिमाप = 4 × भुजा | क्षेत्रफल = भुजा × भुजा\n• आयत का परिमाप = 2(लम्बाई + चौड़ाई) | 1 km = 1000 m, 1 m = 100 cm" }], flashcards: [{ front: "1 मीटर = ? सेमी", back: "100 cm" }], quiz: [{ q: "1 मीटर में कितने सेमी होते हैं?", options: ["10", "100", "1000"], ans: 1, exp: "100 cm" }] },
-      evs: { topic: "Class 1–5 EVS", topicHi: "कक्षा 1–5 पर्यावरण", notes: [{ title: "मानव शरीर व सौरमंडल", body: "• वयस्क शरीर में 206 हड्डियाँ होती हैं। सबसे बड़ा ग्रह बृहस्पति (Jupiter) है।" }], flashcards: [{ front: "सबसे बड़ा ग्रह?", back: "बृहस्पति (Jupiter)" }], quiz: [{ q: "मनुष्य के शरीर में कितनी हड्डियाँ होती हैं?", options: ["106", "206", "306"], ans: 1, exp: "206" }] },
-      english_pri: { topic: "Class 1–5 Grammar", topicHi: "अंग्रेज़ी व्याकरण", notes: [{ title: "Articles", body: "• 'An' vowel sound से पहले लगता है (An apple, An honest man)।" }], flashcards: [{ front: "Article before Umbrella?", back: "An" }], quiz: [{ q: "He is ___ honest man.", options: ["a", "an", "the"], ans: 1, exp: "an" }] },
-      gk_pri: { topic: "Class 1–5 GK", topicHi: "सामान्य ज्ञान", notes: [{ title: "राष्ट्रीय प्रतीक", body: "• राष्ट्रीय पशु: बाघ | पक्षी: मोर | पुष्प: कमल | सबसे बड़ा महाद्वीप: एशिया।" }], flashcards: [{ front: "सबसे बड़ा महाद्वीप?", back: "एशिया (Asia)" }], quiz: [{ q: "सबसे बड़ा महाद्वीप कौन-सा है?", options: ["अफ्रीका", "एशिया", "यूरोप"], ans: 1, exp: "एशिया" }] },
-      maths_mid: { topic: "Class 6–8 Maths", topicHi: "कक्षा 6–8 गणित", notes: [{ title: "बीजगणित व ब्याज", body: "• (a+b)² = a²+2ab+b² | a²-b² = (a+b)(a-b) | SI = (P×R×T)/100 | वृत्त क्षेत्रफल = πr²" }], flashcards: [{ front: "a² - b² = ?", back: "(a + b)(a - b)" }], quiz: [{ q: "₹1000 पर 10% दर से 2 वर्ष का साधारण ब्याज?", options: ["₹100", "₹200", "₹150"], ans: 1, exp: "₹200" }] },
-      science_mid: { topic: "Class 6–8 Science", topicHi: "कक्षा 6–8 विज्ञान", notes: [{ title: "कोशिका व दाब", body: "• माइटोकॉन्ड्रिया कोशिका का ऊर्जा घर है। दाब का SI मात्रक पास्कल (Pa) है।" }], flashcards: [{ front: "कोशिका का ऊर्जा घर?", back: "माइटोकॉन्ड्रिया" }], quiz: [{ q: "दाब का SI मात्रक?", options: ["न्यूटन", "पास्कल", "जूल"], ans: 1, exp: "पास्कल" }] },
-      sst_mid: { topic: "Class 6–8 SST", topicHi: "कक्षा 6–8 सामाजिक विज्ञान", notes: [{ title: "संविधान व 1857", body: "• संविधान 26 जनवरी 1950 को लागू हुआ। 1857 की क्रांति मेरठ से शुरू हुई।" }], flashcards: [{ front: "संविधान कब लागू हुआ?", back: "26 जनवरी 1950" }], quiz: [{ q: "1857 की क्रांति कहाँ से शुरू हुई?", options: ["दिल्ली", "मेरठ", "झाँसी"], ans: 1, exp: "मेरठ" }] },
-      english_mid: { topic: "Class 6–8 English", topicHi: "कक्षा 6–8 अंग्रेज़ी", notes: [{ title: "Passive Voice", body: "• Passive में सदैव V3 लगती है (A song is sung by her)।" }], flashcards: [{ front: "Passive में Verb Form?", back: "V3" }], quiz: [{ q: "She sings a song.", options: ["A song is sung by her.", "A song was sung."], ans: 0, exp: "is/am/are + V3" }] },
+      maths_pri: { topic: "Class 1–5 Maths (Complete course PDF में देखें)", topicHi: "कक्षा 1–5 गणित सूत्र • Complete course PDF में देखें", notes: [{ title: "परिमाप व क्षेत्रफल (Complete course PDF में देखें)", body: "• वर्ग का परिमाप = 4 × भुजा | क्षेत्रफल = भुजा × भुजा\n• आयत का परिमाप = 2(लम्बाई + चौड़ाई) | 1 km = 1000 m, 1 m = 100 cm\n• Complete course PDF में देखें।" }], flashcards: [{ front: "1 मीटर = ? सेमी", back: "100 cm" }], quiz: [{ q: "1 मीटर में कितने सेमी होते हैं?", options: ["10", "100", "1000"], ans: 1, exp: "100 cm" }] },
+      evs: { topic: "Class 1–5 EVS (Complete course PDF में देखें)", topicHi: "कक्षा 1–5 पर्यावरण • Complete course PDF में देखें", notes: [{ title: "मानव शरीर व सौरमंडल (Complete course PDF में देखें)", body: "• वयस्क शरीर में 206 हड्डियाँ होती हैं। सबसे बड़ा ग्रह बृहस्पति (Jupiter) है।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "सबसे बड़ा ग्रह?", back: "बृहस्पति (Jupiter)" }], quiz: [{ q: "मनुष्य के शरीर में कितनी हड्डियाँ होती हैं?", options: ["106", "206", "306"], ans: 1, exp: "206" }] },
+      english_pri: { topic: "Class 1–5 Grammar (Complete course PDF में देखें)", topicHi: "अंग्रेज़ी व्याकरण • Complete course PDF में देखें", notes: [{ title: "Articles (Complete course PDF में देखें)", body: "• 'An' vowel sound से पहले लगता है (An apple, An honest man)।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "Article before Umbrella?", back: "An" }], quiz: [{ q: "He is ___ honest man.", options: ["a", "an", "the"], ans: 1, exp: "an" }] },
+      gk_pri: { topic: "Class 1–5 GK (Complete course PDF में देखें)", topicHi: "सामान्य ज्ञान • Complete course PDF में देखें", notes: [{ title: "राष्ट्रीय प्रतीक (Complete course PDF में देखें)", body: "• राष्ट्रीय पशु: बाघ | पक्षी: मोर | पुष्प: कमल | सबसे बड़ा महाद्वीप: एशिया।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "सबसे बड़ा महाद्वीप?", back: "एशिया (Asia)" }], quiz: [{ q: "सबसे बड़ा महाद्वीप कौन-सा है?", options: ["अफ्रीका", "एशिया", "यूरोप"], ans: 1, exp: "एशिया" }] },
+      maths_mid: { topic: "Class 6–8 Maths (Complete course PDF में देखें)", topicHi: "कक्षा 6–8 गणित • Complete course PDF में देखें", notes: [{ title: "बीजगणित व ब्याज (Complete course PDF में देखें)", body: "• (a+b)² = a²+2ab+b² | a²-b² = (a+b)(a-b) | SI = (P×R×T)/100 | वृत्त क्षेत्रफल = πr²\n• Complete course PDF में देखें।" }], flashcards: [{ front: "a² - b² = ?", back: "(a + b)(a - b)" }], quiz: [{ q: "₹1000 पर 10% दर से 2 वर्ष का साधारण ब्याज?", options: ["₹100", "₹200", "₹150"], ans: 1, exp: "₹200" }] },
+      science_mid: { topic: "Class 6–8 Science (Complete course PDF में देखें)", topicHi: "कक्षा 6–8 विज्ञान • Complete course PDF में देखें", notes: [{ title: "कोशिका व दाब (Complete course PDF में देखें)", body: "• माइटोकॉन्ड्रिया कोशिका का ऊर्जा घर है। दाब का SI मात्रक पास्कल (Pa) है।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "कोशिका का ऊर्जा घर?", back: "माइटोकॉन्ड्रिया" }], quiz: [{ q: "दाब का SI मात्रक?", options: ["न्यूटन", "पास्कल", "जूल"], ans: 1, exp: "पास्कल" }] },
+      sst_mid: { topic: "Class 6–8 SST (Complete course PDF में देखें)", topicHi: "कक्षा 6–8 सामाजिक विज्ञान • Complete course PDF में देखें", notes: [{ title: "संविधान व 1857 (Complete course PDF में देखें)", body: "• संविधान 26 जनवरी 1950 को लागू हुआ। 1857 की क्रांति मेरठ से शुरू हुई।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "संविधान कब लागू हुआ?", back: "26 जनवरी 1950" }], quiz: [{ q: "1857 की क्रांति कहाँ से शुरू हुई?", options: ["दिल्ली", "मेरठ", "झाँसी"], ans: 1, exp: "मेरठ" }] },
+      english_mid: { topic: "Class 6–8 English (Complete course PDF में देखें)", topicHi: "कक्षा 6–8 अंग्रेज़ी • Complete course PDF में देखें", notes: [{ title: "Passive Voice (Complete course PDF में देखें)", body: "• Passive में सदैव V3 लगती है (A song is sung by her)।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "Passive में Verb Form?", back: "V3" }], quiz: [{ q: "She sings a song.", options: ["A song is sung by her.", "A song was sung."], ans: 0, exp: "is/am/are + V3" }] },
 
       maths_10: {
-        topic: "UP Board Class 10 Maths + 5-Year Solved Papers",
-        topicHi: "यूपी बोर्ड कक्षा 10 गणित सूत्र + 5 साल के हल प्रश्न-पत्र",
+        topic: "UP Board Class 10 Maths (Complete course PDF में देखें)",
+        topicHi: "यूपी बोर्ड कक्षा 10 गणित • Complete course PDF में देखें",
         notes: [
-          { title: "1. सूत्र व परीक्षा पैटर्न (70 + 30 अंक)", body: "• OMR पर 20 MCQ + 50 अंक वर्णनात्मक | श्रीधराचार्य सूत्र: x = [-b ± √(b² - 4ac)] / 2a | sin²θ + cos²θ = 1" },
+          { title: "1. सूत्र व परीक्षा पैटर्न • Complete course PDF में देखें", body: "• OMR पर 20 MCQ + 50 अंक वर्णनात्मक | श्रीधराचार्य सूत्र: x = [-b ± √(b² - 4ac)] / 2a | sin²θ + cos²θ = 1\n• Complete course PDF में देखें (विस्तृत हल व अध्याय नोट्स)।" },
           { title: "2026 & 2025 Solved Paper (UP Board Class 10)", body: "• Q (2026): यदि 3x² - 12x + k = 0 के मूल बराबर हैं, तो k ज्ञात करें।\n  हल: D = b² - 4ac = 0 => (-12)² - 4(3)(k) = 0 => 144 = 12k => k = 12.\n• Q (2025): 3.5 सेमी त्रिज्या व 12 सेमी ऊँचाई वाले शंकु की तिर्यक ऊँचाई (l) व आयतन ज्ञात करें।\n  हल: l = √(3.5² + 12²) = 12.5 सेमी | आयतन = (1/3)πr²h = 154 घन सेमी।" },
           { title: "2024, 2023 & 2022 Solved Papers (UP Board Class 10)", body: "• Q (2024): HCF = 23, LCM = 1449, एक संख्या = 161, दूसरी संख्या ज्ञात करें।\n  हल: (23 × 1449) / 161 = 207.\n• Q (2023/2022): समांतर श्रेणी 3, 8, 13, 18... का कौन-सा पद 78 है?\n  हल: 3 + (n - 1)×5 = 78 => n = 16वाँ पद।" }
         ],
@@ -587,10 +736,10 @@
         quiz: [{ q: "UP Board 10th में OMR पर कितने MCQ आते हैं?", options: ["10", "20", "30", "50"], ans: 1, exp: "20 MCQ" }, { q: "यदि sin A = 3/5 है, तो cos A?", options: ["4/5", "3/4", "5/3"], ans: 0, exp: "4/5" }]
       },
       science_10: {
-        topic: "UP Board Class 10 Science + 5-Year Solved Papers",
-        topicHi: "यूपी बोर्ड कक्षा 10 विज्ञान + 5 साल के हल प्रश्न-पत्र",
+        topic: "UP Board Class 10 Science (Complete course PDF में देखें)",
+        topicHi: "यूपी बोर्ड कक्षा 10 विज्ञान • Complete course PDF में देखें",
         notes: [
-          { title: "1. महत्वपूर्ण सूत्र व रासायनिक नाम", body: "• शुद्ध जल pH = 7 | POP: CaSO₄·½H₂O | दर्पण सूत्र: 1/f = 1/v + 1/u | ओम नियम: V = IR" },
+          { title: "1. महत्वपूर्ण सूत्र व रासायनिक नाम • Complete course PDF में देखें", body: "• शुद्ध जल pH = 7 | POP: CaSO₄·½H₂O | दर्पण सूत्र: 1/f = 1/v + 1/u | ओम नियम: V = IR\n• Complete course PDF में देखें।" },
           { title: "2026 & 2025 Solved Paper (UP Board Science)", body: "• Q (2026): निकट दृष्टि दोष (Myopia) का कारण व निवारण लिखिए।\n  हल: दूर की वस्तु स्पष्ट न दिखना; निवारण हेतु उचित फोकस दूरी का अवतल लेंस (Concave Lens) प्रयुक्त होता है।\n• Q (2025): बेकिंग सोडा बनाने की समीकरण लिखिए।\n  हल: Na₂CO₃ + H₂O + CO₂ → 2NaHCO₃ (सोडियम बाइकार्बोनेट)।" },
           { title: "2024, 2023 & 2022 Solved Papers (UP Board Science)", body: "• Q (2024/2022): 20 सेमी फोकस दूरी के उत्तल लेंस से 30 सेमी दूर रखी वस्तु का प्रतिबिंब कहाँ बनेगा?\n  हल: 1/v - 1/(-30) = 1/20 => 1/v = 1/60 => v = +60 सेमी (वास्तविक व उल्टा)।" }
         ],
@@ -598,25 +747,25 @@
         quiz: [{ q: "शुद्ध जल का pH मान?", options: ["0", "5", "7", "14"], ans: 2, exp: "7" }]
       },
       sst_10: {
-        topic: "Class 10 SST + 5-Year Solved Papers",
-        topicHi: "कक्षा 10 सामाजिक विज्ञान + 5 साल के हल प्रश्न-पत्र",
-        notes: [{ title: "2022–2026 Solved Questions (UP Board SST)", body: "• असहयोग आंदोलन (1920): 5 फरवरी 1922 को चौरी-चौरा कांड के कारण गांधीजी ने वापस लिया।\n• जलियाँवाला बाग हत्याकांड: 13 अप्रैल 1919 (अमृतसर) | भारत छोड़ो आंदोलन: अगस्त 1942 | सबसे उपजाऊ मिट्टी: जलोढ़ मिट्टी।" }],
+        topic: "Class 10 SST (Complete course PDF में देखें)",
+        topicHi: "कक्षा 10 सामाजिक विज्ञान • Complete course PDF में देखें",
+        notes: [{ title: "2022–2026 Solved Questions • Complete course PDF में देखें", body: "• असहयोग आंदोलन (1920): 5 फरवरी 1922 को चौरी-चौरा कांड के कारण गांधीजी ने वापस लिया।\n• जलियाँवाला बाग हत्याकांड: 13 अप्रैल 1919 (अमृतसर) | भारत छोड़ो आंदोलन: अगस्त 1942 | सबसे उपजाऊ मिट्टी: जलोढ़ मिट्टी।\n• Complete course PDF में देखें।" }],
         flashcards: [{ front: "जलियाँवाला बाग हत्याकांड कब हुआ?", back: "13 अप्रैल 1919" }],
         quiz: [{ q: "भारत छोड़ो आंदोलन कब शुरू हुआ?", options: ["1920", "1930", "1942"], ans: 2, exp: "1942" }]
       },
       english_10: {
-        topic: "Class 10 English + 5-Year Grammar Solutions",
-        topicHi: "कक्षा 10 अंग्रेज़ी + 5 साल के हल प्रश्न",
-        notes: [{ title: "2022–2026 Solved Grammar (UP Board English)", body: "• Direct (2026): The teacher said to the boys, \"Work hard.\"\n  Indirect: The teacher advised the boys to work hard.\n• Active (2025): Who taught you English?\n  Passive: By whom were you taught English?" }],
+        topic: "Class 10 English (Complete course PDF में देखें)",
+        topicHi: "कक्षा 10 अंग्रेज़ी • Complete course PDF में देखें",
+        notes: [{ title: "2022–2026 Solved Grammar • Complete course PDF में देखें", body: "• Direct (2026): The teacher said to the boys, \"Work hard.\"\n  Indirect: The teacher advised the boys to work hard.\n• Active (2025): Who taught you English?\n  Passive: By whom were you taught English?\n• Complete course PDF में देखें।" }],
         flashcards: [{ front: "'Tomorrow' in Indirect Speech?", back: "The next day" }],
         quiz: [{ q: "Ram said, \"I play football.\"", options: ["Ram said that he played football.", "Ram said he play."], ans: 0, exp: "Simple Past" }]
       },
 
       physics: {
-        topic: "Class 12 Physics (Chapters 1–8) + 5-Year Solved Papers",
-        topicHi: "कक्षा 12 भौतिक विज्ञान (अध्याय 1–8) + 5 साल के हल प्रश्न-पत्र",
+        topic: "Class 12 Physics (Complete course PDF में देखें)",
+        topicHi: "कक्षा 12 भौतिक विज्ञान • Complete course PDF में देखें",
         notes: [
-          { title: "1. प्रमुख सूत्र (70 लिखित + 30 प्रयोगात्मक)", body: "• कूलॉम बल: F = (1/4πε₀)(q₁q₂/r²) | गॉस प्रमेय: Φ = q/ε₀ | डी-ब्रोग्ली: λ = h/mv\n• ओम का नियम: V = IR | बायो-सेवर्ट: dB = (μ₀/4π)(I dl sinθ / r²) | अनुनाद आवृत्ति: fr = 1 / [2π√(LC)]" },
+          { title: "1. प्रमुख सूत्र • Complete course PDF में देखें", body: "• कूलॉम बल: F = (1/4πε₀)(q₁q₂/r²) | गॉस प्रमेय: Φ = q/ε₀ | डी-ब्रोग्ली: λ = h/mv\n• ओम का नियम: V = IR | बायो-सेवर्ट: dB = (μ₀/4π)(I dl sinθ / r²) | अनुनाद आवृत्ति: fr = 1 / [2π√(LC)]\n• Complete course PDF में देखें।" },
           { title: "2026 & 2025 Solved Paper (UP Board Class 12 Physics)", body: "• Q (2026): अनंत विस्तार की समतल आवेशित चादर के निकट वैद्युत क्षेत्र की तीव्रता?\n  हल: गॉस प्रमेय से E = σ / (2ε₀)।\n• Q (2025): व्हीटस्टोन सेतु के संतुलन की शर्त व ट्रांसफॉर्मर का सिद्धांत लिखिए।\n  हल: संतुलन शर्त P/Q = R/S; ट्रांसफॉर्मर अन्योन्य प्रेरण (Mutual Induction) पर कार्य करता है।" },
           { title: "2024, 2023 & 2022 Solved Papers (UP Board Physics)", body: "• Q (2024/2023): धारावाही वृत्ताकार कुंडली के केंद्र पर चुंबकीय क्षेत्र: B = μ₀NI / (2r)।\n• बोर की स्थायी कक्षा में इलेक्ट्रॉन का कोणीय संवेग: mvr = nh / (2π)।" }
         ],
@@ -624,19 +773,13 @@
         quiz: [{ q: "वैद्युत फ्लक्स (Φ) का SI मात्रक?", options: ["N·m²/C", "N/C", "फैरड"], ans: 0, exp: "N·m²/C" }, { q: "ट्रांसफॉर्मर किस सिद्धांत पर कार्य करता है?", options: ["स्वप्रेरण", "अन्योन्य प्रेरण", "प्रकाश वैद्युत प्रभाव"], ans: 1, exp: "अन्योन्य प्रेरण (Mutual Induction)" }]
       },
       chemistry: {
-        topic: "UP Board Class 12 Chemistry — All Chapters (1 to 10) Notes",
-        topicHi: "UP Board कक्षा 12 रसायन विज्ञान — अध्याय 1 से 10 संपूर्ण नोट्स",
+        topic: "UP Board Class 12 Chemistry (Complete course PDF में देखें)",
+        topicHi: "UP Board कक्षा 12 रसायन विज्ञान • Complete course PDF में देखें",
         notes: [
-          { title: "अध्याय 1: विलयन (Solutions) — सूत्र व मुख्य टॉपिक्स", body: "• मोलरता (M) = (wB × 1000) / (MB × VmL) | मोललता (m) = (wB × 1000) / (MB × wA)\n• हेनरी का नियम: p = KH · x (सोडा वाटर, गहरे समुद्र में गोताखोरी व एनोक्सिया में अनुप्रयोग)\n• राउल्ट का नियम: वाष्प दाब का आपेक्षिक अवनमन विलेय के मोल अंश के बराबर होता है। आदर्श व अनादर्श विलयन, स्थिरक्वाथी मिश्रण (Azeotropes)\n• अणुसंख्य गुणधर्म: (1) क्वथनांक उन्नयन ΔTb = i·Kb·m (2) हिमांक अवनमन ΔTf = i·Kf·m (3) परासरण दाब π = i·C·R·T (वांट हॉफ गुणांक i)" },
-          { title: "अध्याय 2: वैद्युतरसायन (Electrochemistry) — सूत्र व नियम", body: "• मानक सेल विभव: E°cell = E°cathode − E°anode | मानक गिब्स ऊर्जा: ΔG° = −n · F · E°cell (F = 96500 C/mol)\n• नर्नस्ट समीकरण (298 K पर): Ecell = E°cell − (0.0591 / n) log Q\n• मोलर चालकता: Λm = (κ × 1000) / M | कोलराउश का नियम: Λ°m = ν+λ°+ + ν−λ°− (दुर्बल वैद्युत-अपघट्य की वियोजन मात्रा α ज्ञात करने में)\n• फैराडे के वैद्युत-अपघटन नियम (w = Z·I·t), सीसा संचायक बैटरी, H₂–O₂ ईंधन सेल एवं संक्षारण" },
-          { title: "अध्याय 3: रासायनिक बलगतिकी (Chemical Kinetics)", body: "• शून्य कोटि अभिक्रिया: वेग नियम Rate = k, मात्रक mol L⁻¹ s⁻¹, k = ([R]₀ − [R]) / t, अर्द्ध-आयु t₁/₂ = [R]₀ / (2k)\n• प्रथम कोटि अभिक्रिया: Rate = k[R]¹, मात्रक s⁻¹ या min⁻¹, k = (2.303 / t) log([R]₀ / [R]), अर्द्ध-आयु t₁/₂ = 0.693 / k (सांद्रता से स्वतंत्र)\n• अभिक्रिया की कोटि व आण्विकता में अंतर, छद्म प्रथम कोटि अभिक्रिया, आर्नेहियस समीकरण व सक्रियण ऊर्जा (Ea)" },
-          { title: "अध्याय 4: d- एवं f-ब्लॉक के तत्व (d- and f-Block Elements)", body: "• Zn, Cd, Hg संक्रमण तत्व नहीं हैं क्योंकि इनकी सामान्य अवस्था में d-कक्षक पूर्णतः भरे (d¹⁰) होते हैं।\n• चुम्बकीय आघूर्ण: μ = √[n(n+2)] BM | अयुग्मित d-इलेक्ट्रॉन व d–d संक्रमण के कारण रंगीन आयन बनते हैं।\n• लैन्थेनॉयड आकुंचन: 4f-इलेक्ट्रॉन के दुर्बल परिरक्षण प्रभाव (Poor Shielding Effect) के कारण परमाण्वीय त्रिज्या में कमी।\n• पोटैशियम डाइक्रोमेट (K₂Cr₂O₇) व पोटैशियम परमैंगनेट (KMnO₄) का विरचन एवं ऑक्सीकारक गुण" },
-          { title: "अध्याय 5: उपसहसंयोजन यौगिक (Coordination Compounds)", body: "• वर्नर का सिद्धांत: प्राथमिक संयोजकता (आयननीय, ऑक्सीकरण संख्या) व द्वितीयक संयोजकता (अनायननीय, उपसहसंयोजन संख्या)\n• VBT संकरण व ज्यामिति: sp³ → चतुष्फलकीय ([NiCl₄]²⁻) | dsp² → वर्ग समतलीय ([Ni(CN)₄]²⁻) | d²sp³ / sp³d² → अष्टफलकीय ([Fe(CN)₆]⁴⁻, [CoF₆]³⁻)\n• समावयवता (आयनन, हाइड्रेट, बंधनी, ज्यामितीय व प्रकाशिक) एवं क्रिस्टल क्षेत्र सिद्धांत (CFT: Δo व Δt)" },
-          { title: "अध्याय 6: हैलोऐल्केन तथा हैलोऐरीन (Haloalkanes & Haloarenes)", body: "• SN1 व SN2 क्रियाविधि में अंतर (SN1: दो पद, कार्बधनायन मध्यवर्ती, रेसिमीकरण; SN2: एक पद, विन्यास का प्रतिलोमन)\n• सैंडमायर अभिक्रिया: बेन्जीन डाइऐजोनियम क्लोराइड + Cu₂X₂/HX → क्लोरो/ब्रोमोबेन्जीन\n• फिंकेल्स्टाइन अभिक्रिया: R–X + NaI (शुष्क ऐसीटोन) → R–I + NaX | स्वाट्स अभिक्रिया (फ्लुओरोऐल्केन निर्माण)\n• वुर्ट्ज़-फिटिग अभिक्रिया: ऐरिल हैलाइड + ऐल्किल हैलाइड + 2Na (शुष्क ईथर) → ऐल्किलबेन्जीन | सेटजेफ नियम (β-विलोपन)" },
-          { title: "अध्याय 7: ऐल्कोहॉल, फीनॉल एवं ईथर (Alcohols, Phenols & Ethers)", body: "• ल्यूकास परीक्षण (सांद्र HCl + निर्जल ZnCl₂) द्वारा 1°, 2° व 3° ऐल्कोहॉल की पहचान; सांद्र H₂SO₄ द्वारा एथनॉल का निर्जलीकरण\n• फीनॉल की अम्लीय प्रकृति (अनुनाद द्वारा फीनॉक्साइड आयन का स्थायित्व)\n• कोल्बे अभिक्रिया: सोडियम फीनॉक्साइड + CO₂ (400 K, 4–7 atm) → सैलिसिलिक अम्ल\n• रीमर-टीमन अभिक्रिया: फीनॉल + CHCl₃ + जलीय NaOH → सैलिसिलऐल्डिहाइड\n• विलियमसन संश्लेषण: R–X + R'–ONa → ईथर (R–O–R')" },
-          { title: "अध्याय 8: ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल", body: "• रोजेनमुंड अपचयन: ऐसिल क्लोराइड + H₂ (Pd-BaSO₄) → ऐल्डिहाइड | स्टीफन व इटार्ड अभिक्रिया\n• ऐल्डॉल संघनन: α-H युक्त ऐल्डिहाइड/कीटोन + तनु NaOH → β-हाइड्रॉक्सी ऐल्डिहाइड/कीटोन\n• कैनिजारो अभिक्रिया: α-H विहीन ऐल्डिहाइड (HCHO, C₆H₅CHO) + सांद्र NaOH → ऐल्कोहॉल + अम्ल का लवण\n• HVZ अभिक्रिया: α-H युक्त कार्बोक्सिलिक अम्ल + X₂ / लाल P → α-हैलोकार्बोक्सिलिक अम्ल | टॉलेन व फेहलिंग परीक्षण" },
-          { title: "अध्याय 9: ऐमीन (Amines) — नामित अभिक्रियाएँ व परीक्षण", body: "• हॉफमान ब्रोमेमाइड अभिक्रिया: ऐमाइड (R–CONH₂) + Br₂ + 4NaOH → एक कम कार्बन वाला 1° ऐमीन (R–NH₂)\n• गैब्रिएल थैलिमाइड संश्लेषण: केवल शुद्ध ऐलिफैटिक प्राथमिक ऐमीन (1°) का निर्माण\n• कार्बिलऐमीन परीक्षण: 1° ऐमीन + CHCl₃ + 3KOH → दुर्गन्धयुक्त आइसोसायनाइड (R–NC)\n• हिन्सबर्ग अभिकर्मक (बेन्जीनसल्फोनिल क्लोराइड) द्वारा 1°, 2° व 3° ऐमीन में विभेद; युग्मन अभिक्रिया (ऐजो रंजक)" },
-          { title: "अध्याय 10: जैव-अणु (Biomolecules)", body: "• ग्लूकोज की अभिक्रियाएँ (HI, Br₂ जल, सांद्र HNO₃, HCN, NH₂OH), सुक्रोज (प्रतीप शर्करा), स्टार्च व सेलुलोज\n• प्रोटीन: आवश्यक व अनावश्यक ऐमीनो अम्ल, ज्विटर आयन (Zwitter Ion), पेप्टाइड आबंध व प्रोटीन का विकृतीकरण (Denaturation)\n• विटामिन: जल में घुलनशील (B, C) व वसा में घुलनशील (A, D, E, K)\n• DNA vs RNA: DNA में β-D-2-डीऑक्सीराइबोज शर्करा व थायमीन (T) क्षारक (द्विकुंडलित); RNA में β-D-राइबोज व यूरेसिल (U) (एकल रज्जुक)" }
+          { title: "अध्याय 1: विलयन (Solutions) • Complete course PDF में देखें", body: "• मोलरता (M) = (wB × 1000) / (MB × VmL) | मोललता (m) = (wB × 1000) / (MB × wA)\n• हेनरी का नियम: p = KH · x | राउल्ट का नियम व अणुसंख्य गुणधर्म (ΔTb, ΔTf, π)\n• Complete course PDF में देखें।" },
+          { title: "अध्याय 2: वैद्युतरसायन (Electrochemistry)", body: "• मानक सेल विभव: E°cell = E°cathode − E°anode | मानक गिब्स ऊर्जा: ΔG° = −n · F · E°cell\n• नर्नस्ट समीकरण (298 K): Ecell = E°cell − (0.0591 / n) log Q | कोलराउश व फैराडे नियम।" },
+          { title: "अध्याय 3–5: बलगतिकी, d/f-ब्लॉक व उपसहसंयोजन", body: "• प्रथम कोटि अर्द्ध-आयु: t₁/₂ = 0.693 / k | चुम्बकीय आघूर्ण: μ = √[n(n+2)] BM\n• वर्नर सिद्धांत, VBT संकरण, समावयवता व CFT।" },
+          { title: "अध्याय 6–10: कार्बनिक रसायन व जैव-अणु", body: "• SN1/SN2, सैंडमायर, कोल्बे, रीमर-टीमन, विलियमसन, ऐल्डॉल, कैनिजारो, हॉफमान ब्रोमेमाइड, कार्बिलऐमीन\n• ग्लूकोज, प्रोटीन, विटामिन व DNA vs RNA।" }
         ],
         flashcards: [
           { front: "प्रथम कोटि अभिक्रिया की अर्द्ध-आयु?", back: "t₁/₂ = 0.693 / k" },
@@ -653,27 +796,27 @@
         ]
       },
       maths_12: {
-        topic: "Class 12 Maths + 5-Year Solved Papers (2022–2026)",
-        topicHi: "कक्षा 12 गणित + 5 साल के हल प्रश्न-पत्र",
-        notes: [{ title: "2022–2026 Solved Questions (UP Board Maths 12)", body: "• सूत्र: d/dx(xⁿ) = n·xⁿ⁻¹ | ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C | A⁻¹ = adj(A)/|A|\n• Q (2025): समाकलन ∫₀^(π/2) [√sin x / (√sin x + √cos x)] dx का मान ज्ञात कीजिए।\n  हल: गुणधर्म ∫₀ᵃ f(x)dx = ∫₀ᵃ f(a-x)dx लगाने पर 2I = π/2 => I = π/4." }],
+        topic: "Class 12 Maths (Complete course PDF में देखें)",
+        topicHi: "कक्षा 12 गणित • Complete course PDF में देखें",
+        notes: [{ title: "2022–2026 Solved Questions • Complete course PDF में देखें", body: "• सूत्र: d/dx(xⁿ) = n·xⁿ⁻¹ | ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C | A⁻¹ = adj(A)/|A|\n• Q (2025): समाकलन ∫₀^(π/2) [√sin x / (√sin x + √cos x)] dx = π/4.\n• Complete course PDF में देखें।" }],
         flashcards: [{ front: "आव्यूह A के व्युत्क्रम का सूत्र?", back: "A⁻¹ = adj(A) / |A|" }],
         quiz: [{ q: "sin(2x) का अवकलन क्या होगा?", options: ["cos(2x)", "2 cos(2x)", "-2 cos(2x)"], ans: 1, exp: "2 cos(2x)" }]
       },
       biology: {
-        topic: "Class 12 Biology + 5-Year Solved Papers (2022–2026)",
-        topicHi: "कक्षा 12 जीव विज्ञान + 5 साल के हल प्रश्न-पत्र",
-        notes: [{ title: "2022–2026 Solved Questions (UP Board Biology)", body: "• DNA का द्विकुंडलित मॉडल वॉटसन एवं क्रिक ने दिया; प्रतिबंधन एंडोन्यूक्लिएज को 'आणविक कैंची' कहते हैं।\n• Q (2025): द्विनिषेचन (Double Fertilization) क्या है? हल: सत्य निषेचन + त्रिसंलयन (आवृतबीजी पौधों में)।" }],
+        topic: "Class 12 Biology (Complete course PDF में देखें)",
+        topicHi: "कक्षा 12 जीव विज्ञान • Complete course PDF में देखें",
+        notes: [{ title: "2022–2026 Solved Questions • Complete course PDF में देखें", body: "• DNA का द्विकुंडलित मॉडल वॉटसन एवं क्रिक ने दिया; प्रतिबंधन एंडोन्यूक्लिएज को 'आणविक कैंची' कहते हैं।\n• Q (2025): द्विनिषेचन (Double Fertilization) क्या है? हल: सत्य निषेचन + त्रिसंलयन।\n• Complete course PDF में देखें।" }],
         flashcards: [{ front: "'आणविक कैंची' किस एंजाइम को कहते हैं?", back: "प्रतिबंधन एंडोन्यूक्लिएज" }],
         quiz: [{ q: "DNA में एडेनीन (A) किससे जुड़ता है?", options: ["ग्वानीन", "साइटोसीन", "थायमीन (T)"], ans: 2, exp: "A=T" }]
       },
-      accountancy: { topic: "Class 11–12 Accountancy", topicHi: "कक्षा 11–12 लेखाशास्त्र", notes: [{ title: "लेखांकन समीकरण", body: "• Assets = Liabilities + Capital | Real Account: आने वाली वस्तु डेबिट, जाने वाली क्रेडिट।" }], flashcards: [{ front: "लेखांकन समीकरण?", back: "Assets = Liabilities + Capital" }], quiz: [{ q: "Real Account में किसे डेबिट करते हैं?", options: ["जो बाहर जाए", "जो व्यापार में आए"], ans: 1, exp: "आने वाली वस्तु" }] },
-      economics: { topic: "Class 11–12 Economics", topicHi: "कक्षा 11–12 अर्थशास्त्र", notes: [{ title: "राष्ट्रीय आय व RBI", body: "• भारत का केंद्रीय बैंक भारतीय रिज़र्व बैंक (RBI) है।" }], flashcards: [{ front: "भारत का केंद्रीय बैंक?", back: "RBI" }], quiz: [{ q: "कीमत बढ़ने पर मांग?", options: ["बढ़ती है", "घटती है"], ans: 1, exp: "घटती है" }] },
-      bst: { topic: "Class 11–12 Business Studies", topicHi: "कक्षा 11–12 व्यावसायिक अध्ययन", notes: [{ title: "प्रबंध के सिद्धांत", body: "• हेनरी फेयोल ने प्रबंध के 14 सिद्धांत दिए; नियोजन (Planning) पहला कार्य है।" }], flashcards: [{ front: "प्रबंध के 14 सिद्धांत किसने दिए?", back: "हेनरी फेयोल" }], quiz: [{ q: "प्रबंध का पहला कार्य?", options: ["नियंत्रण", "नियोजन (Planning)"], ans: 1, exp: "नियोजन" }] },
-      maths_com: { topic: "Class 11–12 Applied Maths", topicHi: "कक्षा 11–12 व्यावहारिक गणित", notes: [{ title: "चक्रवृद्धि ब्याज", body: "• A = P(1 + R/100)ⁿ" }], flashcards: [{ front: "चक्रवृद्धि मिश्रधन सूत्र?", back: "A = P(1 + R/100)ⁿ" }], quiz: [{ q: "2, 5, 8, 10, 12 की माध्यिका?", options: ["5", "8", "10"], ans: 1, exp: "8" }] },
-      history: { topic: "Class 11–12 History", topicHi: "कक्षा 11–12 इतिहास", notes: [{ title: "हड़प्पा व मौर्य काल", body: "• विशाल स्नानागार मोहनजोदड़ो में मिला; कलिंग युद्ध 261 ई.पू. में हुआ।" }], flashcards: [{ front: "कलिंग युद्ध कब हुआ?", back: "261 ईसा पूर्व" }], quiz: [{ q: "विशाल स्नानागार कहाँ मिला?", options: ["हड़प्पा", "मोहनजोदड़ो"], ans: 1, exp: "मोहनजोदड़ो" }] },
-      polsci: { topic: "Class 11–12 Political Science", topicHi: "कक्षा 11–12 राजनीति विज्ञान", notes: [{ title: "संसद व संयुक्त राष्ट्र", body: "• संयुक्त राष्ट्र संघ (UN) की स्थापना 24 अक्टूबर 1945 को हुई।" }], flashcards: [{ front: "UN की स्थापना कब हुई?", back: "24 अक्टूबर 1945" }], quiz: [{ q: "लोकसभा सांसद बनने की न्यूनतम आयु?", options: ["18", "21", "25 वर्ष"], ans: 2, exp: "25 वर्ष" }] },
-      geography: { topic: "Class 11–12 Geography", topicHi: "कक्षा 11–12 भूगोल", notes: [{ title: "फसलें व पृथ्वी", body: "• खरीफ: धान, मक्का | रबी: गेहूँ, सरसों।" }], flashcards: [{ front: "गेहूँ किस ऋतु की फसल है?", back: "रबी फसल" }], quiz: [{ q: "खरीफ फसल कौन-सी है?", options: ["गेहूँ", "धान (चावल)"], ans: 1, exp: "धान" }] },
-      psychology: { topic: "Class 11–12 Psychology", topicHi: "कक्षा 11–12 मनोविज्ञान", notes: [{ title: "बुद्धिलब्धि (IQ)", body: "• IQ = (मानसिक आयु / वास्तविक आयु) × 100" }], flashcards: [{ front: "IQ का सूत्र?", back: "(MA / CA) × 100" }], quiz: [{ q: "MA = CA होने पर IQ कितना होगा?", options: ["50", "100", "120"], ans: 1, exp: "100" }] }
+      accountancy: { topic: "Class 11–12 Accountancy (Complete course PDF में देखें)", topicHi: "कक्षा 11–12 लेखाशास्त्र • Complete course PDF में देखें", notes: [{ title: "लेखांकन समीकरण • Complete course PDF में देखें", body: "• Assets = Liabilities + Capital | Real Account: आने वाली वस्तु डेबिट, जाने वाली क्रेडिट।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "लेखांकन समीकरण?", back: "Assets = Liabilities + Capital" }], quiz: [{ q: "Real Account में किसे डेबिट करते हैं?", options: ["जो बाहर जाए", "जो व्यापार में आए"], ans: 1, exp: "आने वाली वस्तु" }] },
+      economics: { topic: "Class 11–12 Economics (Complete course PDF में देखें)", topicHi: "कक्षा 11–12 अर्थशास्त्र • Complete course PDF में देखें", notes: [{ title: "राष्ट्रीय आय व RBI • Complete course PDF में देखें", body: "• भारत का केंद्रीय बैंक भारतीय रिज़र्व बैंक (RBI) है।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "भारत का केंद्रीय बैंक?", back: "RBI" }], quiz: [{ q: "कीमत बढ़ने पर मांग?", options: ["बढ़ती है", "घटती है"], ans: 1, exp: "घटती है" }] },
+      bst: { topic: "Class 11–12 Business Studies (Complete course PDF में देखें)", topicHi: "कक्षा 11–12 व्यावसायिक अध्ययन • Complete course PDF में देखें", notes: [{ title: "प्रबंध के सिद्धांत • Complete course PDF में देखें", body: "• हेनरी फेयोल ने प्रबंध के 14 सिद्धांत दिए; नियोजन (Planning) पहला कार्य है।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "प्रबंध के 14 सिद्धांत किसने दिए?", back: "हेनरी फेयोल" }], quiz: [{ q: "प्रबंध का पहला कार्य?", options: ["नियंत्रण", "नियोजन (Planning)"], ans: 1, exp: "नियोजन" }] },
+      maths_com: { topic: "Class 11–12 Applied Maths (Complete course PDF में देखें)", topicHi: "कक्षा 11–12 व्यावहारिक गणित • Complete course PDF में देखें", notes: [{ title: "चक्रवृद्धि ब्याज • Complete course PDF में देखें", body: "• A = P(1 + R/100)ⁿ\n• Complete course PDF में देखें।" }], flashcards: [{ front: "चक्रवृद्धि मिश्रधन सूत्र?", back: "A = P(1 + R/100)ⁿ" }], quiz: [{ q: "2, 5, 8, 10, 12 की माध्यिका?", options: ["5", "8", "10"], ans: 1, exp: "8" }] },
+      history: { topic: "Class 11–12 History (Complete course PDF में देखें)", topicHi: "कक्षा 11–12 इतिहास • Complete course PDF में देखें", notes: [{ title: "हड़प्पा व मौर्य काल • Complete course PDF में देखें", body: "• विशाल स्नानागार मोहनजोदड़ो में मिला; कलिंग युद्ध 261 ई.पू. में हुआ।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "कलिंग युद्ध कब हुआ?", back: "261 ईसा पूर्व" }], quiz: [{ q: "विशाल स्नानागार कहाँ मिला?", options: ["हड़प्पा", "मोहनजोदड़ो"], ans: 1, exp: "मोहनजोदड़ो" }] },
+      polsci: { topic: "Class 11–12 Political Science (Complete course PDF में देखें)", topicHi: "कक्षा 11–12 राजनीति विज्ञान • Complete course PDF में देखें", notes: [{ title: "संसद व संयुक्त राष्ट्र • Complete course PDF में देखें", body: "• संयुक्त राष्ट्र संघ (UN) की स्थापना 24 अक्टूबर 1945 को हुई।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "UN की स्थापना कब हुई?", back: "24 अक्टूबर 1945" }], quiz: [{ q: "लोकसभा सांसद बनने की न्यूनतम आयु?", options: ["18", "21", "25 वर्ष"], ans: 2, exp: "25 वर्ष" }] },
+      geography: { topic: "Class 11–12 Geography (Complete course PDF में देखें)", topicHi: "कक्षा 11–12 भूगोल • Complete course PDF में देखें", notes: [{ title: "फसलें व पृथ्वी • Complete course PDF में देखें", body: "• खरीफ: धान, मक्का | रबी: गेहूँ, सरसों।\n• Complete course PDF में देखें।" }], flashcards: [{ front: "गेहूँ किस ऋतु की फसल है?", back: "रबी फसल" }], quiz: [{ q: "खरीफ फसल कौन-सी है?", options: ["गेहूँ", "धान (चावल)"], ans: 1, exp: "धान" }] },
+      psychology: { topic: "Class 11–12 Psychology (Complete course PDF में देखें)", topicHi: "कक्षा 11–12 मनोविज्ञान • Complete course PDF में देखें", notes: [{ title: "बुद्धिलब्धि (IQ) • Complete course PDF में देखें", body: "• IQ = (मानसिक आयु / वास्तविक आयु) × 100\n• Complete course PDF में देखें।" }], flashcards: [{ front: "IQ का सूत्र?", back: "(MA / CA) × 100" }], quiz: [{ q: "MA = CA होने पर IQ कितना होगा?", options: ["50", "100", "120"], ans: 1, exp: "100" }] }
     };
 
     const DEFAULT_DRIVE_LINKS = [
@@ -970,7 +1113,7 @@
       if (!isKid && state.module === 'kids') state.module = 'notes';
       switchModule(state.module);
     }
-    function getData(sub) { return contentDB[sub.id] || { topic: sub.name, notes: [{ title: sub.name, body: "Notes ready." }], flashcards: [{ front: sub.name, back: "Keep learning!" }], quiz: [{ q: "Ready?", options: ["Yes", "No"], ans: 0, exp: "Great!" }] }; }
+    function getData(sub) { return contentDB[sub.id] || { topic: sub.name, notes: [{ title: sub.name, body: "Notes ready. Complete course PDF में देखें।" }], flashcards: [{ front: sub.name, back: "Keep learning!" }], quiz: [{ q: "Ready?", options: ["Yes", "No"], ans: 0, exp: "Great!" }] }; }
     function renderPoemsHTML() {
       return `
         <div style="margin-bottom:18px;">
@@ -1009,14 +1152,21 @@
       if (mod === 'notes') {
         const copyTxt = state.lang === 'hi' ? 'कॉपी करें' : 'Copy';
         const poemsBlock = (state.subject && state.subject.id === 'rhymes') ? renderPoemsHTML() : '';
-        const notesToRender = (state.subject && state.subject.id === 'alphabets') ? data.notes.slice(1) : data.notes;
-        const azBlock = (state.subject && state.subject.id === 'alphabets') ? renderAzCardsHTML() : '';
+        const isAz = state.subject && state.subject.id === 'alphabets';
+        const isShapes = state.subject && state.subject.id === 'shapes';
+        const notesToRender = isAz ? data.notes.slice(1) : (isShapes ? [] : data.notes);
+        const azBlock = isAz ? renderAzCardsHTML() : '';
+        const shapesBlock = isShapes ? renderColorsShapesHTML() : '';
+        const stageBlock = renderStageShowcaseHTML();
 
-        box.innerHTML = poemsBlock + azBlock + notesToRender.map(n => `
+        box.innerHTML = stageBlock + poemsBlock + azBlock + shapesBlock + notesToRender.map(n => `
           <div class="note-box">
             <div class="note-top">
               <div class="note-title">${n.title}</div>
-              <button class="copy-btn" onclick="navigator.clipboard.writeText(\`${n.title}: ${n.body.replace(/`/g, '')}\`)">${copyTxt}</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="copy-btn" onclick="switchModule('files')">Complete course PDF में देखें</button>
+                <button class="copy-btn" onclick="navigator.clipboard.writeText(\`${n.title}: ${n.body.replace(/`/g, '')}\`)">${copyTxt}</button>
+              </div>
             </div>
             <div class="note-text">${n.body}</div>
           </div>
@@ -1028,10 +1178,11 @@
           const subMatch = !f.subjectId || f.subjectId === 'ALL' || f.subjectId === currentSubId;
           return gradeMatch && subMatch;
         });
-        box.innerHTML = matching.length ? matching.map(f => {
+        const headerInfo = `<div class="note-box" style="background:#eef2ff;border-color:#c7d2fe;"><div class="note-title">Complete course PDFs & Study Material (${formatGrade(state.grade)})</div><div class="section-sub">पूरे पाठ्यक्रम की PDF और नोट्स नीचे दिए गए लिंक से खोलें या Admin Menu (☰) से नए PDF/Photo जोड़ें।</div></div>`;
+        box.innerHTML = headerInfo + (matching.length ? matching.map(f => {
           const isPhoto = f.mediaType === 'photo';
           return `<div class="note-box"><div class="note-top"><div><div class="note-title">${f.title}</div><div class="section-sub">Google Drive ${isPhoto ? 'Photo' : 'PDF'} • ${f.date}</div></div><a href="${f.url}" target="_blank" class="btn btn-primary">${isPhoto ? 'Open Photo' : 'Open PDF'}</a></div></div>`;
-        }).join('') : `<div style="text-align:center;padding:24px;"><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के इस विषय के लिए कोई Google Drive PDF या Photo नहीं जोड़ी गई है।</div><div class="section-sub" style="margin-top:6px;">Admin Menu (☰) से Google Drive PDF या Photo लिंक जोड़ें।</div></div>`;
+        }).join('') : `<div style="text-align:center;padding:24px;"><div style="font-weight:800;">अभी ${formatGrade(state.grade)} के इस विषय के लिए कोई Google Drive PDF या Photo नहीं जोड़ी गई है।</div><div class="section-sub" style="margin-top:6px;">Admin Menu (☰) से Google Drive PDF या Photo लिंक जोड़ें।</div></div>`);
       } else if (mod === 'flashcards') {
         const c = data.flashcards[state.fcIdx];
         box.innerHTML = `<div class="fc-wrap"><div class="section-sub">Card ${state.fcIdx + 1} / ${data.flashcards.length}</div><div class="fc-card ${state.fcFlipped ? 'flipped' : ''}" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')"><div class="fc-tag">${state.fcFlipped ? 'Answer' : 'Question'}</div><div class="fc-text">${state.fcFlipped ? c.back : c.front}</div></div><div class="btn-row"><button class="btn" onclick="state.fcIdx=(state.fcIdx-1+${data.flashcards.length})%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">← Prev</button><button class="btn btn-primary" onclick="state.fcFlipped=!state.fcFlipped;switchModule('flashcards')">Flip</button><button class="btn" onclick="state.fcIdx=(state.fcIdx+1)%${data.flashcards.length};state.fcFlipped=false;switchModule('flashcards')">Next →</button></div></div>`;
