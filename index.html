@@ -274,7 +274,23 @@
         <div id="streamPills" style="display:flex;gap:8px;"></div>
       </div>
     </section>
-
+<section class="card" id="dailyQuoteCard" style="background:linear-gradient(135deg,#eef2ff,#fffbeb);border-color:#c7d2fe;">
+      <div class="card-top" style="margin-bottom:8px;">
+        <div>
+          <div class="section-title" id="dqHeading">Daily Motivational Quote (आज का सुविचार)</div>
+          <div class="section-sub" id="dqDaySub">Day 1 • Study & Focus</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="dqLangBtn" class="copy-btn" onclick="toggleDailyQuoteLang()">हिंदी / English</button>
+          <button type="button" class="copy-btn" onclick="copyDailyQuote()">Copy</button>
+          <button type="button" class="speak-pill" onclick="speakDailyQuote()">Listen</button>
+        </div>
+      </div>
+      <div id="dqText" style="font-size:15px;font-weight:800;color:#0f172a;line-height:1.7;margin:6px 0;"></div>
+      <div id="dqFooterNote" class="section-sub" style="margin-top:6px;font-weight:700;color:#3730a3;">
+        Complete course PDF में देखें • vidyasetu2026.github.io/Vidyasetu2026/ • @Vidyasetu2026-q8k • vidya_setu2026
+      </div>
+    </section>
     <section>
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div class="section-title" data-i18n="subjectsHeading">Available Subjects</div>
