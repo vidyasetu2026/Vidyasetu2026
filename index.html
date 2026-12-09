@@ -258,7 +258,28 @@
     <div id="audioUnlockBanner" class="unlock-bar" onclick="forceUnlockSpeech()">
       आवाज़ चालू करने के लिए यहाँ टैप करें (Tap to Test & Enable Audio)
     </div>
+<!-- Latest Exam Notice Strip -->
+    <div id="examNoticeBar" style="background:#fef3c7;border:1px solid #f59e0b;color:#78350f;padding:10px 14px;border-radius:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;">
+      <span id="examNoticeText">📢 UP Board 2027 Exam & Complete Course PDF अपडेट उपलब्ध है • रोज़ कम से कम 10 MCQ और 1 PDF ज़रूर देखें!</span>
+      <button type="button" class="copy-btn" onclick="editExamNotice()">Edit Notice (Admin)</button>
+    </div>
 
+    <!-- Daily Study Target & Saved Notes Card -->
+    <section class="card" id="studyTargetCard" style="background:#f0fdf4;border-color:#bbf7d0;">
+      <div class="card-top" style="margin-bottom:6px;">
+        <div>
+          <div class="section-title" id="targetHeading">🎯 Today's Study Target (आज का लक्ष्य)</div>
+          <div class="section-sub" id="targetSub">10 Quiz Questions + 1 Note/PDF Revision • Complete course PDF में देखें</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="badge-pill" id="targetBadge">0 / 10 Qs</span>
+          <button type="button" class="copy-btn" onclick="openSavedNotesModal()">Saved Notes (<span id="savedNotesCount">0</span>)</button>
+        </div>
+      </div>
+      <div style="width:100%;height:8px;background:#dcfce7;border-radius:99px;overflow:hidden;margin-top:6px;">
+        <div id="targetBarFill" style="width:0%;height:100%;background:#16a34a;transition:width 0.3s;"></div>
+      </div>
+    </section>
     <section class="card">
       <div class="card-top">
         <div>
@@ -350,6 +371,29 @@
   <main id="viewProgress" class="hidden">
     <div class="card" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
       <div><div style="font-size:20px;font-weight:800;" data-i18n="progressTitle">Student Learning Dashboard</div><div style="font-size:13px;opacity:0.9;" data-i18n="progressSub">Track your daily streak, quiz accuracy, and points</div></div>
+<!-- Parent & Teacher Summary Card -->
+    <div class="note-box" id="parentSummaryBox" style="background:#eff6ff;border-color:#bfdbfe;margin-top:14px;">
+      <div class="note-top">
+        <div>
+          <div class="note-title">👨‍👩‍👧 Parent & Teacher Progress Report</div>
+          <div class="section-sub">अभिभावकों और शिक्षकों के लिए बच्चे की पढ़ाई की रिपोर्ट</div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="shareParentReport()">Share on WhatsApp</button>
+      </div>
+      <div id="parentReportText" class="note-text" style="margin-top:8px;"></div>
+      <div style="margin-top:10px;padding:8px 10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;font-size:12px;color:#9a3412;font-weight:700;">
+        🛡️ Child-Safe Note (Nursery–Class 2): छोटे बच्चों को Poems, Google Drive PDF या YouTube (@Vidyasetu2026-q8k / vidya_setu2026) दिखाते समय माता-पिता साथ रहें।
+      </div>
+    </div>
+
+    <!-- Saved Notes Box -->
+    <div class="note-box hidden" id="savedNotesSection" style="margin-top:14px;">
+      <div class="note-top">
+        <div class="note-title">📌 Saved Important Notes & Formulas</div>
+        <button type="button" class="copy-btn" onclick="document.getElementById('savedNotesSection').classList.add('hidden')">Close</button>
+      </div>
+      <div id="savedNotesList" style="margin-top:8px;"></div>
+    </div>
       <button onclick="resetProgress()" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">Reset</button>
     </div>
     <div class="stats-grid">
@@ -1566,6 +1610,178 @@ const DAILY_QUOTES = [
       const activeLang = getActiveQuoteLang();
       playVoice(activeLang === 'hi' ? q.hi : q.en, activeLang);
     }
+    // === STUDENT, TEACHER & PARENT ENHANCEMENTS ===
+    let todayQCount = Number(localStorage.getItem('vidyasetu_today_q_' + new Date().toDateString()) || 0);
+    let wrongQuestions = JSON.parse(localStorage.getItem('vidyasetu_wrong_q') || '[]');
+    let savedNotes = JSON.parse(localStorage.getItem('vidyasetu_saved_notes') || '[]');
+    let wrongPracticeMode = false;
+
+    function loadExamNotice() {
+      const saved = localStorage.getItem('vidyasetu_exam_notice');
+      const el = document.getElementById('examNoticeText');
+      if (saved && el) el.textContent = saved;
+    }
+
+    function editExamNotice() {
+      const pin = prompt('Admin PIN दर्ज करें (2026):');
+      if (pin !== ADMIN_PIN) { alert('गलत PIN!'); return; }
+      const current = document.getElementById('examNoticeText').textContent;
+      const updated = prompt('नया Exam / School Notice लिखें:', current);
+      if (updated && updated.trim()) {
+        localStorage.setItem('vidyasetu_exam_notice', updated.trim());
+        document.getElementById('examNoticeText').textContent = updated.trim();
+      }
+    }
+
+    function updateStudyTargetUI() {
+      const badge = document.getElementById('targetBadge');
+      const fill = document.getElementById('targetBarFill');
+      const savedCnt = document.getElementById('savedNotesCount');
+      if (badge) badge.textContent = `${todayQCount} / 10 Qs ${todayQCount >= 10 ? '✅' : ''}`;
+      if (fill) fill.style.width = `${Math.min(100, (todayQCount / 10) * 100)}%`;
+      if (savedCnt) savedCnt.textContent = savedNotes.length;
+    }
+
+    function toggleSaveNote(title, body) {
+      const exists = savedNotes.findIndex(n => n.title === title);
+      if (exists > -1) {
+        savedNotes.splice(exists, 1);
+      } else {
+        savedNotes.push({ title, body, grade: formatGrade(state.grade) });
+      }
+      localStorage.setItem('vidyasetu_saved_notes', JSON.stringify(savedNotes));
+      updateStudyTargetUI();
+      switchModule('notes');
+    }
+
+    function openSavedNotesModal() {
+      const sec = document.getElementById('savedNotesSection');
+      const list = document.getElementById('savedNotesList');
+      if (!sec || !list) return;
+      sec.classList.remove('hidden');
+      if (!savedNotes.length) {
+        list.innerHTML = '<div class="section-sub">अभी कोई Note Save नहीं है। Notes tab में "Save Note" पर टैप करें।</div>';
+      } else {
+        list.innerHTML = savedNotes.map((n, idx) => `
+          <div class="note-box" style="margin-bottom:8px;">
+            <div class="note-top">
+              <div class="note-title">${n.title} (${n.grade})</div>
+              <button type="button" class="copy-btn" onclick="savedNotes.splice(${idx},1);localStorage.setItem('vidyasetu_saved_notes',JSON.stringify(savedNotes));updateStudyTargetUI();openSavedNotesModal();">Remove</button>
+            </div>
+            <div class="note-text">${n.body}</div>
+          </div>
+        `).join('');
+      }
+      sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function shareQuizResultWhatsApp(score, total) {
+      const subName = state.subject ? (state.lang === 'hi' && state.subject.nameHi ? state.subject.nameHi : state.subject.name) : '';
+      const msg = `📚 *VidyaSetu Quiz Report*\nClass: ${formatGrade(state.grade)}\nSubject: ${subName}\nScore: ${score}/${total}\nToday's Practice: ${todayQCount} Qs\n\nComplete course PDF & Study App:\nhttps://vidyasetu2026.github.io/Vidyasetu2026/\nYouTube: @Vidyasetu2026-q8k | Insta: vidya_setu2026`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function shareParentReport() {
+      const acc = state.stats.totalQ ? Math.round((state.stats.correctQ / state.stats.totalQ) * 100) : 0;
+      const msg = `👨‍👩‍👧 *VidyaSetu Student Progress Report*\nClass: ${formatGrade(state.grade)}\nStreak: ${state.stats.streak} Day\nQuizzes Completed: ${state.stats.quizzes}\nTotal Questions Solved: ${state.stats.totalQ}\nAccuracy: ${acc}%\nPoints: ${state.stats.points} XP\n\nComplete course PDF & Learning App:\nhttps://vidyasetu2026.github.io/Vidyasetu2026/`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Wrap existing switchModule, ansQuiz, and updateStatsUI cleanly
+    const _origSwitchModule = switchModule;
+    switchModule = function(mod) {
+      _origSwitchModule(mod);
+      const box = document.getElementById('moduleContent');
+      if (!box) return;
+
+      if (mod === 'notes') {
+        const data = getData(state.subject);
+        box.querySelectorAll('.note-box').forEach((nb, idx) => {
+          const noteObj = data.notes[idx];
+          const topRow = nb.querySelector('.note-top div:last-child');
+          if (noteObj && topRow && !topRow.querySelector('.save-note-btn')) {
+            const isSaved = savedNotes.some(s => s.title === noteObj.title);
+            const btn = document.createElement('button');
+            btn.className = 'copy-btn save-note-btn';
+            btn.textContent = isSaved ? 'Saved ★' : 'Save Note ☆';
+            btn.onclick = () => toggleSaveNote(noteObj.title, noteObj.body);
+            topRow.appendChild(btn);
+          }
+        });
+      }
+
+      if (mod === 'quiz') {
+        const data = getData(state.subject);
+        const activeQuizList = wrongPracticeMode && wrongQuestions.length ? wrongQuestions : data.quiz;
+
+        if (wrongPracticeMode && wrongQuestions.length && state.qIdx < activeQuizList.length) {
+          const q = activeQuizList[state.qIdx];
+          box.innerHTML = `<div class="quiz-wrap"><div class="section-sub" style="color:#b91c1c;font-weight:700;">🔁 गलत सवाल दोहराएँ (${state.qIdx + 1}/${activeQuizList.length})</div><div class="q-text">${q.q}</div>${q.options.map((o, i) => `<button class="opt-btn ${state.qAns !== null ? (i === q.ans ? 'correct' : (i === state.qAns ? 'wrong' : '')) : ''}" onclick="ansQuiz(${i})"><span>${o}</span><span>${state.qAns !== null && i === q.ans ? 'OK' : ''}</span></button>`).join('')}${state.qAns !== null ? `<div class="exp-box">${q.exp}</div><div style="text-align:right;margin-top:12px;"><button class="btn btn-primary" onclick="nextQ()">Next →</button></div>` : ''}</div>`;
+        } else if (state.qIdx >= activeQuizList.length) {
+          box.innerHTML = `<div style="text-align:center;padding:20px;">
+            <h3>Quiz Completed! 🎉</h3>
+            <p style="margin:10px 0;">Score: <b>${state.qScore}/${activeQuizList.length}</b></p>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+              <button class="btn btn-primary" onclick="shareQuizResultWhatsApp(${state.qScore}, ${activeQuizList.length})">📤 Share Score (WhatsApp)</button>
+              ${wrongQuestions.length ? `<button class="btn" onclick="wrongPracticeMode=true;state.qIdx=0;state.qScore=0;state.qAns=null;switchModule('quiz')">🔁 गलत सवाल दोहराएँ (${wrongQuestions.length})</button>` : ''}
+              <button class="btn" onclick="wrongPracticeMode=false;state.qIdx=0;state.qScore=0;state.qAns=null;switchModule('quiz')">Restart Full Quiz</button>
+            </div>
+          </div>`;
+        } else {
+          const toolbar = document.createElement('div');
+          toolbar.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:10px;';
+          toolbar.innerHTML = `
+            <button type="button" class="copy-btn" onclick="shareQuizResultWhatsApp(${state.qScore}, ${data.quiz.length})">📤 Share Progress</button>
+            ${wrongQuestions.length ? `<button type="button" class="copy-btn" style="border-color:#fca5a5;color:#b91c1c;" onclick="wrongPracticeMode=true;state.qIdx=0;state.qScore=0;state.qAns=null;switchModule('quiz')">🔁 गलत सवाल (${wrongQuestions.length})</button>` : ''}
+          `;
+          box.prepend(toolbar);
+        }
+      }
+    };
+
+    const _origAnsQuiz = ansQuiz;
+    ansQuiz = function(i) {
+      if (state.qAns !== null) return;
+      const data = getData(state.subject);
+      const activeList = wrongPracticeMode && wrongQuestions.length ? wrongQuestions : data.quiz;
+      const currentQ = activeList[state.qIdx];
+
+      if (wrongPracticeMode && currentQ) {
+        state.qAns = i;
+        if (i === currentQ.ans) {
+          state.qScore++;
+          wrongQuestions = wrongQuestions.filter(wq => wq.q !== currentQ.q);
+          localStorage.setItem('vidyasetu_wrong_q', JSON.stringify(wrongQuestions));
+        }
+        switchModule('quiz');
+        return;
+      }
+
+      if (currentQ && i !== currentQ.ans) {
+        if (!wrongQuestions.some(wq => wq.q === currentQ.q)) {
+          wrongQuestions.push(currentQ);
+          localStorage.setItem('vidyasetu_wrong_q', JSON.stringify(wrongQuestions));
+        }
+      }
+
+      todayQCount++;
+      localStorage.setItem('vidyasetu_today_q_' + new Date().toDateString(), todayQCount);
+      updateStudyTargetUI();
+      _origAnsQuiz(i);
+    };
+
+    const _origUpdateStatsUI = updateStatsUI;
+    updateStatsUI = function() {
+      _origUpdateStatsUI();
+      const rep = document.getElementById('parentReportText');
+      if (rep) {
+        const acc = state.stats.totalQ ? Math.round((state.stats.correctQ / state.stats.totalQ) * 100) : 0;
+        rep.innerHTML = `• <b>वर्तमान कक्षा:</b> ${formatGrade(state.grade)}<br>• <b>आज का अभ्यास:</b> ${todayQCount} प्रश्न हल किए गए<br>• <b>कुल प्रश्न एवं सटीकता:</b> ${state.stats.totalQ} प्रश्न (${acc}% Accuracy)<br>• <b>गलत सवाल रिवीजन में बाकी:</b> ${wrongQuestions.length} प्रश्न<br>• <b>Complete course PDF:</b> सभी विषयों के PDF व नोट्स उपलब्ध हैं।`;
+      }
+    };
+
+    loadExamNotice();
+    updateStudyTargetUI();
     renderDailyQuote();
     init();
 
