@@ -1470,7 +1470,102 @@
     }
     function resetProgress() { state.stats = { streak: 1, quizzes: 0, totalQ: 0, correctQ: 0, points: 0 }; localStorage.setItem('vidyasetu_stats', JSON.stringify(state.stats)); updateStatsUI(); }
     function updateStatsUI() { document.getElementById('statStreak').textContent = `${state.stats.streak} Day`; document.getElementById('statQuizzes').textContent = state.stats.quizzes; document.getElementById('statAccuracy').textContent = `${state.stats.totalQ ? Math.round((state.stats.correctQ / state.stats.totalQ) * 100) : 0}%`; document.getElementById('statPoints').textContent = `${state.stats.points} XP`; }
+const DAILY_QUOTES = [
+      {
+        en: "Small daily steps in study build big results on exam day. Complete course PDF में देखें for full revision.",
+        hi: "पढ़ाई में हर दिन उठाया गया छोटा कदम परीक्षा के दिन बड़ा परिणाम देता है। पूरे रिवीजन के लिए Complete course PDF में देखें।"
+      },
+      {
+        en: "Consistency beats last-minute pressure every single time. Practice your notes and quiz today.",
+        hi: "निरंतरता हर बार आखिरी समय के तनाव से जीतती है। आज अपने नोट्स और क्विज़ का अभ्यास ज़रूर करें।"
+      },
+      {
+        en: "Every formula you revise today saves precious minutes in the exam hall.",
+        hi: "आज दोहराया गया हर एक सूत्र परीक्षा हॉल में आपके कीमती मिनट बचाता है।"
+      },
+      {
+        en: "You do not need to be perfect today—just be a little better than yesterday.",
+        hi: "आज ही सब कुछ परफेक्ट होना ज़रूरी नहीं है—बस कल से थोड़ा बेहतर बनें।"
+      },
+      {
+        en: "Focus on one chapter at a time; clarity turns tough topics into easy marks.",
+        hi: "एक समय में एक ही अध्याय पर ध्यान दें; स्पष्टता कठिन विषयों को भी आसान अंकों में बदल देती है।"
+      },
+      {
+        en: "Discipline turns big goals like board exams into simple daily habits.",
+        hi: "अनुशासन बोर्ड परीक्षा जैसे बड़े लक्ष्यों को आसान रोज़मर्रा की आदतों में बदल देता है।"
+      },
+      {
+        en: "Mistakes during practice are stepping stones to strong answers in exams.",
+        hi: "अभ्यास के दौरान होने वाली गलतियाँ परीक्षा में मज़बूत उत्तर लिखने की सीढ़ी बनती हैं।"
+      }
+    ];
 
+    let dqLangMode = null;
+
+    function getTodayQuoteIndex() {
+      const now = new Date();
+      const startOfYear = new Date(now.getFullYear(), 0, 0);
+      const diff = now - startOfYear;
+      const oneDay = 1000 * 60 * 60 * 24;
+      const dayOfYear = Math.floor(diff / oneDay);
+      return dayOfYear % DAILY_QUOTES.length;
+    }
+
+    function getActiveQuoteLang() {
+      if (dqLangMode === 'en' || dqLangMode === 'hi') return dqLangMode;
+      return state.lang === 'hi' ? 'hi' : 'en';
+    }
+
+    function renderDailyQuote() {
+      const textEl = document.getElementById('dqText');
+      const headEl = document.getElementById('dqHeading');
+      const subEl = document.getElementById('dqDaySub');
+      const btnEl = document.getElementById('dqLangBtn');
+      if (!textEl) return;
+
+      const idx = getTodayQuoteIndex();
+      const quoteObj = DAILY_QUOTES[idx];
+      const activeLang = getActiveQuoteLang();
+
+      textEl.textContent = activeLang === 'hi' ? quoteObj.hi : quoteObj.en;
+      if (headEl) {
+        headEl.textContent = activeLang === 'hi'
+          ? 'आज का सुविचार (Daily Motivational Quote)'
+          : 'Daily Motivational Quote (आज का सुविचार)';
+      }
+      if (subEl) {
+        const todayStr = new Date().toLocaleDateString('hi-IN');
+        subEl.textContent = `${todayStr} • ${activeLang === 'hi' ? 'हिंदी' : 'English'} • Complete course PDF में देखें`;
+      }
+      if (btnEl) {
+        btnEl.textContent = activeLang === 'hi' ? 'Translate: English' : 'Translate: हिंदी';
+      }
+    }
+
+    function toggleDailyQuoteLang() {
+      const current = getActiveQuoteLang();
+      dqLangMode = current === 'hi' ? 'en' : 'hi';
+      renderDailyQuote();
+    }
+
+    function copyDailyQuote() {
+      const idx = getTodayQuoteIndex();
+      const q = DAILY_QUOTES[idx];
+      const activeLang = getActiveQuoteLang();
+      const chosen = activeLang === 'hi' ? q.hi : q.en;
+      const fullCopy = `${chosen}\n\nVidyaSetu: https://vidyasetu2026.github.io/Vidyasetu2026/ | @Vidyasetu2026-q8k | vidya_setu2026`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullCopy).catch(() => {});
+      }
+    }
+
+    function speakDailyQuote() {
+      const idx = getTodayQuoteIndex();
+      const q = DAILY_QUOTES[idx];
+      const activeLang = getActiveQuoteLang();
+      playVoice(activeLang === 'hi' ? q.hi : q.en, activeLang);
+    }
     init();
 
     if ('serviceWorker' in navigator) {
