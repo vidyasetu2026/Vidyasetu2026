@@ -1566,6 +1566,8 @@ const DAILY_QUOTES = [
       const activeLang = getActiveQuoteLang();
       playVoice(activeLang === 'hi' ? q.hi : q.en, activeLang);
     }
+    renderDailyQuote();
+    init();
     init();
 
     if ('serviceWorker' in navigator) {
